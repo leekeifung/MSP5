@@ -6,46 +6,52 @@
   name="viewport"
   content="width=device-width, initial-scale=1, viewport-fit=cover"
 >
-<meta name="theme-color" content="#8b2839">
+<meta name="theme-color" content="#8b2635">
 <title>第十三課《輝煌的皇宮——北京故宮》中文默寫</title>
 
 <style>
   :root {
-    --bg: #f7f4ef;
+    --bg: #f7f3ee;
     --paper: #fff;
-    --text: #292934;
-    --muted: #686675;
-    --line: #e4dce0;
-    --primary: #8b2839;
-    --primary-dark: #671c2b;
-    --primary-light: #fff0f2;
+    --text: #292a32;
+    --muted: #69717f;
+    --line: #e4ded6;
+    --primary: #8b2635;
+    --primary-dark: #651b27;
+    --primary-light: #fbebee;
+    --gold: #946b1d;
+    --gold-light: #fff8e7;
     --blue: #075985;
-    --blue-light: #e7f5fd;
+    --blue-light: #eaf7ff;
     --green: #166534;
     --green-light: #f0fdf4;
-    --red: #b91c1c;
+    --red: #b42332;
     --red-light: #fff1f2;
     --amber: #854d0e;
     --amber-light: #fffbeb;
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-padding-top: 86px;
   }
+
   body {
     margin: 0;
-    padding-bottom: 145px;
+    padding-bottom: 125px;
     background: var(--bg);
     color: var(--text);
     font-family:
       system-ui, -apple-system, "PingFang HK",
       "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-    line-height: 1.8;
+    line-height: 1.75;
   }
-  [hidden] { display: none !important; }
+
   button, input, select, textarea { font: inherit; }
+
   button {
     min-height: 44px;
     padding: 9px 13px;
@@ -57,39 +63,43 @@
     cursor: pointer;
     touch-action: manipulation;
   }
+
   button:hover:not(:disabled) {
-    border-color: #c9949f;
+    border-color: #c9979e;
     background: #fff7f8;
   }
+
   button:disabled { opacity: .5; cursor: not-allowed; }
+
   :is(button, input, select, textarea, a, summary):focus-visible {
-    outline: 3px solid #b96779;
+    outline: 3px solid #b86673;
     outline-offset: 3px;
   }
+
   input:not([type="checkbox"]), select, textarea {
     width: 100%;
     min-height: 44px;
-    padding: 9px 11px;
-    border: 1px solid #c7bdc4;
+    padding: 10px 12px;
+    border: 1px solid #c7c5c2;
     border-radius: 9px;
     background: #fff;
     color: var(--text);
     font-size: 16px;
   }
+
   input[type="checkbox"] {
     width: 19px;
     height: 19px;
-    flex: 0 0 auto;
     accent-color: var(--primary);
+    flex: 0 0 auto;
   }
+
   textarea { resize: vertical; }
-  h1, h2, h3 { line-height: 1.4; }
-  h2 { margin: 0 0 9px; font-size: clamp(1.35rem, 3vw, 1.85rem); }
-  h3 { margin-top: 0; }
-  p { margin: 8px 0; }
-  .wrap { width: min(1160px, calc(100% - 28px)); margin-inline: auto; }
-  .small { font-size: .87rem; }
-  .muted { color: var(--muted); }
+
+  .wrap {
+    width: min(1160px, calc(100% - 28px));
+    margin-inline: auto;
+  }
 
   .skip {
     position: fixed;
@@ -102,71 +112,127 @@
   }
   .skip:focus { transform: none; }
 
-  .nav {
+  .hero {
+    padding: 34px 0;
+    color: #fff;
+    border-bottom: 5px solid #d7b66c;
+    background:
+      radial-gradient(
+        circle at top right,
+        rgb(255 255 255 / 14%),
+        transparent 40%
+      ),
+      linear-gradient(135deg, #651b27, #9b3342);
+  }
+
+  .eyebrow {
+    margin: 0 0 8px;
+    color: #f3d99d;
+    font-size: .86rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    line-height: 1.35;
+  }
+
+  .hero p:last-child { margin-bottom: 0; color: #fae9e9; }
+
+  .top-nav {
     position: sticky;
-    z-index: 100;
     top: 0;
+    z-index: 100;
     border-bottom: 1px solid var(--line);
     background: rgb(255 255 255 / 97%);
-    box-shadow: 0 3px 12px rgb(70 36 40 / 6%);
+    box-shadow: 0 3px 12px rgb(50 30 20 / 6%);
   }
+
   .nav-links {
     display: flex;
     gap: 8px;
-    overflow-x: auto;
     padding-block: 10px;
+    overflow-x: auto;
   }
-  .nav a {
+
+  .nav-links a {
     flex: 0 0 auto;
     padding: 7px 12px;
     border-radius: 999px;
     background: var(--primary-light);
     color: var(--primary);
     text-decoration: none;
-    white-space: nowrap;
-    font-size: .89rem;
+    font-size: .9rem;
     font-weight: 850;
+    white-space: nowrap;
   }
 
-  .hero {
-    padding: 32px 0;
-    color: #fff;
-    background:
-      radial-gradient(circle at top right, #ffffff20, transparent 40%),
-      linear-gradient(130deg, #652031, #a33c45);
-  }
-  .eyebrow {
-    margin: 0 0 7px;
-    color: #f9d7ab;
-    font-size: .85rem;
-    font-weight: 900;
-    letter-spacing: .1em;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(1.8rem, 5vw, 3rem);
-  }
-  .hero p:last-child { margin-top: 14px; color: #ffe9e9; }
+  main { margin-top: 22px; }
 
-  main { padding-top: 22px; }
   .panel {
     margin-bottom: 24px;
     padding: clamp(18px, 3vw, 28px);
     border: 1px solid var(--line);
     border-radius: 17px;
     background: var(--paper);
-    box-shadow: 0 7px 25px rgb(70 36 40 / 5%);
-    scroll-margin-top: 85px;
+    box-shadow: 0 8px 25px rgb(50 30 20 / 5%);
+    scroll-margin-top: 86px;
   }
+
   .part-label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     color: var(--primary);
-    font-size: .8rem;
+    font-size: .82rem;
     font-weight: 900;
-    letter-spacing: .08em;
+    letter-spacing: .06em;
   }
-  .intro { margin-bottom: 16px; color: var(--muted); }
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+    line-height: 1.4;
+  }
+
+  h3 { margin-top: 0; }
+  p { margin-block: 8px; }
+  .muted { color: var(--muted); }
+  .small { font-size: .87rem; }
+  .intro { color: var(--muted); margin-bottom: 16px; }
+
+  .notice {
+    margin-block: 16px;
+    padding: 13px 16px;
+    border-left: 4px solid #b86673;
+    border-radius: 9px;
+    background: #fdf4f5;
+  }
+
+  .notice.gold {
+    border-left-color: #c39942;
+    background: var(--gold-light);
+    color: #715113;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #faf8f5;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 14px;
+    margin-block: 17px;
+  }
 
   .field {
     display: grid;
@@ -175,114 +241,105 @@
     font-size: .9rem;
     font-weight: 800;
   }
-  .profile-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 12px;
-    align-items: end;
-    padding: 15px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: #fcfaf8;
-  }
-  .settings-grid {
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    gap: 14px;
-    margin-block: 17px;
-  }
-  .checks {
+
+  .check-options {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 20px;
     margin-block: 16px;
   }
+
   .check-label {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    font-size: .9rem;
+    font-size: .91rem;
   }
+
   .toolbar, .row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-block: 14px;
+    margin-block: 15px;
   }
+
   .primary {
     border-color: var(--primary);
     background: var(--primary);
     color: #fff;
   }
+
   .primary:hover:not(:disabled) {
+    border-color: var(--primary-dark);
     background: var(--primary-dark);
     color: #fff;
   }
+
   .secondary {
-    border-color: #e7bcc4;
+    border-color: #e7bfc6;
     background: var(--primary-light);
     color: var(--primary);
   }
+
   .speak {
-    border-color: #b6dced;
+    border-color: #bae0f4;
     background: var(--blue-light);
     color: var(--blue);
   }
+
   .speak.playing {
     border-color: var(--blue);
     background: var(--blue);
     color: #fff;
   }
-  .danger { color: #991b1b; border-color: #fecaca; }
 
-  .notice {
-    margin-block: 16px;
-    padding: 13px 16px;
-    border-left: 4px solid #bc7e8b;
-    border-radius: 9px;
-    background: #fff6f7;
+  .danger { border-color: #efc1c1; color: #991b1b; }
+
+  .score {
+    margin-block: 15px 18px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: #f2f1ee;
+    color: #454650;
+    font-size: .92rem;
+    font-weight: 850;
   }
-  .notice.warning {
-    border-left-color: #d4a017;
-    background: var(--amber-light);
-    color: #713f12;
+
+  .score.complete {
+    background: var(--green-light);
+    color: var(--green);
   }
-  summary { cursor: pointer; font-weight: 850; }
+
+  details summary { cursor: pointer; font-weight: 850; }
 
   .bank {
     margin-block: 15px;
-    padding: 12px 15px;
-    border: 1px solid var(--line);
+    padding: 13px 15px;
+    border: 1px solid #e8d8b3;
     border-radius: 12px;
-    background: #fcfaf8;
+    background: #fffaf0;
   }
+
   .bank-items {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 13px;
   }
-  .bank-items button { font-size: 1.02rem; }
 
-  .score {
-    margin-block: 15px 18px;
-    padding: 11px 14px;
-    border-radius: 10px;
-    background: #f4f1f3;
-    color: #504653;
-    font-size: .91rem;
-    font-weight: 800;
+  .bank-items button {
+    background: #fff;
+    color: var(--primary);
+    font-size: 1.02rem;
   }
-  .score.complete {
-    background: var(--green-light);
-    color: var(--green);
-  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
   }
+
   .sentence-grid { grid-template-columns: 1fr; }
 
   .card {
@@ -292,15 +349,17 @@
     border-radius: 14px;
     background: #fff;
   }
-  .card[data-result="correct"] { border-color: #76bb8c; }
-  .card[data-result="wrong"] { border-color: #e79c9c; }
-  .card[data-result="empty"] { border-color: #dfc15d; }
-  .card.blocked { background: #fffdf4; }
+
+  .card[data-result="correct"] { border-color: #75c68f; }
+  .card[data-result="wrong"] { border-color: #e99a9a; }
+  .card[data-result="empty"] { border-color: #e1c05c; }
+
   .card.listening {
     outline: 3px solid #38bdf8;
     outline-offset: 2px;
-    background: #f4fbff;
+    background: #f6fbff;
   }
+
   .card-head {
     display: flex;
     justify-content: space-between;
@@ -309,150 +368,167 @@
     gap: 10px;
     margin-bottom: 10px;
   }
+
   .card-title {
     margin: 0;
+    color: #4b4b54;
     font-size: .94rem;
     font-weight: 850;
-    color: #504653;
   }
-  .badge {
+
+  .status {
     display: inline-block;
     padding: 3px 9px;
     border-radius: 999px;
-    background: #f4f1f3;
-    color: var(--muted);
+    background: #f2f1ee;
+    color: #686c75;
     font-size: .8rem;
     font-weight: 850;
   }
+
   .answer-label {
     display: block;
     margin-bottom: 5px;
-    font-size: .89rem;
+    font-size: .9rem;
     font-weight: 800;
   }
+
   .answer {
-    border: 2px solid #d0c8cf !important;
+    border: 2px solid #cac8c4 !important;
     font-size: 1.08rem !important;
-    line-height: 1.85;
+    line-height: 1.8;
   }
+
   .answer.correct {
-    border-color: #439b63 !important;
+    border-color: #43a66d !important;
     background: var(--green-light);
   }
+
   .answer.wrong {
-    border-color: #d46d6d !important;
+    border-color: #d36b79 !important;
     background: var(--red-light);
   }
+
   .answer.empty {
-    border-color: #caa52c !important;
+    border-color: #d0ab41 !important;
     background: var(--amber-light);
   }
+
   .feedback {
     min-height: 25px;
-    margin-top: 5px;
+    margin-block: 5px;
     font-size: .86rem;
     font-weight: 800;
   }
+
   .feedback.correct { color: var(--green); }
   .feedback.wrong { color: var(--red); }
   .feedback.empty { color: var(--amber); }
+
   .reference {
     margin-top: 12px;
     padding: 12px 14px;
-    border: 1px solid #e7bcc4;
+    border: 1px solid #e4c496;
     border-radius: 10px;
-    background: #fff5f7;
+    background: #fffaf1;
     overflow-wrap: anywhere;
   }
-  .reference strong { color: var(--primary); }
+
+  .reference strong { color: #80551a; }
   .reference p { white-space: pre-wrap; }
 
-  .mode-grid {
+  .mode-controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-block: 16px;
+    gap: 13px;
+    margin-block: 17px;
   }
-  .paragraph-controls {
+
+  .paragraph-tools {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
-    margin-block: 16px;
   }
-  .paragraph-box {
-    padding: 12px;
+
+  .paragraph-tool {
+    padding: 13px;
     border: 1px solid var(--line);
     border-radius: 11px;
-    background: #fcfaf8;
+    background: #faf8f5;
   }
-  .paragraph-box strong { display: block; }
-  .paragraph-box .row { margin: 9px 0 0; }
+
+  .paragraph-tool strong { display: block; margin-bottom: 8px; }
+  .paragraph-tool .row { margin: 0; }
 
   .entry-form {
     margin-block: 20px;
     padding: 17px;
-    border: 1px solid #e7bcc4;
+    border: 1px solid #e8bfc7;
     border-radius: 13px;
-    background: #fffafb;
+    background: #fffbfc;
   }
-  .entry-grid {
+
+  .entry-options {
     display: grid;
     grid-template-columns: 1fr 1fr 2fr;
     gap: 12px;
-    margin-block: 12px;
+    margin-block: 13px;
   }
+
   .record-controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
     align-items: end;
+    gap: 12px;
     margin-block: 16px;
   }
-  .record-controls .field { min-width: 210px; }
+
+  .record-controls .field { min-width: 190px; }
 
   .table-wrap {
+    width: 100%;
     overflow-x: auto;
     border: 1px solid var(--line);
     border-radius: 11px;
   }
+
   table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
     font-size: .88rem;
   }
+
   th, td {
     padding: 10px;
     border-bottom: 1px solid var(--line);
     vertical-align: top;
-    overflow-wrap: anywhere;
   }
+
   th {
-    background: #fff0f2;
-    color: #782332;
+    background: var(--primary-light);
+    color: var(--primary);
     white-space: nowrap;
   }
-  .item-cell { min-width: 180px; max-width: 300px; }
-  .source-cell { min-width: 140px; }
-  .state-cell { min-width: 140px; }
-  .wrong-cell { min-width: 145px; max-width: 260px; }
-  .note-cell { min-width: 200px; }
-  .record-word { font-weight: 850; white-space: pre-wrap; }
-  td textarea { min-height: 80px; font-size: .86rem; }
-  td select { font-size: .86rem; }
 
-  .practice-panel {
-    margin-top: 26px;
+  td { overflow-wrap: anywhere; }
+  .item-cell { min-width: 180px; max-width: 300px; }
+  .source-cell { min-width: 145px; }
+  .state-cell { min-width: 145px; }
+  .example-cell { min-width: 150px; max-width: 260px; }
+  .note-cell { min-width: 200px; }
+  td textarea { min-height: 80px; font-size: .86rem; }
+  td select { font-size: .87rem; }
+  .record-word { white-space: pre-wrap; font-weight: 850; }
+  .table-empty { padding: 20px; color: var(--muted); }
+
+  .target-panel {
+    margin-top: 25px;
     padding-top: 22px;
-    border-top: 2px dashed #d7a6b0;
-    scroll-margin-top: 85px;
+    border-top: 2px dashed #d8a8b0;
+    scroll-margin-top: 90px;
   }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: .85rem;
-    padding-bottom: 15px;
-  }
+
   .audio-bar {
     position: fixed;
     z-index: 200;
@@ -460,58 +536,72 @@
     bottom: 0;
     left: 0;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 13px;
+    justify-content: space-between;
+    gap: 14px;
     padding:
-      10px max(14px, calc((100vw - 1130px) / 2))
-      calc(10px + env(safe-area-inset-bottom));
-    border-top: 1px solid #dec9ce;
-    background: rgb(255 250 251 / 98%);
-    box-shadow: 0 -4px 18px rgb(70 36 40 / 8%);
+      11px max(14px, calc((100vw - 1130px) / 2))
+      calc(11px + env(safe-area-inset-bottom));
+    border-top: 1px solid #dfc1c5;
+    background: rgb(255 252 249 / 98%);
+    box-shadow: 0 -4px 18px rgb(50 30 20 / 9%);
   }
-  .audio-bar p { margin: 2px 0; }
-  #audioStatus { font-size: .9rem; font-weight: 850; }
-  #appStatus { font-size: .83rem; color: var(--muted); }
+
+  #audioStatus {
+    margin: 0;
+    font-size: .9rem;
+    font-weight: 800;
+  }
+
   #stopAudio { flex: 0 0 auto; }
 
+  footer {
+    color: var(--muted);
+    text-align: center;
+    font-size: .86rem;
+  }
+
   @media (max-width: 850px) {
-    .settings-grid, .profile-grid, .entry-grid {
+    .profile-grid, .settings-grid, .entry-options {
       grid-template-columns: 1fr;
     }
-    .paragraph-controls { grid-template-columns: 1fr; }
+    .paragraph-tools { grid-template-columns: 1fr; }
   }
+
   @media (max-width: 650px) {
     .wrap { width: calc(100% - 18px); }
     .panel { padding: 17px 12px; }
-    .grid, .mode-grid { grid-template-columns: 1fr; }
+    .grid, .mode-controls { grid-template-columns: 1fr; }
     .toolbar > button { flex: 1 1 140px; }
     .card { padding: 13px; }
-    .nav a { font-size: .82rem; padding: 7px 10px; }
     .audio-bar {
       flex-direction: column;
       align-items: stretch;
       gap: 7px;
     }
-    body { padding-bottom: 200px; }
+    body { padding-bottom: 165px; }
+    .nav-links a { padding: 7px 10px; font-size: .82rem; }
   }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
+
   @media print {
     body { padding: 0; background: #fff; color: #000; }
     body > * { display: none !important; }
     body > #printReport { display: block !important; }
     #printReport { padding: 10px; font-size: 11pt; }
     #printReport h1 { font-size: 20pt; }
-    #printReport table { font-size: 9pt; table-layout: fixed; }
+    #printReport table { table-layout: fixed; font-size: 9pt; }
     #printReport th, #printReport td {
-      border: 1px solid #999;
       padding: 6px;
+      border: 1px solid #999;
       overflow-wrap: anywhere;
     }
     #printReport th { background: #eee; color: #000; }
     #printReport tr { break-inside: avoid; }
+    #printReport p { white-space: pre-wrap; }
   }
 </style>
 </head>
@@ -519,7 +609,15 @@
 <body>
 <a class="skip" href="#main">跳到練習內容</a>
 
-<nav class="nav" aria-label="各部分導覽">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">第十三課 · 詞語 · 成語 · 課文默寫</p>
+    <h1>輝煌的皇宮——北京故宮<br>中文默寫練習</h1>
+    <p>🔊 聽讀 → ✍️ 默寫 → ✅ 核對 → 📝 記錄難點 → 🎯 針對性重練</p>
+  </div>
+</header>
+
+<nav class="top-nav" aria-label="各部分導覽">
   <div class="wrap nav-links">
     <a href="#settings">聲音／學生</a>
     <a href="#part1">一、詞語</a>
@@ -529,18 +627,10 @@
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">第十三課 · 中文默寫練習</p>
-    <h1>輝煌的皇宮<br>——北京故宮</h1>
-    <p>🔊 聽讀 → ✍️ 默寫 → ✅ 核對 → 📝 記錄難點 → 🎯 針對性重練</p>
-  </div>
-</header>
-
 <main id="main" class="wrap">
   <noscript>
     <section class="panel">
-      請啟用 JavaScript，才能使用朗讀、核對和記錄功能。
+      請啟用 JavaScript，才能使用朗讀、核對及記錄功能。
     </section>
   </noscript>
 
@@ -549,15 +639,15 @@
     <h2 id="settingsTitle">🔊 聲音設定與學生紀錄</h2>
 
     <div class="profile-grid">
-      <label class="field" for="studentSelect">
+      <label class="field" for="profileSelect">
         目前學生代號
-        <select id="studentSelect"></select>
+        <select id="profileSelect"></select>
       </label>
 
-      <label class="field" for="newStudent">
+      <label class="field" for="newProfile">
         新增或切換學生代號
         <input
-          id="newStudent"
+          id="newProfile"
           type="text"
           maxlength="50"
           autocomplete="off"
@@ -565,36 +655,36 @@
         >
       </label>
 
-      <button id="addStudent" type="button" class="secondary">
+      <button id="addProfile" type="button" class="secondary">
         新增／切換
       </button>
     </div>
 
     <p class="small muted">
-      各學生的作答、難點及老師備註分開保存。
-      紀錄不會自動送給老師，請使用匯出功能交收。
+      不同學生的作答、難點及備註分開保存。
+      紀錄不會自動傳送給老師；請使用匯出功能。
     </p>
 
     <div class="settings-grid">
-      <label class="field" for="language">
+      <label class="field" for="languageSelect">
         朗讀語言
-        <select id="language">
+        <select id="languageSelect">
           <option value="zh-HK">粵語（香港）</option>
           <option value="zh-TW">國語（臺灣）</option>
           <option value="zh-CN">普通話</option>
         </select>
       </label>
 
-      <label class="field" for="voice">
+      <label class="field" for="voiceSelect">
         可用聲音
-        <select id="voice">
+        <select id="voiceSelect">
           <option value="">自動選擇合適聲音</option>
         </select>
       </label>
 
-      <label class="field" for="rate">
+      <label class="field" for="speedSelect">
         語速
-        <select id="rate">
+        <select id="speedSelect">
           <option value="0.2">0.2×</option>
           <option value="0.3">0.3×</option>
           <option value="0.5">0.5×</option>
@@ -605,92 +695,87 @@
       </label>
     </div>
 
-    <div class="checks">
+    <div class="check-options">
       <label class="check-label">
-        <input id="readMarks" type="checkbox" checked>
-        <span>課文朗讀時讀出標點名稱</span>
+        <input id="readPunctuation" type="checkbox" checked>
+        <span>課文讀出標點名稱</span>
       </label>
 
       <label class="check-label">
-        <input id="checkMarks" type="checkbox" checked>
-        <span>課文默寫也核對標點</span>
+        <input id="checkPunctuation" type="checkbox" checked>
+        <span>課文也核對標點</span>
       </label>
 
       <label class="check-label">
-        <input id="variants" type="checkbox" checked>
-        <span>接受列明的字形差異</span>
+        <input id="acceptVariants" type="checkbox" checked>
+        <span>接受常見字形差異</span>
       </label>
     </div>
 
     <div class="toolbar">
-      <button id="testSound" type="button" class="speak">🔊 測試聲音</button>
-      <button id="refreshVoices" type="button">↻ 重新載入聲音</button>
-      <button id="playAll" type="button" class="speak">
-        ▶ 播放各部分目前題目
+      <button id="testVoice" type="button" class="speak">🔊 測試聲音</button>
+      <button id="reloadVoices" type="button">↻ 重新載入聲音</button>
+      <button id="playEverything" type="button" class="speak">
+        ▶ 播放一至三部分目前全部題目
       </button>
     </div>
 
-    <p id="voiceNote" class="small muted" role="status"></p>
+    <p id="voiceHint" class="small muted" role="status">正在載入聲音……</p>
 
-    <div class="notice small">
+    <details class="notice" open>
+      <summary>播放與批改規則</summary>
       <p>
-        <strong>固定停頓：</strong>
-        每個播放項目結束後停頓3秒，包括最後一項。
+        <strong>每個播放項目結束後停頓3秒，包括最後一項。</strong>
+        整句模式以一句為一項；短段模式以一個短段為一項。
       </p>
       <p>
-        開啟標點朗讀時，會讀出「逗號、句號、頓號、分號、破折號」等名稱。
-        關閉後則使用自然朗讀。
+        「拆段播放」按原稿的分行播放；「整段朗讀」把整段視為一個項目。
+        長文字可能由語音引擎分小節處理，但不會因此額外加入3秒停頓。
       </p>
       <p>
-        詞語及成語忽略一般標點；課文按上方設定核對。
-        空格、換行、同類全形／半形標點及常見破折號輸入方式會統一處理。
+        預設讀出「逗號、句號、頓號、分號、開引號、關引號、破折號」等名稱。
+        如只想自然朗讀，可取消「課文讀出標點名稱」。
       </p>
       <p>
-        勾選字形差異時，接受：
-        <strong>羣／群、着／著、稜／棱、台／臺</strong>。
-        不會自動轉換其他簡繁字，也不會把近義詞當作原文。
-        「后妃」的「后」與「後方」的「後」不視作相同字。
+        詞語及成語忽略一般標點；課文按設定核對標點。
+        空格、換行及全形／半形的同類標點不影響評分。
       </p>
       <p>
-        抽題、重新排序或切換段落會保留原有作答；
-        「重設」只清除目前顯示題目的作答及批改結果。
-      </p>
-    </div>
-
-    <details id="textReview" class="notice warning" open>
-      <summary>老師發佈前：請核對教材文字</summary>
-      <p>① 成語「模梭兩可」已按通行寫法修為「模稜兩可」。</p>
-      <p>
-        ② 原輸入「少數亭台樓／閣立於園1中央。」，
-        本版暫整理為「少數亭台樓閣／立於園中央。」。
+        常見字形差異包括：
+        羣／群、祕／秘、着／著、裏／裡、衞／衛。
+        不會自動接受簡體字、近義詞或不同內容。
       </p>
       <p>
-        本版未取得課本原頁作逐字核對。
-        第二項的相關短段及整句，未確認前不播放、不計分。
-        如課本不同，請先修改程式開頭的
-        <code>REVIEW_LINE</code>。
+        更改批改規則後，受影響的題目會回到「尚未批改」，
+        請重新核對。歷史錯誤紀錄不會被清除。
       </p>
-
-      <label class="check-label">
-        <input id="confirmText" type="checkbox">
-        <span>老師已對照課本，確認「立於園中央。」正確，啟用相關題目</span>
-      </label>
     </details>
 
-    <p id="storageNote" class="small muted" role="status"></p>
+    <div class="notice gold small">
+      <p>
+        <strong>文字核對：</strong>
+        原輸入「模梭兩可」已修正為「模稜兩可」。
+        課名中的分隔符號統一為「——」。
+      </p>
+      <p>課文內容及數字沿用老師提供的版本，沒有自行改寫。</p>
+    </div>
+
+    <p id="storageHint" class="small muted" role="status"></p>
+
     <p class="small muted">
-      本頁不依賴外部程式庫，也沒有上傳作答的功能。
-      如使用遠端／雲端語音，朗讀文字可能交由該語音服務處理。
-      老師紀錄區不是密碼保護的考試後台，正式測驗時請另作安排。
+      本頁沒有上傳作答或紀錄的程式，也沒有外部程式庫。
+      如選用雲端語音，朗讀文字可能交由該語音服務處理。
+      老師紀錄區不是密碼保護的考試後台。
     </p>
   </section>
 
   <section id="part1" class="panel" aria-labelledby="part1Title">
-    <span class="part-label">第一部分 · 詞語及成語</span>
-    <h2 id="part1Title">📚 第十三課重點詞語</h2>
+    <span class="part-label">第一部分</span>
+    <h2 id="part1Title">📚 重點詞語：第十三課</h2>
+
     <p class="intro">
-      《輝煌的皇宮——北京故宮》。
-      完整詞庫共15項，預設抽7題；可改為全部15題。
+      《輝煌的皇宮——北京故宮》共15個重點詞語。
+      新學生預設抽7題；也可顯示全部15題。
     </p>
 
     <details class="bank">
@@ -700,14 +785,16 @@
 
     <div id="tools1" class="toolbar"></div>
     <div id="score1" class="score" role="status" aria-live="polite"></div>
-    <div id="questions1" class="grid"></div>
+    <div id="grid1" class="grid"></div>
   </section>
 
   <section id="part2" class="panel" aria-labelledby="part2Title">
     <span class="part-label">第二部分</span>
     <h2 id="part2Title">📖 成語單元三</h2>
+
     <p class="intro">
-      聽成語填空。完整詞庫共8項，預設抽3題；可改為全部8題。
+      聽成語填空，共8項。新學生預設抽3題；
+      也可顯示全部8題。
     </p>
 
     <details class="bank">
@@ -717,53 +804,55 @@
 
     <div id="tools2" class="toolbar"></div>
     <div id="score2" class="score" role="status" aria-live="polite"></div>
-    <div id="questions2" class="grid"></div>
+    <div id="grid2" class="grid"></div>
   </section>
 
   <section id="part3" class="panel" aria-labelledby="part3Title">
     <span class="part-label">第三部分</span>
     <h2 id="part3Title">🏯 課文默寫：第二、三、六段</h2>
+
     <p class="intro">
-      可先分小段聆聽，再填寫整句；也可使用短段模式逐小段練習。
+      可先拆成短段聆聽，再填寫整句；
+      也可切換至短段模式，逐小段練習。
     </p>
 
-    <div class="mode-grid">
-      <label class="field" for="mode">
+    <div class="mode-controls">
+      <label class="field" for="p3Mode">
         默寫模式
-        <select id="mode">
+        <select id="p3Mode">
           <option value="sentence">整句默寫</option>
           <option value="chunk">短段默寫</option>
         </select>
       </label>
 
-      <label class="field" for="scope">
+      <label class="field" for="paragraphSelect">
         顯示段落
-        <select id="scope">
+        <select id="paragraphSelect">
           <option value="all">第二、三、六段全部</option>
-          <option value="p2">第二段</option>
-          <option value="p3">第三段</option>
-          <option value="p6">第六段</option>
+          <option value="para2">第二段</option>
+          <option value="para3">第三段</option>
+          <option value="para6">第六段</option>
         </select>
       </label>
     </div>
 
-    <div id="paraControls" class="paragraph-controls"></div>
+    <div id="paragraphTools" class="paragraph-tools"></div>
 
     <div class="notice small">
-      <p id="modeNote"></p>
+      <p id="modeSummary"></p>
       <p>
-        <strong>拆段播放：</strong>每一小段都是獨立項目，段與段之間停頓3秒。<br>
-        <strong>整段朗讀：</strong>整個自然段作為一個項目，結束後停頓3秒。
+        每題可獨立聽讀、批改及顯示答案。
+        整句模式另設「拆段播放」，每個短段之間停頓3秒。
       </p>
       <p>
-        文字框可按 Enter 換行；
+        在文字框按 Enter 可換行；
         按 Ctrl＋Enter 或 ⌘＋Enter 可核對該題。
       </p>
     </div>
 
     <div id="tools3" class="toolbar"></div>
     <div id="score3" class="score" role="status" aria-live="polite"></div>
-    <div id="questions3" class="grid sentence-grid"></div>
+    <div id="grid3" class="grid sentence-grid"></div>
   </section>
 
   <section id="records" class="panel" aria-labelledby="recordsTitle">
@@ -773,73 +862,72 @@
     <div class="notice small">
       <p>
         <strong>答錯不等於不認識。</strong>
-        非空白錯答會自動列為「待確認」，
-        老師再判斷是「不認識、需鞏固」還是「已掌握」。
+        非空白錯答會自動列入「待確認」，再由老師判定
+        「不認識、需鞏固、已掌握」。
       </p>
       <p>
-        如只想記錄整句中的一個字或詞，可在題目按「老師記錄」，
-        再把文字改成該字詞，例如「巍」、「琉璃瓦」或「別具匠心」。
+        如學生只是不懂一句中的個別字詞，可在原題按「老師記錄」，
+        再把文字改成「巍峨」「琉璃瓦」「磬」等具體難點。
       </p>
       <p>
-        答對不會自動改為「已掌握」。
-        已掌握項目如再次出現新的錯答，會回到「待確認」。
-        同一答案連按批改，不會重複累計錯誤核對次數。
+        答對不會自動標為「已掌握」；
+        已掌握項目若再有新的錯答，會回到「待確認」。
       </p>
       <p>
-        重設練習不會清除這裏的難點、備註及歷史錯誤紀錄。
-        備份含學生作答及老師觀察，請妥善保存。
+        同一份未更改作答連按批改，不會重複累計錯誤次數。
+        重設練習不會刪除難點及歷史紀錄。
       </p>
     </div>
 
-    <div id="recSummary" class="score" role="status" aria-live="polite"></div>
+    <div id="recordSummary" class="score" role="status" aria-live="polite"></div>
 
     <div class="toolbar">
-      <button id="exportJSON" type="button" class="secondary">
-        💾 匯出目前學生JSON備份
+      <button id="exportJson" type="button" class="secondary">
+        💾 匯出學生JSON備份
       </button>
-      <button id="importJSON" type="button">📂 匯入JSON備份</button>
-      <input id="fileInput" type="file" accept=".json,application/json" hidden>
-      <button id="exportCSV" type="button">📊 匯出難點CSV</button>
-      <button id="print" type="button">🖨️ 列印全部難點</button>
-      <button id="deleteStudent" type="button" class="danger">
+      <button id="importJson" type="button">📂 匯入JSON備份</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+      <button id="exportCsv" type="button">📊 匯出難點CSV</button>
+      <button id="printRecords" type="button">🖨️ 列印全部難點</button>
+      <button id="deleteProfile" type="button" class="danger">
         刪除目前學生紀錄
       </button>
     </div>
 
     <p class="small muted">
-      JSON可還原目前學生的作答、批改、難點、草稿及老師備註。
-      匯入時會建立副本，不覆蓋原有紀錄。
-      CSV供查看及整理，不能用來還原本頁作答。
+      JSON包含目前學生的作答、批改、難點及備註，可供下次匯入。
+      CSV供試算表查看，不能還原本頁作答。
+      匯入JSON會建立另一份學生紀錄，不覆蓋原有紀錄。
     </p>
 
     <div class="entry-form">
       <h3>➕ 老師手動加入難點</h3>
 
-      <label class="field" for="draftText">
+      <label class="field" for="recordText">
         要記錄的字／詞／句（每行一項）
         <textarea
-          id="draftText"
+          id="recordText"
           rows="3"
           maxlength="6000"
-          placeholder="例如：巍&#10;琉璃瓦&#10;別具匠心"
+          placeholder="例如：巍峨&#10;琉璃瓦&#10;磬"
         ></textarea>
       </label>
 
-      <div class="entry-grid">
-        <label class="field" for="draftKind">
+      <div class="entry-options">
+        <label class="field" for="recordKind">
           項目種類
-          <select id="draftKind">
+          <select id="recordKind">
             <option>字</option>
             <option selected>詞語</option>
             <option>成語</option>
             <option>句子</option>
-            <option>短段</option>
+            <option>短句片段</option>
           </select>
         </label>
 
-        <label class="field" for="draftStatus">
+        <label class="field" for="recordStatus">
           掌握情況
-          <select id="draftStatus">
+          <select id="recordStatus">
             <option value="unknown">不認識</option>
             <option value="review">需鞏固</option>
             <option value="pending">待確認</option>
@@ -847,15 +935,15 @@
           </select>
         </label>
 
-        <label class="field" for="draftSource">
+        <label class="field" for="recordSource">
           來源
-          <select id="draftSource">
+          <select id="recordSource">
             <option value="">老師自訂／其他觀察</option>
           </select>
         </label>
       </div>
 
-      <button id="saveRecord" type="button" class="primary">
+      <button id="addRecord" type="button" class="primary">
         加入難點紀錄
       </button>
     </div>
@@ -865,15 +953,15 @@
       <textarea
         id="teacherNote"
         rows="3"
-        maxlength="5000"
-        placeholder="例如：詞義理解良好，但「巍、峨、緞」的字形仍需鞏固。"
+        maxlength="6000"
+        placeholder="例如：能理解詞義，但「巍、峨、磬」仍不熟悉；下次先作辨字及部件練習。"
       ></textarea>
     </label>
 
     <div class="record-controls">
-      <label class="field" for="filter">
+      <label class="field" for="recordFilter">
         顯示紀錄
-        <select id="filter">
+        <select id="recordFilter">
           <option value="todo">待練項目（未標為已掌握）</option>
           <option value="all">全部項目</option>
           <option value="pending">只看待確認</option>
@@ -884,16 +972,16 @@
       </label>
 
       <button id="selectTodo" type="button">選取全部待練項目</button>
-      <button id="selectNone" type="button">取消全部選取</button>
+      <button id="clearSelection" type="button">取消全部選取</button>
     </div>
 
-    <p id="selectedNote" class="small muted"></p>
+    <p id="selectedCount" class="small muted"></p>
 
     <div
       class="table-wrap"
       tabindex="0"
       role="region"
-      aria-label="難點紀錄表，可左右捲動"
+      aria-label="老師難點紀錄表，可左右捲動"
     >
       <table>
         <thead>
@@ -908,7 +996,7 @@
             <th scope="col">操作</th>
           </tr>
         </thead>
-        <tbody id="recordRows"></tbody>
+        <tbody id="recordTableBody"></tbody>
       </table>
     </div>
 
@@ -916,37 +1004,33 @@
       <button id="playSelected" type="button" class="speak">
         ▶ 播放已選難點
       </button>
-      <button id="build" type="button" class="primary">
+      <button id="buildPractice" type="button" class="primary">
         🎯 建立新一輪針對性練習
       </button>
     </div>
 
-    <div id="practicePanel" class="practice-panel" hidden>
+    <div id="targetPanel" class="target-panel" hidden>
       <h3>🎯 本輪針對性練習</h3>
       <p class="small muted">
-        題目來自老師勾選的難點。
+        題目來自老師選取的難點。
         是否已掌握，仍由老師在紀錄表判定。
       </p>
-      <div id="toolsTarget" class="toolbar"></div>
-      <div id="scoreTarget" class="score" role="status" aria-live="polite"></div>
-      <div id="questionsTarget" class="grid"></div>
+      <div id="targetTools" class="toolbar"></div>
+      <div id="targetScore" class="score" role="status" aria-live="polite"></div>
+      <div id="targetGrid" class="grid"></div>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>第十三課《輝煌的皇宮——北京故宮》中文默寫</p>
-  <p>
-    顯示答案不會代填或覆蓋作答。
-    切換至其他頁面時會停止播放。請定期匯出JSON備份。
-  </p>
+  <p>第十三課《輝煌的皇宮——北京故宮》</p>
+  <p>顯示答案不會代填作答。切換至其他頁面時會停止播放。請定期匯出JSON。</p>
 </footer>
 
-<div class="audio-bar" aria-label="播放狀態與操作提示">
-  <div>
-    <p id="audioStatus" role="status" aria-live="polite">尚未播放，請先測試聲音。</p>
-    <p id="appStatus" role="status" aria-live="polite">準備好了。</p>
-  </div>
+<div class="audio-bar" aria-label="播放狀態">
+  <p id="audioStatus" role="status" aria-live="polite">
+    準備好了，請先測試聲音。
+  </p>
   <button id="stopAudio" type="button" class="danger" disabled>
     ■ 停止播放
   </button>
@@ -958,53 +1042,38 @@
 (() => {
   "use strict";
 
-  /*
-   * ==========================================================
-   * 教材內容
-   *
-   * REVIEW_LINE 是待老師對照課本的暫擬短段。
-   * 若課本不同，請先修改此處。
-   * 內容版本改變後，會使用另一個本機儲存空間，
-   * 不與舊文字版本混合。
-   * ==========================================================
-   */
+  /* ========================================================
+     一、教材內容
+     ======================================================== */
 
-  const REVIEW_LINE = "立於園中央。";
-  const LESSON = "lesson13-beijing-gugong";
-  const PAUSE_MS = 3000;
-  const PROFILE_LIMIT = 50;
-  const RECORD_LIMIT = 500;
+  const TITLE = "第十三課《輝煌的皇宮——北京故宮》";
 
-  const WORD_TEXT = [
+  const WORDS = [
     "宮殿", "精華", "巍峨", "雲端", "氣象萬千",
     "別具匠心", "風姿", "不愧", "輝煌", "圍繞",
     "富麗堂皇", "千姿百態", "隆重", "雅致", "陳列"
-  ];
-
-  const IDIOM_TEXT = [
-    "杞人憂天", "夜郎自大", "不屈不撓", "剛愎自用",
-    "臨渴掘井", "吹毛求疵", "甘之如飴", "模稜兩可"
-  ];
-
-  const WORDS = WORD_TEXT.map((text, i) => ({
-    id: `w${i + 1}`,
+  ].map((text, index) => ({
+    id: `w${index + 1}`,
     text,
-    section: "p1",
     kind: "詞語",
-    source: `第十三課 · 詞語${i + 1}`
+    part: "p1",
+    source: `第十三課 · 詞語${index + 1}`
   }));
 
-  const IDIOMS = IDIOM_TEXT.map((text, i) => ({
-    id: `i${i + 1}`,
+  const IDIOMS = [
+    "杞人憂天", "夜郎自大", "不屈不撓", "剛愎自用",
+    "臨渴掘井", "吹毛求疵", "甘之如飴", "模稜兩可"
+  ].map((text, index) => ({
+    id: `i${index + 1}`,
     text,
-    section: "p2",
     kind: "成語",
-    source: `成語單元三 · 第${i + 1}項`
+    part: "p2",
+    source: `成語單元三 · 第${index + 1}項`
   }));
 
   const PARAGRAPHS = [
     {
-      id: "p2",
+      id: "para2",
       label: "第二段",
       lines: `
 故宮是我國現存
@@ -1026,7 +1095,7 @@
       `
     },
     {
-      id: "p3",
+      id: "para3",
       label: "第三段",
       lines: `
 故宮的中心建築
@@ -1051,10 +1120,22 @@
 龍的圖案，
 千姿百態，
 氣象萬千。
+這裏是新皇帝登位、
+頒佈重要命令、
+慶祝節日、舉行隆重儀式的地方。
+當皇帝升座的時候，
+殿前的金鼎、
+熏爐裏升起香煙，
+金鐘、玉磬和笙、
+笛、簫、琴齊鳴，
+文武百官
+跪着三呼「萬歲」，
+充滿神祕、
+肅穆的氣氛。
       `
     },
     {
-      id: "p6",
+      id: "para6",
       label: "第六段",
       lines: `
 坤寧宮的後方
@@ -1065,7 +1146,7 @@
 園內的建築多數
 倚着圍牆而建，
 少數亭台樓閣
-${REVIEW_LINE}
+立於園中央。
 因此建築雖多，
 看起來也不擁擠。
 御花園不但
@@ -1086,35 +1167,34 @@ ${REVIEW_LINE}
     paragraph.chunks = paragraph.lines
       .trim()
       .split("\n")
-      .map(text => text.trim())
+      .map(line => line.trim())
       .filter(Boolean)
-      .map((text, i) => ({
-        id: `${paragraph.id}-c${i + 1}`,
+      .map((text, index) => ({
+        id: `${paragraph.id}-c${index + 1}`,
         text,
-        section: "p3",
-        kind: "短段",
+        kind: "短句片段",
+        part: "p3",
         paragraph: paragraph.id,
-        source: `${paragraph.label} · 短段${i + 1}`,
-        needsReview: paragraph.id === "p6" && text === REVIEW_LINE
+        source: `${paragraph.label} · 短段${index + 1}`
       }));
 
     CHUNKS.push(...paragraph.chunks);
     paragraph.sentences = [];
+
     let pieces = [];
 
     function finishSentence() {
       if (!pieces.length) return;
-      const number = paragraph.sentences.length + 1;
 
       const item = {
-        id: `${paragraph.id}-s${number}`,
+        id: `${paragraph.id}-s${paragraph.sentences.length + 1}`,
         text: pieces.map(piece => piece.text).join(""),
-        section: "p3",
         kind: "句子",
+        part: "p3",
         paragraph: paragraph.id,
-        source: `${paragraph.label} · 第${number}句`,
-        pieces: [...pieces],
-        needsReview: pieces.some(piece => piece.needsReview)
+        source:
+          `${paragraph.label} · 第${paragraph.sentences.length + 1}句`,
+        pieces: [...pieces]
       };
 
       paragraph.sentences.push(item);
@@ -1133,54 +1213,37 @@ ${REVIEW_LINE}
   const ALL_ITEMS = [...WORDS, ...IDIOMS, ...SENTENCES, ...CHUNKS];
   const ITEM_MAP = new Map(ALL_ITEMS.map(item => [item.id, item]));
 
-  const CONTENT_ID = (() => {
-    const text = JSON.stringify(ALL_ITEMS.map(item => [item.id, item.text]));
-    let hash = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
-    }
-    return (hash >>> 0).toString(36);
-  })();
-
-  const STORAGE_KEY = `chinese-dictation-${LESSON}-${CONTENT_ID}`;
-
-  const STATUS = {
+  const STATUS_LABELS = {
     pending: "待確認",
     unknown: "不認識",
     review: "需鞏固",
     mastered: "已掌握"
   };
-  const KINDS = ["字", "詞語", "成語", "句子", "短段"];
+
+  const KINDS = ["字", "詞語", "成語", "句子", "短句片段"];
+  const LESSON_ID = "chinese-palace-beijing-lesson13-v1";
+  const FORMAT = "chinese-dictation-profile-v1";
+  const STORAGE_KEY = "chinese-palace-beijing-lesson13-storage-v1";
+  const PAUSE_MS = 3000;
 
   const DEFAULT_SETTINGS = {
     language: "zh-HK",
-    voice: "",
+    voiceKey: "",
     rate: "0.8",
-    readMarks: true,
-    checkMarks: true,
-    variants: true,
-    confirmed: false
+    readPunctuation: true,
+    checkPunctuation: true,
+    acceptVariants: true
   };
 
-  /*
-   * ==========================================================
-   * 基本工具
-   * ==========================================================
-   */
+  /* ========================================================
+     二、基本工具
+     ======================================================== */
 
   const $ = id => document.getElementById(id);
-  const now = () => new Date().toISOString();
-  const owns = (object, key) =>
-    Object.prototype.hasOwnProperty.call(object, key);
 
   const speechSupported =
     "speechSynthesis" in window &&
     "SpeechSynthesisUtterance" in window;
-
-  function uid() {
-    return "u" + Date.now().toString(36) +
-      Math.random().toString(36).slice(2, 10);
-  }
 
   function el(tag, className = "", text = "") {
     const element = document.createElement(tag);
@@ -1189,7 +1252,7 @@ ${REVIEW_LINE}
     return element;
   }
 
-  function btn(text, handler, className = "", audio = false) {
+  function makeButton(text, handler, className = "", audio = false) {
     const element = el("button", className, text);
     element.type = "button";
     if (audio && !speechSupported) element.disabled = true;
@@ -1197,110 +1260,118 @@ ${REVIEW_LINE}
     return element;
   }
 
-  function str(value, limit = 4000) {
+  function uid() {
+    return "u" + Date.now().toString(36) +
+      Math.random().toString(36).slice(2, 10);
+  }
+
+  function now() {
+    return new Date().toISOString();
+  }
+
+  function safeString(value, limit = 4000) {
     return typeof value === "string" ? value.slice(0, limit) : "";
   }
 
-  function obj(value) {
-    return value && typeof value === "object" && !Array.isArray(value)
-      ? value : {};
-  }
-
-  function count(value) {
+  function safeCount(value) {
     const number = Number(value);
     return Number.isFinite(number)
       ? Math.max(0, Math.min(1000000, Math.floor(number)))
       : 0;
   }
 
-  function shuffle(items, forceChange = false) {
+  function asObject(value) {
+    return value && typeof value === "object" && !Array.isArray(value)
+      ? value
+      : {};
+  }
+
+  function shuffled(items, forceChange = false) {
     const result = [...items];
+
     for (let i = result.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [result[i], result[j]] = [result[j], result[i]];
     }
+
     if (
-      forceChange && result.length > 1 &&
-      result.every((value, i) => value === items[i])
+      forceChange &&
+      result.length > 1 &&
+      result.every((item, index) => item === items[index])
     ) {
       result.push(result.shift());
     }
+
     return result;
   }
 
-  function notify(text) {
-    if ($("appStatus").textContent !== text) {
-      $("appStatus").textContent = text;
-    }
-  }
-
-  function audioSay(text) {
-    if ($("audioStatus").textContent !== text) {
-      $("audioStatus").textContent = text;
-    }
+  function announce(text) {
+    $("audioStatus").textContent = text;
   }
 
   function goTo(id) {
     $(id).scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto" : "smooth",
+        ? "auto"
+        : "smooth",
       block: "start"
     });
   }
 
-  /*
-   * ==========================================================
-   * 學生資料及載入驗證
-   * ==========================================================
-   */
+  /* ========================================================
+     三、學生資料與本機儲存
+     ======================================================== */
 
-  function newProfile(name = "學生 A") {
+  function freshProfile(name = "學生 A") {
     return {
       id: uid(),
-      name: str(name, 50).trim() || "學生 A",
+      name: safeString(name, 50).trim() || "學生 A",
       answers: {},
       grades: {},
       stats: {},
       records: [],
       active: {
-        p1: shuffle(WORDS.map(item => item.id)).slice(0, 7),
-        p2: shuffle(IDIOMS.map(item => item.id)).slice(0, 3)
+        p1: shuffled(WORDS.map(item => item.id)).slice(0, 7),
+        p2: shuffled(IDIOMS.map(item => item.id)).slice(0, 3)
       },
       mode: "sentence",
-      scope: "all",
+      paragraph: "all",
       practice: [],
       notes: "",
-      draft: {text: "", kind: "詞語", status: "unknown", source: ""},
       updatedAt: now()
     };
   }
 
   function cleanProfile(value) {
-    const raw = obj(value);
-    const profile = newProfile(str(raw.name, 50));
-    const validId = value =>
-      typeof value === "string" &&
-      /^[A-Za-z0-9_-]{1,120}$/.test(value);
+    const raw = asObject(value);
+    const clean = freshProfile(safeString(raw.name, 50));
 
-    if (validId(raw.id)) profile.id = raw.id;
+    if (
+      typeof raw.id === "string" &&
+      /^[A-Za-z0-9_-]{1,120}$/.test(raw.id)
+    ) {
+      clean.id = raw.id;
+    }
 
-    const seenRecords = new Set();
-    profile.records = [];
+    const recordIds = new Set();
 
     if (Array.isArray(raw.records)) {
-      raw.records.slice(0, RECORD_LIMIT).forEach(value => {
-        const record = obj(value);
-        const text = str(record.text, 2000).trim();
+      raw.records.slice(0, 500).forEach(value => {
+        const record = asObject(value);
+        const text = safeString(record.text, 3000).trim();
         if (!text) return;
 
-        let id = record.id;
-        if (!validId(id) || seenRecords.has(id)) id = uid();
-        seenRecords.add(id);
+        let id = safeString(record.id, 120);
+        if (!/^[A-Za-z0-9_-]{1,120}$/.test(id) || recordIds.has(id)) {
+          id = uid();
+        }
+        recordIds.add(id);
 
-        const status = owns(STATUS, record.status)
-          ? record.status : "pending";
+        const status = Object.prototype.hasOwnProperty.call(
+          STATUS_LABELS, record.status
+        ) ? record.status : "pending";
 
-        profile.records.push({
+        clean.records.push({
           id,
           text,
           kind: KINDS.includes(record.kind) ? record.kind : "詞語",
@@ -1310,119 +1381,119 @@ ${REVIEW_LINE}
               )].slice(0, 30)
             : [],
           status,
-          note: str(record.note, 2000),
+          note: safeString(record.note, 3000),
           selected: typeof record.selected === "boolean"
-            ? record.selected : status !== "mastered",
+            ? record.selected
+            : status !== "mastered",
           auto: record.auto === true,
-          errors: count(record.errors),
-          lastWrong: str(record.lastWrong, 4000),
-          updatedAt: str(record.updatedAt, 60) || now()
+          wrongCount: safeCount(record.wrongCount),
+          lastWrong: safeString(record.lastWrong, 4000),
+          createdAt: safeString(record.createdAt, 60) || now(),
+          updatedAt: safeString(record.updatedAt, 60) || now()
         });
       });
     }
 
-    const allowed = new Set([
+    const allowedIds = new Set([
       ...ITEM_MAP.keys(),
-      ...profile.records.map(record => `review-${record.id}`)
+      ...clean.records.map(record => `review-${record.id}`)
     ]);
 
-    Object.entries(obj(raw.answers)).forEach(([id, answer]) => {
-      if (allowed.has(id) && typeof answer === "string") {
-        profile.answers[id] = answer.slice(0, 4000);
+    Object.entries(asObject(raw.answers)).forEach(([id, answer]) => {
+      if (allowedIds.has(id) && typeof answer === "string") {
+        clean.answers[id] = answer.slice(0, 4000);
       }
     });
 
-    Object.entries(obj(raw.grades)).forEach(([id, value]) => {
-      const grade = obj(value);
+    Object.entries(asObject(raw.grades)).forEach(([id, value]) => {
+      const grade = asObject(value);
       if (
-        allowed.has(id) &&
+        allowedIds.has(id) &&
         ["correct", "wrong", "empty"].includes(grade.state)
       ) {
-        profile.grades[id] = {
+        clean.grades[id] = {
           state: grade.state,
-          key: str(grade.key, 20000),
-          at: str(grade.at, 60)
+          signature: safeString(grade.signature, 16000),
+          at: safeString(grade.at, 60)
         };
       }
     });
 
-    Object.entries(obj(raw.stats)).forEach(([id, value]) => {
-      if (!allowed.has(id)) return;
-      const stat = obj(value);
-      const checks = count(stat.checks);
+    Object.entries(asObject(raw.stats)).forEach(([id, value]) => {
+      if (!allowedIds.has(id)) return;
+      const stat = asObject(value);
+      const checks = safeCount(stat.checks);
 
-      profile.stats[id] = {
+      clean.stats[id] = {
         checks,
-        wrong: Math.min(checks, count(stat.wrong)),
-        lastAnswer: str(stat.lastAnswer, 4000),
+        wrong: Math.min(checks, safeCount(stat.wrong)),
+        lastAnswer: safeString(stat.lastAnswer, 4000),
         lastState: ["correct", "wrong"].includes(stat.lastState)
-          ? stat.lastState : "",
-        lastAt: str(stat.lastAt, 60)
+          ? stat.lastState
+          : "",
+        lastAt: safeString(stat.lastAt, 60)
       };
     });
 
-    const active = obj(raw.active);
+    const rawActive = asObject(raw.active);
+
     ["p1", "p2"].forEach(key => {
       const pool = key === "p1" ? WORDS : IDIOMS;
-      const ids = new Set(pool.map(item => item.id));
-      const selected = Array.isArray(active[key])
-        ? [...new Set(active[key].filter(id => ids.has(id)))]
+      const allowed = new Set(pool.map(item => item.id));
+
+      const ids = Array.isArray(rawActive[key])
+        ? [...new Set(rawActive[key].filter(id => allowed.has(id)))]
         : [];
 
-      if (selected.length) profile.active[key] = selected;
+      if (ids.length) clean.active[key] = ids;
     });
 
-    profile.mode = raw.mode === "chunk" ? "chunk" : "sentence";
-    profile.scope = ["all", "p2", "p3", "p6"].includes(raw.scope)
-      ? raw.scope : "all";
+    clean.mode = raw.mode === "chunk" ? "chunk" : "sentence";
+    clean.paragraph = ["all", "para2", "para3", "para6"].includes(raw.paragraph)
+      ? raw.paragraph
+      : "all";
 
-    profile.practice = Array.isArray(raw.practice)
-      ? [...new Set(raw.practice.filter(id => seenRecords.has(id)))]
+    clean.practice = Array.isArray(raw.practice)
+      ? [...new Set(raw.practice.filter(id => recordIds.has(id)))]
       : [];
 
-    profile.notes = str(raw.notes, 5000);
-    profile.updatedAt = str(raw.updatedAt, 60) || now();
+    clean.notes = safeString(raw.notes, 6000);
+    clean.updatedAt = safeString(raw.updatedAt, 60) || now();
 
-    const draft = obj(raw.draft);
-    profile.draft = {
-      text: str(draft.text, 6000),
-      kind: KINDS.includes(draft.kind) ? draft.kind : "詞語",
-      status: owns(STATUS, draft.status) ? draft.status : "unknown",
-      source: ITEM_MAP.has(draft.source) ? draft.source : ""
-    };
-
-    return profile;
+    return clean;
   }
 
   function cleanSettings(value) {
-    const raw = obj(value);
-    const result = {...DEFAULT_SETTINGS};
+    const raw = asObject(value);
+    const clean = {...DEFAULT_SETTINGS};
 
     if (["zh-HK", "zh-TW", "zh-CN"].includes(raw.language)) {
-      result.language = raw.language;
+      clean.language = raw.language;
     }
-    if (["0.2", "0.3", "0.5", "0.6", "0.8", "1"].includes(raw.rate)) {
-      result.rate = raw.rate;
-    }
-    result.voice = str(raw.voice, 1500);
 
-    ["readMarks", "checkMarks", "variants", "confirmed"].forEach(key => {
-      if (typeof raw[key] === "boolean") result[key] = raw[key];
+    if (["0.2", "0.3", "0.5", "0.6", "0.8", "1"].includes(raw.rate)) {
+      clean.rate = raw.rate;
+    }
+
+    clean.voiceKey = safeString(raw.voiceKey, 1500);
+
+    ["readPunctuation", "checkPunctuation", "acceptVariants"].forEach(key => {
+      if (typeof raw[key] === "boolean") clean[key] = raw[key];
     });
 
-    return result;
+    return clean;
   }
 
   let initialStorageWarning = "";
 
   function loadModel() {
-    const first = newProfile();
+    const first = freshProfile();
+
     const fallback = {
-      version: 1,
-      lesson: LESSON,
-      content: CONTENT_ID,
-      current: first.id,
+      format: FORMAT,
+      lessonId: LESSON_ID,
       settings: {...DEFAULT_SETTINGS},
+      currentId: first.id,
       profiles: [first]
     };
 
@@ -1433,18 +1504,16 @@ ${REVIEW_LINE}
       const raw = JSON.parse(stored);
 
       if (
-        raw.version !== 1 ||
-        raw.lesson !== LESSON ||
-        raw.content !== CONTENT_ID ||
+        raw.format !== FORMAT ||
+        raw.lessonId !== LESSON_ID ||
         !Array.isArray(raw.profiles)
       ) {
-        throw new Error("資料格式不相符");
+        initialStorageWarning =
+          "本機資料格式不相符，未載入。請保留原有JSON備份。";
+        return fallback;
       }
 
-      const profiles = raw.profiles
-        .slice(0, PROFILE_LIMIT)
-        .map(cleanProfile);
-
+      const profiles = raw.profiles.slice(0, 50).map(cleanProfile);
       if (!profiles.length) profiles.push(first);
 
       const seen = new Set();
@@ -1454,159 +1523,211 @@ ${REVIEW_LINE}
       });
 
       return {
-        version: 1,
-        lesson: LESSON,
-        content: CONTENT_ID,
-        current: profiles.some(profile => profile.id === raw.current)
-          ? raw.current : profiles[0].id,
+        format: FORMAT,
+        lessonId: LESSON_ID,
         settings: cleanSettings(raw.settings),
+        currentId: profiles.some(profile => profile.id === raw.currentId)
+          ? raw.currentId
+          : profiles[0].id,
         profiles
       };
     } catch (error) {
       initialStorageWarning =
-        "未能讀取本機儲存。仍可使用練習，離開前請匯出JSON備份。";
+        "未能讀取本機儲存。仍可練習，請務必匯出JSON備份。";
       return fallback;
     }
   }
 
-  const model = loadModel();
-  const cfg = model.settings;
+  let model = loadModel();
+  const settings = model.settings;
   let saveTimer = null;
 
-  function current() {
-    return model.profiles.find(profile => profile.id === model.current)
+  function profile() {
+    return model.profiles.find(item => item.id === model.currentId)
       || model.profiles[0];
   }
 
   function saveNow() {
     window.clearTimeout(saveTimer);
+
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(model));
-      $("storageNote").textContent =
-        "已儲存至此瀏覽器；本機儲存不是永久備份，請定期匯出JSON。";
+      $("storageHint").textContent =
+        initialStorageWarning ||
+        "已儲存至此瀏覽器。本機儲存不是永久備份，請定期匯出JSON。";
     } catch (error) {
-      $("storageNote").textContent =
+      $("storageHint").textContent =
         "本機儲存未能完成，可能被禁止或空間不足。" +
-        "目前仍可作答，離開前請務必匯出JSON備份。";
+        "仍可作答，離開前請匯出JSON備份。";
     }
   }
 
   function touch() {
-    current().updatedAt = now();
+    profile().updatedAt = now();
     window.clearTimeout(saveTimer);
     saveTimer = window.setTimeout(saveNow, 350);
   }
 
-  /*
-   * ==========================================================
-   * 文字及批改規則
-   * ==========================================================
-   */
+  /* ========================================================
+     四、文字及批改規則
+     ======================================================== */
 
-  const PUNCT_MAP = {
+  const ASCII_PUNCTUATION = {
     ",": "，", ".": "。", "!": "！", "?": "？",
     ";": "；", ":": "：", "(": "（", ")": "）"
   };
 
-  const VARIANT_MAP = {
+  const VARIANTS = {
     "羣": "群",
+    "祕": "秘",
     "著": "着",
-    "棱": "稜",
-    "臺": "台"
+    "裏": "裡",
+    "衞": "衛"
   };
 
-  function standard(text) {
-    let result = String(text ?? "")
+  function standardPunctuation(value) {
+    let text = String(value ?? "")
       .normalize("NFKC")
       .replace(/[\u200B-\u200D\uFEFF]/g, "")
       .replace(/(?:…|\.{3,})+/g, "……")
-      .replace(/—+|-{2,}/g, "——")
-      .replace(/[,.!?;:()]/g, mark => PUNCT_MAP[mark])
+      .replace(/(?:—+|-{2,})/g, "——")
+      .replace(/[,.!?;:()]/g, symbol => ASCII_PUNCTUATION[symbol])
       .replace(/“/g, "「")
       .replace(/”/g, "」")
       .replace(/‘/g, "『")
       .replace(/’/g, "』");
 
     let opening = true;
-    result = result.replace(/"/g, () => {
-      const mark = opening ? "「" : "」";
+    text = text.replace(/"/g, () => {
+      const symbol = opening ? "「" : "」";
       opening = !opening;
-      return mark;
+      return symbol;
     });
 
-    return result;
+    return text;
   }
 
-  function applyVariants(text) {
-    return text.replace(/[羣著棱臺]/g, char => VARIANT_MAP[char]);
+  function answerKey(value, ignorePunctuation) {
+    let text = standardPunctuation(value)
+      .replace(/\s+/g, "")
+      .toLowerCase();
+
+    if (settings.acceptVariants) {
+      text = text.replace(/[羣祕著裏衞]/g, character => VARIANTS[character]);
+    }
+
+    if (ignorePunctuation) text = text.replace(/\p{P}/gu, "");
+
+    return text;
   }
 
-  function answerKey(text, ignorePunctuation) {
-    let result = standard(text).replace(/\s+/g, "");
-    if (cfg.variants) result = applyVariants(result);
-    if (ignorePunctuation) result = result.replace(/\p{P}/gu, "");
-    return result;
+  function sentenceLike(item) {
+    return item.part === "p3" ||
+      item.kind === "句子" ||
+      item.kind === "短句片段";
   }
 
-  function identity(text) {
-    return applyVariants(standard(text).replace(/\s+/g, ""));
+  function strictPunctuation(item) {
+    return sentenceLike(item) && settings.checkPunctuation;
   }
 
-  function isSentence(item) {
-    return item.section === "p3" ||
-      item.kind === "句子" || item.kind === "短段";
-  }
-
-  function strictMarks(item) {
-    return isSentence(item) && cfg.checkMarks;
-  }
-
-  function enabled(item) {
-    return !item.needsReview || cfg.confirmed;
-  }
-
-  function gradeKey(item) {
+  function gradeSignature(item) {
     return JSON.stringify([
       item.text,
-      current().answers[item.id] || "",
-      strictMarks(item),
-      cfg.variants
+      profile().answers[item.id] || "",
+      strictPunctuation(item),
+      settings.acceptVariants
     ]);
   }
 
   function validGrade(item) {
-    const grade = current().grades[item.id];
-    return grade && grade.key === gradeKey(item) ? grade : null;
+    const grade = profile().grades[item.id];
+
+    return grade && grade.signature === gradeSignature(item)
+      ? grade
+      : null;
   }
 
-  const MARK_NAMES = {
-    "，": "逗號", "。": "句號", "！": "感嘆號",
-    "？": "問號", "、": "頓號", "；": "分號",
-    "：": "冒號", "「": "開引號", "」": "關引號",
-    "『": "開內引號", "』": "關內引號",
-    "（": "開括號", "）": "關括號",
-    "……": "省略號", "——": "破折號"
+  const PUNCTUATION_NAMES = {
+    "，": "逗號",
+    "。": "句號",
+    "！": "感嘆號",
+    "？": "問號",
+    "、": "頓號",
+    "；": "分號",
+    "：": "冒號",
+    "「": "開引號",
+    "」": "關引號",
+    "『": "開內引號",
+    "』": "關內引號",
+    "（": "開括號",
+    "）": "關括號",
+    "……": "省略號",
+    "——": "破折號"
   };
 
   function spokenText(item) {
-    const text = standard(item.text);
-    if (!cfg.readMarks || !isSentence(item)) return text;
+    const text = standardPunctuation(item.text);
+
+    if (!settings.readPunctuation || !sentenceLike(item)) {
+      return text;
+    }
 
     return text.replace(
       /……|——|[，。！？、；：「」『』（）]/g,
-      mark => `，${MARK_NAMES[mark]}，`
+      symbol => `，${PUNCTUATION_NAMES[symbol]}，`
     );
   }
 
   /*
-   * ==========================================================
-   * 語音及3秒停頓佇列
-   * ==========================================================
+   * 將長朗讀分成較短的引擎請求。
+   * 這些是同一項目內部的小節，不額外加入3秒停頓。
    */
+  function speechSegments(item, rate) {
+    const text = spokenText(item);
+    const limit = rate <= 0.3 ? 8 : rate <= 0.6 ? 14 : 24;
+    const phrases = text.match(/[^，。！？；：、]+[，。！？；：、]?/gu)
+      || [text];
 
-  let voices = [];
-  let audioToken = 0;
-  let nextTimer = null;
+    const segments = [];
+    let buffer = "";
+
+    phrases.forEach(phrase => {
+      const chars = Array.from(phrase);
+
+      while (chars.length > limit) {
+        if (buffer) {
+          segments.push(buffer);
+          buffer = "";
+        }
+        segments.push(chars.splice(0, limit).join(""));
+      }
+
+      const remainder = chars.join("");
+
+      if (
+        buffer &&
+        Array.from(buffer + remainder).length > limit
+      ) {
+        segments.push(buffer);
+        buffer = "";
+      }
+
+      buffer += remainder;
+    });
+
+    if (buffer.trim()) segments.push(buffer);
+
+    return segments.filter(text => text.replace(/\p{P}|\s/gu, ""));
+  }
+
+  /* ========================================================
+     五、語音播放佇列
+     ======================================================== */
+
+  let availableVoices = [];
+  let playbackToken = 0;
+  let pauseTimer = null;
   let countdownTimer = null;
   let activeUtterance = null;
   let activeButton = null;
@@ -1614,100 +1735,114 @@ ${REVIEW_LINE}
   let audioRunning = false;
 
   const views = new Map();
-  const revealed = new Set();
+  const revealedAnswers = new Set();
 
   function voiceKey(voice) {
     return JSON.stringify([voice.voiceURI, voice.name, voice.lang]);
   }
 
-  function matchesLanguage(voice) {
+  function languageMatches(voice, language) {
     const tag = String(voice.lang || "")
-      .replace(/_/g, "-").toLowerCase();
+      .replace(/_/g, "-")
+      .toLowerCase();
 
-    if (cfg.language === "zh-HK") {
+    if (language === "zh-HK") {
       return /^yue(?:-|$)/.test(tag) ||
         (/^zh(?:-|$)/.test(tag) && /(?:^|-)hk(?:-|$)/.test(tag));
     }
-    if (cfg.language === "zh-TW") {
+
+    if (language === "zh-TW") {
       return /^zh(?:-|$)/.test(tag) &&
         (/(?:^|-)tw(?:-|$)/.test(tag) || tag === "zh-hant");
     }
+
     return /^zh(?:-|$)/.test(tag) &&
       (/(?:^|-)cn(?:-|$)/.test(tag) || tag === "zh-hans");
   }
 
-  function selectedVoice() {
-    return voices.find(voice => voiceKey(voice) === cfg.voice) ||
-      voices.find(voice => voice.default) ||
-      voices.find(voice => voice.localService) ||
-      voices[0] || null;
+  function chosenVoice() {
+    return (
+      availableVoices.find(voice => voiceKey(voice) === settings.voiceKey) ||
+      availableVoices.find(voice => voice.default) ||
+      availableVoices.find(voice => voice.localService) ||
+      availableVoices[0] ||
+      null
+    );
   }
 
-  function updateVoiceNote() {
+  function updateVoiceHint() {
     if (!speechSupported) {
-      $("voiceNote").textContent =
+      $("voiceHint").textContent =
         "此瀏覽器沒有語音合成功能；仍可輸入、核對及記錄。";
       return;
     }
 
-    const voice = selectedVoice();
+    const voice = chosenVoice();
+
     if (!voice) {
-      $("voiceNote").textContent =
-        "未找到所選語言的聲音。請重新載入，或在裝置加入相應中文／粵語聲音。" +
-        "本頁不會自動改用其他語言。";
+      $("voiceHint").textContent =
+        "未找到所選語言的可用聲音。請重新載入，" +
+        "或先在裝置加入相應中文／粵語聲音。" +
+        "本頁不會偷偷改用其他語言。";
       return;
     }
 
-    $("voiceNote").textContent =
-      `目前聲音：${voice.name}（${voice.lang}，` +
-      `${voice.localService ? "本機語音" : "遠端／雲端語音"}）。` +
-      "請先試聽；極慢語速的實際效果視乎語音引擎。";
+    $("voiceHint").textContent =
+      `目前聲音：「${voice.name}」· ${voice.lang} · ` +
+      `${voice.localService ? "本機語音" : "遠端／雲端語音"}。` +
+      "請先試聽；讀音、分節銜接及極慢語速效果取決於裝置語音引擎。";
   }
 
-  function loadVoices() {
+  function populateVoices() {
     if (!speechSupported) {
-      $("voice").disabled = true;
-      $("language").disabled = true;
-      $("rate").disabled = true;
-      $("refreshVoices").disabled = true;
-      updateVoiceNote();
+      ["voiceSelect", "languageSelect", "speedSelect", "reloadVoices"]
+        .forEach(id => { $(id).disabled = true; });
+      updateVoiceHint();
       return;
     }
 
-    let available = [];
+    let voices = [];
+
     try {
-      available = window.speechSynthesis.getVoices();
+      voices = window.speechSynthesis.getVoices();
     } catch (error) {
-      available = [];
+      voices = [];
     }
 
     const seen = new Set();
-    voices = available.filter(matchesLanguage).filter(voice => {
-      const key = voiceKey(voice);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    }).sort((a, b) => a.name.localeCompare(b.name));
 
-    $("voice").replaceChildren();
+    availableVoices = voices
+      .filter(voice => languageMatches(voice, settings.language))
+      .filter(voice => {
+        const key = voiceKey(voice);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    const select = $("voiceSelect");
+    select.replaceChildren();
+
     const automatic = el("option", "", "自動選擇合適聲音");
     automatic.value = "";
-    $("voice").append(automatic);
+    select.append(automatic);
 
-    voices.forEach(voice => {
+    availableVoices.forEach(voice => {
       const option = el(
         "option", "",
         `${voice.name} · ${voice.lang} · ` +
         `${voice.localService ? "本機" : "雲端"}`
       );
       option.value = voiceKey(voice);
-      $("voice").append(option);
+      select.append(option);
     });
 
-    $("voice").value = voices.some(voice => voiceKey(voice) === cfg.voice)
-      ? cfg.voice : "";
+    select.value = availableVoices.some(
+      voice => voiceKey(voice) === settings.voiceKey
+    ) ? settings.voiceKey : "";
 
-    updateVoiceNote();
+    updateVoiceHint();
   }
 
   function clearAudioDisplay() {
@@ -1715,6 +1850,7 @@ ${REVIEW_LINE}
       activeButton.classList.remove("playing");
       activeButton.removeAttribute("aria-busy");
     }
+
     if (activeCard) activeCard.classList.remove("listening");
 
     activeButton = null;
@@ -1725,93 +1861,148 @@ ${REVIEW_LINE}
   }
 
   function stopAudio(message = "播放已停止。") {
-    audioToken++;
-    window.clearTimeout(nextTimer);
+    playbackToken++;
+    window.clearTimeout(pauseTimer);
     window.clearInterval(countdownTimer);
-    nextTimer = null;
+    pauseTimer = null;
     countdownTimer = null;
 
     if (activeUtterance) {
       activeUtterance.onend = null;
       activeUtterance.onerror = null;
     }
+
     if (speechSupported) window.speechSynthesis.cancel();
 
     clearAudioDisplay();
-    if (message) audioSay(message);
+    if (message) announce(message);
   }
 
-  function play(entries, trigger, label) {
+  function playEntries(entries, triggerButton, label) {
     stopAudio("");
 
     if (!speechSupported) {
-      audioSay("此瀏覽器不支援語音合成，仍可作答及核對。");
+      announce("此瀏覽器未支援語音合成，仍可作答及核對。");
       return;
     }
 
-    const nonempty = entries.filter(
+    const playable = entries.filter(
       item => item && String(item.text || "").trim()
     );
-    const playable = nonempty.filter(enabled);
-    const skipped = nonempty.length - playable.length;
 
     if (!playable.length) {
-      audioSay(
-        nonempty.length
-          ? "相關內容待老師核對，暫不播放。"
-          : "目前沒有可播放的項目。"
-      );
+      announce("目前沒有可播放的項目。");
       return;
     }
 
-    const voice = selectedVoice();
+    const voice = chosenVoice();
+
     if (!voice) {
-      updateVoiceNote();
-      audioSay("未找到所選語言的聲音，請重新載入或更換語言設定。");
+      updateVoiceHint();
+      announce("未找到所選語言的聲音，請重新載入或更改語言設定。");
       return;
     }
 
-    const token = audioToken;
-    const rate = Number(cfg.rate);
-    const title = label +
-      (skipped ? `（略過${skipped}項待核對內容）` : "");
-    let index = 0;
+    const token = playbackToken;
+    const rate = Number(settings.rate);
 
-    if (skipped) {
-      notify(`本次略過${skipped}項待核對內容，請老師先對照課本。`);
+    // 播放開始時固定本輪文字，避免中途設定變更影響佇列。
+    const queue = playable.map(item => ({
+      item,
+      segments: speechSegments(item, rate)
+    })).filter(entry => entry.segments.length);
+
+    if (!queue.length) {
+      announce("目前沒有可朗讀的文字。");
+      return;
     }
+
+    let itemIndex = 0;
+    let segmentIndex = 0;
 
     audioRunning = true;
-    activeButton = trigger || null;
+    activeButton = triggerButton || null;
+
     if (activeButton) {
       activeButton.classList.add("playing");
       activeButton.setAttribute("aria-busy", "true");
     }
+
     $("stopAudio").disabled = false;
 
     function finish() {
-      if (token !== audioToken) return;
-      window.clearTimeout(nextTimer);
+      if (token !== playbackToken) return;
+      window.clearTimeout(pauseTimer);
       window.clearInterval(countdownTimer);
       clearAudioDisplay();
-      audioSay(`${title}：播放完畢。`);
+      announce(`${label}：播放完畢。`);
     }
 
-    function speakNext() {
-      if (token !== audioToken) return;
-      if (index >= playable.length) {
+    function pauseAfterItem() {
+      if (token !== playbackToken) return;
+
+      const deadline = Date.now() + PAUSE_MS;
+      const last = itemIndex === queue.length - 1;
+
+      function updateCountdown() {
+        if (token !== playbackToken) return;
+
+        const seconds = Math.max(
+          1, Math.ceil((deadline - Date.now()) / 1000)
+        );
+
+        announce(
+          `${label} · 第${itemIndex + 1}項已播完，` +
+          `停頓${seconds}秒${last ? "後結束" : "後繼續"}。`
+        );
+      }
+
+      updateCountdown();
+      countdownTimer = window.setInterval(updateCountdown, 250);
+
+      pauseTimer = window.setTimeout(() => {
+        if (token !== playbackToken) return;
+
+        window.clearInterval(countdownTimer);
+        countdownTimer = null;
+        itemIndex++;
+        segmentIndex = 0;
+        speakNextSegment();
+      }, PAUSE_MS);
+    }
+
+    function speakNextSegment() {
+      if (token !== playbackToken) return;
+
+      if (itemIndex >= queue.length) {
         finish();
         return;
       }
 
-      if (activeCard) activeCard.classList.remove("listening");
+      const entry = queue[itemIndex];
 
-      const item = playable[index];
-      const view = views.get(item.id) || views.get(item.parentId);
-      activeCard = view ? view.element : null;
-      if (activeCard) activeCard.classList.add("listening");
+      if (segmentIndex >= entry.segments.length) {
+        pauseAfterItem();
+        return;
+      }
 
-      const utterance = new SpeechSynthesisUtterance(spokenText(item));
+      if (segmentIndex === 0) {
+        if (activeCard) activeCard.classList.remove("listening");
+
+        const view =
+          views.get(entry.item.id) ||
+          views.get(entry.item.parentId);
+
+        activeCard = view ? view.element : null;
+        if (activeCard) activeCard.classList.add("listening");
+
+        announce(`${label} · 第${itemIndex + 1}／${queue.length}項`);
+      }
+
+      const utterance = new SpeechSynthesisUtterance(
+        entry.segments[segmentIndex]
+      );
+
       utterance.voice = voice;
       utterance.lang = voice.lang;
       utterance.rate = rate;
@@ -1820,43 +2011,20 @@ ${REVIEW_LINE}
       activeUtterance = utterance;
 
       let ended = false;
-      audioSay(`${title} · 第${index + 1}／${playable.length}項`);
 
       utterance.onend = () => {
-        if (ended || token !== audioToken) return;
+        if (ended || token !== playbackToken) return;
         ended = true;
         activeUtterance = null;
-
-        const deadline = Date.now() + PAUSE_MS;
-        const last = index === playable.length - 1;
-
-        function updateCountdown() {
-          if (token !== audioToken) return;
-          const remaining = Math.max(
-            1, Math.ceil((deadline - Date.now()) / 1000)
-          );
-          audioSay(
-            `${title} · 第${index + 1}項已播完，` +
-            `停頓${remaining}秒${last ? "後結束" : "後繼續"}。`
-          );
-        }
-
-        updateCountdown();
-        countdownTimer = window.setInterval(updateCountdown, 250);
-
-        nextTimer = window.setTimeout(() => {
-          if (token !== audioToken) return;
-          window.clearInterval(countdownTimer);
-          countdownTimer = null;
-          index++;
-          speakNext();
-        }, PAUSE_MS);
+        segmentIndex++;
+        speakNextSegment();
       };
 
       utterance.onerror = event => {
-        if (token !== audioToken) return;
+        if (token !== playbackToken) return;
+
         stopAudio(
-          "播放未能完成，請試另一個聲音或重新載入。" +
+          "播放未能完成，請試另一個聲音或重新載入聲音。" +
           `（${event.error || "未知語音錯誤"}）`
         );
       };
@@ -1871,37 +2039,44 @@ ${REVIEW_LINE}
       }
     }
 
-    speakNext();
+    speakNextSegment();
   }
 
-  /*
-   * ==========================================================
-   * 難點紀錄及批改
-   * ==========================================================
-   */
+  /* ========================================================
+     六、難點記錄及批改
+     ======================================================== */
+
+  function recordIdentity(text) {
+    return standardPunctuation(text)
+      .replace(/\s+/g, "")
+      .replace(/[羣祕著裏衞]/g, character => VARIANTS[character]);
+  }
 
   function upsertRecord(text, sourceIds, kind, manualStatus = null) {
-    const profile = current();
-    const key = identity(text);
-    let record = profile.records.find(value => identity(value.text) === key);
+    const current = profile();
+    const identity = recordIdentity(text);
+
+    let record = current.records.find(
+      item => recordIdentity(item.text) === identity
+    );
 
     if (!record) {
-      if (profile.records.length >= RECORD_LIMIT) return null;
-
       record = {
         id: uid(),
-        text: String(text).slice(0, 2000),
+        text: String(text).slice(0, 3000),
         kind: KINDS.includes(kind) ? kind : "詞語",
         sources: [],
         status: manualStatus || "pending",
         note: "",
         selected: manualStatus !== "mastered",
         auto: !manualStatus,
-        errors: 0,
+        wrongCount: 0,
         lastWrong: "",
+        createdAt: now(),
         updatedAt: now()
       };
-      profile.records.push(record);
+
+      current.records.push(record);
     }
 
     sourceIds.forEach(id => {
@@ -1926,44 +2101,35 @@ ${REVIEW_LINE}
       id: `review-${record.id}`,
       recordId: record.id,
       text: record.text,
-      section: "target",
       kind: record.kind,
-      source: `針對性練習 · ${record.kind}`,
-      needsReview:
-        record.sources.some(id => ITEM_MAP.get(id)?.needsReview) &&
-        identity(record.text).includes("園中央")
+      part: "target",
+      source: `針對性練習 · ${record.kind}`
     };
   }
 
-  function check(items, label) {
-    const profile = current();
-    let checked = 0;
-    let right = 0;
-    let blocked = 0;
-    let unrecorded = 0;
+  function checkItems(items, label) {
+    if (!items.length) {
+      announce("目前沒有可批改的題目。");
+      return;
+    }
+
+    const current = profile();
 
     items.forEach(item => {
-      if (!enabled(item)) {
-        blocked++;
-        return;
-      }
-
-      checked++;
-      const answer = profile.answers[item.id] || "";
+      const answer = current.answers[item.id] || "";
       const previous = validGrade(item);
 
       const state = !answer.trim()
         ? "empty"
-        : answerKey(answer, !strictMarks(item)) ===
-          answerKey(item.text, !strictMarks(item))
-          ? "correct" : "wrong";
+        : answerKey(answer, !strictPunctuation(item)) ===
+          answerKey(item.text, !strictPunctuation(item))
+          ? "correct"
+          : "wrong";
 
-      const newCheck = state !== "empty" && !previous;
+      const newAttempt = state !== "empty" && !previous;
 
-      if (state === "correct") right++;
-
-      if (newCheck) {
-        const stat = profile.stats[item.id] || {
+      if (newAttempt) {
+        const stat = current.stats[item.id] || {
           checks: 0,
           wrong: 0,
           lastAnswer: "",
@@ -1976,18 +2142,18 @@ ${REVIEW_LINE}
         stat.lastAnswer = answer;
         stat.lastState = state;
         stat.lastAt = now();
-        profile.stats[item.id] = stat;
+        current.stats[item.id] = stat;
       }
 
-      profile.grades[item.id] = {
+      current.grades[item.id] = {
         state,
-        key: gradeKey(item),
+        signature: gradeSignature(item),
         at: now()
       };
 
       if (state === "wrong") {
         let record = item.recordId
-          ? profile.records.find(value => value.id === item.recordId)
+          ? current.records.find(value => value.id === item.recordId)
           : null;
 
         if (!record) {
@@ -1998,122 +2164,114 @@ ${REVIEW_LINE}
           );
         }
 
-        if (!record) {
-          unrecorded++;
-        } else {
-          if (newCheck) {
-            record.errors++;
-            record.selected = true;
-            if (record.status === "mastered") record.status = "pending";
-          } else {
-            record.errors = Math.max(1, record.errors);
+        if (newAttempt) {
+          record.wrongCount++;
+          record.selected = true;
+
+          if (record.status === "mastered") {
+            record.status = "pending";
           }
-          record.lastWrong = answer;
-          record.updatedAt = now();
+        } else {
+          record.wrongCount = Math.max(1, record.wrongCount);
         }
+
+        record.lastWrong = answer;
+        record.updatedAt = now();
       }
 
       paintCard(item.id);
     });
 
-    updateScores();
+    updateAllScores();
     renderRecords();
     touch();
 
-    notify(
-      `${label}：已批改${checked}題，答對${right}題。` +
-      (blocked ? `${blocked}題待核對，不計分。` : "") +
-      (unrecorded
-        ? `難點紀錄已達上限，${unrecorded}項未能加入；請先匯出整理。`
-        : "空白答案不會自動列為不認識。")
+    announce(
+      `${label}：已批改${items.length}項。` +
+      "非空白錯答列為待確認；空白不會自動列為不認識。"
     );
   }
 
-  /*
-   * ==========================================================
-   * 題目、工具列及分數
-   * ==========================================================
-   */
+  /* ========================================================
+     七、題目卡片與工具列
+     ======================================================== */
 
   const parts = {
     p1: {
       name: "第一部分",
-      grid: $("questions1"),
+      grid: $("grid1"),
       score: $("score1"),
       items: [],
       showButton: null
     },
     p2: {
       name: "第二部分",
-      grid: $("questions2"),
+      grid: $("grid2"),
       score: $("score2"),
       items: [],
       showButton: null
     },
     p3: {
       name: "第三部分",
-      grid: $("questions3"),
+      grid: $("grid3"),
       score: $("score3"),
       items: [],
       showButton: null
     },
     target: {
       name: "針對性練習",
-      grid: $("questionsTarget"),
-      score: $("scoreTarget"),
+      grid: $("targetGrid"),
+      score: $("targetScore"),
       items: [],
       showButton: null
     }
   };
 
-  function itemsFor(key) {
-    const profile = current();
+  function getPartItems(key) {
+    const current = profile();
 
     if (key === "p1" || key === "p2") {
-      return profile.active[key].map(id => ITEM_MAP.get(id)).filter(Boolean);
+      return current.active[key]
+        .map(id => ITEM_MAP.get(id))
+        .filter(Boolean);
     }
 
     if (key === "p3") {
-      const pool = profile.mode === "chunk" ? CHUNKS : SENTENCES;
+      const pool = current.mode === "chunk" ? CHUNKS : SENTENCES;
+
       return pool.filter(item =>
-        profile.scope === "all" || item.paragraph === profile.scope
+        current.paragraph === "all" ||
+        item.paragraph === current.paragraph
       );
     }
 
-    return profile.practice
-      .map(id => profile.records.find(record => record.id === id))
+    return current.practice
+      .map(id => current.records.find(record => record.id === id))
       .filter(Boolean)
       .map(reviewItem);
-  }
-
-  function visibleChunks() {
-    return CHUNKS.filter(item =>
-      current().scope === "all" || item.paragraph === current().scope
-    );
   }
 
   function updateShowButton(key) {
     const part = parts[key];
     if (!part.showButton) return;
 
-    const allShown = part.items.length > 0 &&
-      part.items.every(item => revealed.has(item.id));
+    const allVisible = part.items.length > 0 &&
+      part.items.every(item => revealedAnswers.has(item.id));
 
-    part.showButton.textContent = allShown
-      ? "🙈 隱藏全部答案" : "👀 顯示全部答案";
-    part.showButton.disabled = !part.items.length;
-    part.showButton.setAttribute("aria-expanded", String(allShown));
+    part.showButton.textContent = allVisible
+      ? "🙈 隱藏全部答案"
+      : "👀 顯示全部答案";
+
+    part.showButton.setAttribute("aria-expanded", String(allVisible));
   }
 
   function updateScore(key) {
     const part = parts[key];
-    const available = part.items.filter(enabled);
-    const blocked = part.items.length - available.length;
-    let checked = 0;
     let correct = 0;
+    let checked = 0;
     let empty = 0;
 
-    available.forEach(item => {
+    part.items.forEach(item => {
       const grade = validGrade(item);
       if (!grade) return;
       checked++;
@@ -2122,22 +2280,19 @@ ${REVIEW_LINE}
     });
 
     part.score.textContent =
-      `答對：${correct}／${available.length}` +
-      `　尚未批改：${available.length - checked}` +
-      `　已核對但未作答：${empty}` +
-      (blocked ? `　待核對文字：${blocked}題（不計分）` : "");
+      `答對：${correct}／${part.items.length}` +
+      `　尚未批改：${part.items.length - checked}` +
+      `　已核對但未作答：${empty}`;
 
     part.score.classList.toggle(
       "complete",
-      available.length > 0 &&
-      correct === available.length &&
-      blocked === 0
+      part.items.length > 0 && correct === part.items.length
     );
 
     updateShowButton(key);
   }
 
-  function updateScores() {
+  function updateAllScores() {
     Object.keys(parts).forEach(updateScore);
   }
 
@@ -2145,149 +2300,137 @@ ${REVIEW_LINE}
     const view = views.get(id);
     if (!view) return;
 
-    const {item, element, input, feedback, badge, reference, showButton} = view;
-    const blocked = !enabled(item);
+    const {
+      item, element, input, feedback,
+      badge, reference, showButton
+    } = view;
 
     element.removeAttribute("data-result");
     input.classList.remove("correct", "wrong", "empty");
     input.removeAttribute("aria-invalid");
     feedback.className = "feedback";
 
-    if (blocked) {
-      badge.textContent = "待老師核對";
-      feedback.textContent = "本題含暫擬文字，未確認前不播放、不計分。";
-      feedback.classList.add("empty");
+    const grade = validGrade(item);
+
+    if (!grade) {
+      badge.textContent = "尚未批改";
+      feedback.textContent = "";
     } else {
-      const grade = validGrade(item);
+      const labels = {
+        correct: "✓ 正確",
+        wrong: "✗ 需要再試",
+        empty: "○ 尚未作答"
+      };
 
-      if (!grade) {
-        badge.textContent = "尚未批改";
-        feedback.textContent = "";
+      badge.textContent = labels[grade.state];
+      element.dataset.result = grade.state;
+      input.classList.add(grade.state);
+      feedback.classList.add(grade.state);
+
+      if (grade.state === "correct") {
+        feedback.textContent = "✓ 正確，做得好！";
+      } else if (grade.state === "empty") {
+        feedback.textContent = "○ 請先輸入答案，再核對。";
       } else {
-        const labels = {
-          correct: "✓ 正確",
-          wrong: "✗ 需要再試",
-          empty: "○ 尚未作答"
-        };
+        const punctuationOnly =
+          strictPunctuation(item) &&
+          answerKey(input.value, true) === answerKey(item.text, true);
 
-        badge.textContent = labels[grade.state];
-        element.dataset.result = grade.state;
-        input.classList.add(grade.state);
-        feedback.classList.add(grade.state);
+        feedback.textContent = punctuationOnly
+          ? "✗ 文字正確，請再核對標點。"
+          : "✗ 與原文不符，請再聽一次。";
 
-        if (grade.state === "correct") {
-          feedback.textContent = "✓ 正確，做得好！";
-        } else if (grade.state === "empty") {
-          feedback.textContent = "○ 請先輸入答案，再核對。";
-        } else {
-          const onlyMarks =
-            strictMarks(item) &&
-            answerKey(input.value, true) === answerKey(item.text, true);
-
-          feedback.textContent = onlyMarks
-            ? "✗ 文字正確，請再核對標點。"
-            : "✗ 與原文不符，請再聽一次。";
-
-          input.setAttribute("aria-invalid", "true");
-        }
+        input.setAttribute("aria-invalid", "true");
       }
     }
 
-    const shown = revealed.has(id);
-    reference.hidden = !shown;
-    showButton.textContent = shown ? "🙈 隱藏答案" : "👁 顯示答案";
-    showButton.setAttribute("aria-expanded", String(shown));
-  }
-
-  function fillDraft() {
-    const draft = current().draft;
-    $("draftText").value = draft.text;
-    $("draftKind").value = draft.kind;
-    $("draftStatus").value = draft.status;
-    $("draftSource").value = draft.source;
+    const visible = revealedAnswers.has(id);
+    reference.hidden = !visible;
+    showButton.textContent = visible ? "🙈 隱藏答案" : "👁 顯示答案";
+    showButton.setAttribute("aria-expanded", String(visible));
   }
 
   function openTeacherEntry(item) {
-    const profile = current();
-
-    if (
-      profile.draft.text.trim() &&
-      profile.draft.text !== item.text &&
-      !window.confirm("手動記錄框內尚有草稿，要改為目前這一題嗎？")
-    ) return;
+    let sourceId = ITEM_MAP.has(item.id) ? item.id : "";
 
     const record = item.recordId
-      ? profile.records.find(value => value.id === item.recordId)
+      ? profile().records.find(value => value.id === item.recordId)
       : null;
 
-    profile.draft = {
-      text: item.text,
-      kind: KINDS.includes(item.kind) ? item.kind : "詞語",
-      status: "unknown",
-      source: ITEM_MAP.has(item.id) ? item.id : record?.sources[0] || ""
-    };
+    if (record) sourceId = record.sources[0] || "";
 
-    fillDraft();
-    touch();
+    $("recordText").value = item.text;
+    $("recordKind").value = KINDS.includes(item.kind) ? item.kind : "詞語";
+    $("recordStatus").value = "unknown";
+    $("recordSource").value = sourceId;
+
     goTo("records");
-    $("draftText").focus({preventScroll: true});
+    $("recordText").focus({preventScroll: true});
 
-    notify("請保留整項，或改成其中不熟悉的字詞，再按加入難點紀錄。");
+    announce(
+      "請老師保留整項，或改成其中不熟悉的字詞，再按「加入難點紀錄」。"
+    );
   }
 
   function buildCard(item, key, index) {
-    const blocked = !enabled(item);
     const card = el("article", "card");
-    if (blocked) card.classList.add("blocked");
-
     const head = el("div", "card-head");
-    const heading = el("h3", "card-title", `${index + 1}. ${item.source}`);
-    const badge = el("span", "badge", "尚未批改");
+    const heading = el(
+      "h3", "card-title", `${index + 1}. ${item.source}`
+    );
+    const badge = el("span", "status", "尚未批改");
     head.append(heading, badge);
 
     const audioRow = el("div", "row");
-    const listen = btn(
-      item.kind === "句子" ? "🔊 聽全句" : "🔊 聽讀",
-      event => play([item], event.currentTarget, item.source),
-      "speak", true
+
+    audioRow.append(
+      makeButton(
+        "🔊 聽讀",
+        event => playEntries([item], event.currentTarget, item.source),
+        "speak",
+        true
+      )
     );
-    listen.disabled = !speechSupported || blocked;
-    audioRow.append(listen);
 
     if (item.pieces && item.pieces.length > 1) {
-      const split = btn(
-        "🔊 分小段播放",
-        event => play(
-          item.pieces.map(piece => ({...piece, parentId: item.id})),
-          event.currentTarget,
-          `${item.source}拆段`
-        ),
-        "speak", true
+      audioRow.append(
+        makeButton(
+          "🔊 拆段播放",
+          event => playEntries(
+            item.pieces.map(piece => ({
+              ...piece,
+              parentId: item.id
+            })),
+            event.currentTarget,
+            `${item.source}拆段`
+          ),
+          "speak",
+          true
+        )
       );
-      split.disabled = !speechSupported || blocked;
-      audioRow.append(split);
     }
 
-    const longAnswer = isSentence(item);
-    const input = el(longAnswer ? "textarea" : "input", "answer");
-    if (longAnswer) input.rows = item.kind === "句子" ? 3 : 2;
+    const isLong = sentenceLike(item);
+    const input = el(isLong ? "textarea" : "input", "answer");
+
+    if (isLong) input.rows = item.kind === "句子" ? 3 : 2;
     else input.type = "text";
 
     input.id = `answer-${item.id}`;
     input.lang = "zh-Hant";
-    input.maxLength = 4000;
-    input.autocomplete = "off";
     input.spellcheck = false;
-    input.disabled = blocked;
+    input.autocomplete = "off";
+    input.maxLength = 4000;
     input.setAttribute("autocorrect", "off");
     input.setAttribute("autocapitalize", "none");
-    input.value = current().answers[item.id] || "";
 
     input.placeholder = item.kind === "句子"
       ? "請填寫聽到的整句，並留意標點。"
-      : item.kind === "短段"
+      : item.kind === "短句片段"
         ? "請填寫聽到的這一小段。"
         : "請填寫聽到的字詞。";
+
+    input.value = profile().answers[item.id] || "";
 
     const label = el(
       "label", "answer-label",
@@ -2300,55 +2443,49 @@ ${REVIEW_LINE}
     input.setAttribute("aria-describedby", feedback.id);
 
     const actions = el("div", "row");
-    const checkButton = btn(
-      "✓ 批改", () => check([item], item.source), "secondary"
-    );
-    checkButton.disabled = blocked;
 
-    const showButton = btn("👁 顯示答案", () => {
-      if (revealed.has(item.id)) revealed.delete(item.id);
-      else revealed.add(item.id);
+    const showButton = makeButton("👁 顯示答案", () => {
+      if (revealedAnswers.has(item.id)) revealedAnswers.delete(item.id);
+      else revealedAnswers.add(item.id);
+
       paintCard(item.id);
       updateShowButton(key);
     });
 
     actions.append(
-      checkButton,
+      makeButton(
+        "✓ 批改",
+        () => checkItems([item], item.source),
+        "secondary"
+      ),
       showButton,
-      btn("📝 老師記錄", () => openTeacherEntry(item))
+      makeButton("📝 老師記錄", () => openTeacherEntry(item))
     );
 
     const reference = el("div", "reference");
     reference.id = `reference-${item.id}`;
     reference.hidden = true;
     reference.append(
-      el(
-        "strong", "",
-        item.needsReview ? "參考答案（含文字修訂處）" : "參考答案"
-      ),
+      el("strong", "", "參考答案"),
       el("p", "", item.text)
     );
+
     showButton.setAttribute("aria-controls", reference.id);
 
     input.addEventListener("input", () => {
-      current().answers[item.id] = input.value;
-      delete current().grades[item.id];
+      profile().answers[item.id] = input.value;
+      delete profile().grades[item.id];
       paintCard(item.id);
       updateScore(key);
       touch();
     });
 
     input.addEventListener("keydown", event => {
-      if (
-        event.isComposing ||
-        event.keyCode === 229 ||
-        event.key !== "Enter"
-      ) return;
-
-      if (longAnswer && !event.ctrlKey && !event.metaKey) return;
+      if (event.isComposing || event.key !== "Enter") return;
+      if (isLong && !event.ctrlKey && !event.metaKey) return;
 
       event.preventDefault();
-      check([item], item.source);
+      checkItems([item], item.source);
     });
 
     card.append(
@@ -2368,66 +2505,74 @@ ${REVIEW_LINE}
     return card;
   }
 
-  function renderPart(key) {
+  function mountPart(key) {
     const part = parts[key];
     part.items.forEach(item => views.delete(item.id));
-    part.items = itemsFor(key);
+    part.items = getPartItems(key);
+
     part.grid.replaceChildren(
-      ...part.items.map((item, i) => buildCard(item, key, i))
+      ...part.items.map((item, index) => buildCard(item, key, index))
     );
 
     part.items.forEach(item => paintCard(item.id));
     updateScore(key);
 
     if (key === "target") {
-      $("practicePanel").hidden = !part.items.length;
+      $("targetPanel").hidden = part.items.length === 0;
     }
+
     if (key === "p3") {
-      $("modeNote").textContent =
-        `本版共${SENTENCES.length}個完整句子、${CHUNKS.length}個短段；` +
-        `目前顯示${part.items.length}題。` +
-        "切換模式或段落會保留各題原有作答。";
+      $("modeSummary").textContent =
+        `保留原稿${CHUNKS.length}個短段，另組成${SENTENCES.length}個完整句子；` +
+        `目前顯示${part.items.length}題。切換模式或段落會保留各題作答。`;
     }
   }
 
-  function toggleAnswers(key) {
+  function toggleAllAnswers(key) {
     const items = parts[key].items;
-    const hide = items.length > 0 &&
-      items.every(item => revealed.has(item.id));
+
+    if (!items.length) {
+      announce("目前沒有題目。");
+      return;
+    }
+
+    const hide = items.every(item => revealedAnswers.has(item.id));
 
     items.forEach(item => {
-      if (hide) revealed.delete(item.id);
-      else revealed.add(item.id);
+      if (hide) revealedAnswers.delete(item.id);
+      else revealedAnswers.add(item.id);
       paintCard(item.id);
     });
 
     updateShowButton(key);
-    notify(hide ? "已隱藏本部分答案。" : "已顯示本部分答案，不會代填作答。");
+    announce(hide ? "已隱藏本部分答案。" : "已顯示答案，不會代填作答。");
   }
 
   function resetPart(key) {
     const part = parts[key];
-    const profile = current();
+    const current = profile();
 
     const hasWork = part.items.some(item =>
-      (profile.answers[item.id] || "").trim() ||
-      profile.grades[item.id] || revealed.has(item.id)
+      (current.answers[item.id] || "").trim() ||
+      current.grades[item.id] ||
+      revealedAnswers.has(item.id)
     );
 
     if (
       hasWork &&
       !window.confirm(
-        "清除目前顯示題目的作答及批改結果？\n" +
-        "老師難點、備註及歷史錯誤紀錄會保留。"
+        "清除本部分目前顯示題目的作答及批改結果？\n" +
+        "老師難點紀錄及歷史錯誤次數會保留。"
       )
     ) return;
 
-    stopAudio();
+    stopAudio("");
 
     part.items.forEach(item => {
-      delete profile.answers[item.id];
-      delete profile.grades[item.id];
-      revealed.delete(item.id);
+      delete current.answers[item.id];
+      delete current.grades[item.id];
+      revealedAnswers.delete(item.id);
+
       const view = views.get(item.id);
       if (view) view.input.value = "";
       paintCard(item.id);
@@ -2435,91 +2580,105 @@ ${REVIEW_LINE}
 
     updateScore(key);
     touch();
-    notify(`${part.name}已重設；老師紀錄及歷史資料保留。`);
+    announce(`${part.name}已重設；老師難點及歷史紀錄保留。`);
   }
 
-  function setQuestions(key, ids, message) {
-    stopAudio();
-    current().active[key] = ids;
-    renderPart(key);
+  function setActiveQuestions(key, ids, message) {
+    stopAudio("");
+    profile().active[key] = ids;
+    mountPart(key);
     touch();
-    notify(message + "；各題原有作答保留。");
+    announce(message + "；各題原有作答保留。");
   }
 
-  function createTools(key, containerId, pool = null, sampleSize = 0) {
+  function createToolbar(key, containerId, pool = null, sampleSize = 0) {
     const container = $(containerId);
 
     if (pool) {
       container.append(
-        btn(`🎲 抽${sampleSize}題`, () => setQuestions(
-          key,
-          shuffle(pool.map(item => item.id)).slice(0, sampleSize),
-          `已抽出${sampleSize}題`
-        )),
-        btn(`全部${pool.length}題`, () => setQuestions(
-          key, pool.map(item => item.id), `已顯示全部${pool.length}題`
-        )),
-        btn("🔀 重新排序", () => setQuestions(
-          key,
-          shuffle(current().active[key], true),
-          "已重新排序"
-        ))
+        makeButton(`全部${pool.length}題`, () => {
+          setActiveQuestions(
+            key, pool.map(item => item.id),
+            `已顯示全部${pool.length}題`
+          );
+        }),
+
+        makeButton(`🎲 隨機抽${sampleSize}題`, () => {
+          setActiveQuestions(
+            key,
+            shuffled(pool.map(item => item.id)).slice(0, sampleSize),
+            `已抽出${sampleSize}題`
+          );
+        }),
+
+        makeButton("🔀 重新排序", () => {
+          setActiveQuestions(
+            key, shuffled(profile().active[key], true), "已重新排序"
+          );
+        })
       );
     }
 
     container.append(
-      btn(
+      makeButton(
         "▶ 全部播放",
-        event => play(parts[key].items, event.currentTarget, parts[key].name),
-        "speak", true
+        event => playEntries(
+          parts[key].items, event.currentTarget, parts[key].name
+        ),
+        "speak",
+        true
       ),
-      btn(
+
+      makeButton(
         "✅ 批改全部",
-        () => check(parts[key].items, parts[key].name),
+        () => checkItems(parts[key].items, parts[key].name),
         "primary"
       )
     );
 
-    const showButton = btn(
-      "👀 顯示全部答案", () => toggleAnswers(key), "secondary"
+    const showButton = makeButton(
+      "👀 顯示全部答案",
+      () => toggleAllAnswers(key),
+      "secondary"
     );
+
     parts[key].showButton = showButton;
 
     container.append(
       showButton,
-      btn("♻ 重設目前題目", () => resetPart(key))
+      makeButton("♻ 重設", () => resetPart(key))
     );
   }
 
-  /*
-   * ==========================================================
-   * 老師紀錄表
-   * ==========================================================
-   */
+  /* ========================================================
+     八、老師難點紀錄表
+     ======================================================== */
 
-  function sourceText(record) {
+  function sourceDescription(record) {
     return record.sources.length
-      ? record.sources.map(id => ITEM_MAP.get(id)?.source)
-          .filter(Boolean).join("；")
+      ? record.sources
+          .map(id => ITEM_MAP.get(id)?.source)
+          .filter(Boolean)
+          .join("；")
       : "老師自訂／其他觀察";
   }
 
   function selectedRecords() {
-    return current().records.filter(record => record.selected);
+    return profile().records.filter(record => record.selected);
   }
 
   function updateRecordSummary() {
-    const totals = {pending: 0, unknown: 0, review: 0, mastered: 0};
-    current().records.forEach(record => totals[record.status]++);
+    const counts = {pending: 0, unknown: 0, review: 0, mastered: 0};
+    profile().records.forEach(record => counts[record.status]++);
 
-    $("recSummary").textContent =
-      `學生：${current().name}` +
-      `　待確認：${totals.pending}` +
-      `　不認識：${totals.unknown}` +
-      `　需鞏固：${totals.review}` +
-      `　已掌握：${totals.mastered}`;
+    $("recordSummary").textContent =
+      `學生：${profile().name}` +
+      `　待確認：${counts.pending}` +
+      `　不認識：${counts.unknown}` +
+      `　需鞏固：${counts.review}` +
+      `　已掌握：${counts.mastered}`;
 
-    $("selectedNote").textContent =
+    $("selectedCount").textContent =
       `已選${selectedRecords().length}項作針對性練習` +
       "（包括目前篩選以外仍已勾選的項目）。";
   }
@@ -2527,20 +2686,20 @@ ${REVIEW_LINE}
   function renderRecords() {
     updateRecordSummary();
 
-    const filter = $("filter").value;
-    const records = current().records.filter(record => {
+    const filter = $("recordFilter").value;
+    const records = profile().records.filter(record => {
       if (filter === "all") return true;
       if (filter === "todo") return record.status !== "mastered";
       return record.status === filter;
     });
 
-    const body = $("recordRows");
+    const body = $("recordTableBody");
     body.replaceChildren();
 
     if (!records.length) {
       const row = el("tr");
       const cell = el(
-        "td", "muted",
+        "td", "table-empty",
         "目前沒有符合條件的紀錄。可由錯答自動建立，或由老師手動加入。"
       );
       cell.colSpan = 8;
@@ -2553,17 +2712,19 @@ ${REVIEW_LINE}
       const row = el("tr");
 
       const selectCell = el("td");
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.checked = record.selected;
-      checkbox.setAttribute("aria-label", `選取難點：${record.text}`);
-      checkbox.addEventListener("change", () => {
-        record.selected = checkbox.checked;
+      const selected = document.createElement("input");
+      selected.type = "checkbox";
+      selected.checked = record.selected;
+      selected.setAttribute("aria-label", `選取難點：${record.text}`);
+
+      selected.addEventListener("change", () => {
+        record.selected = selected.checked;
         record.updatedAt = now();
         updateRecordSummary();
         touch();
       });
-      selectCell.append(checkbox);
+
+      selectCell.append(selected);
 
       const itemCell = el("td", "item-cell");
       itemCell.append(
@@ -2574,19 +2735,22 @@ ${REVIEW_LINE}
         )
       );
 
-      const sourceCell = el("td", "source-cell small", sourceText(record));
+      const sourceCell = el(
+        "td", "source-cell small", sourceDescription(record)
+      );
 
       const stateCell = el("td", "state-cell");
       const statusSelect = document.createElement("select");
       statusSelect.setAttribute("aria-label", `${record.text}的掌握情況`);
 
-      Object.entries(STATUS).forEach(([value, label]) => {
+      Object.entries(STATUS_LABELS).forEach(([value, label]) => {
         const option = el("option", "", label);
         option.value = value;
         statusSelect.append(option);
       });
 
       statusSelect.value = record.status;
+
       statusSelect.addEventListener("change", () => {
         record.status = statusSelect.value;
         record.auto = false;
@@ -2595,261 +2759,326 @@ ${REVIEW_LINE}
         renderRecords();
         touch();
       });
+
       stateCell.append(statusSelect);
 
-      const countCell = el("td", "", String(record.errors));
-      const wrongCell = el("td", "wrong-cell", record.lastWrong || "—");
+      const wrongCell = el("td", "", String(record.wrongCount));
+      const exampleCell = el(
+        "td", "example-cell", record.lastWrong || "—"
+      );
 
       const noteCell = el("td", "note-cell");
       const note = document.createElement("textarea");
       note.rows = 2;
-      note.maxLength = 2000;
+      note.maxLength = 3000;
       note.value = record.note;
-      note.placeholder = "例如：部件混淆、聽音不清、詞義未懂";
+      note.placeholder = "例如：漏寫部件、聽音混淆、詞義未懂";
       note.setAttribute("aria-label", `${record.text}的老師備註`);
+
       note.addEventListener("input", () => {
         record.note = note.value;
         record.updatedAt = now();
         touch();
       });
+
       noteCell.append(note);
 
       const actionCell = el("td");
       const actions = el("div", "row");
 
-      actions.append(
-        btn(
-          "🔊 聽讀",
-          event => play(
-            [reviewItem(record)], event.currentTarget, "難點聽讀"
-          ),
-          "speak", true
+      const listen = makeButton(
+        "🔊",
+        event => playEntries(
+          [reviewItem(record)], event.currentTarget, "難點聽讀"
         ),
-        btn("刪除", () => {
+        "speak",
+        true
+      );
+      listen.setAttribute("aria-label", `朗讀：${record.text}`);
+
+      actions.append(
+        listen,
+
+        makeButton("刪除", () => {
           if (!window.confirm(
             `刪除此項難點？\n${record.text}\n` +
-            "原題的歷史核對次數仍會保留。"
+            "原題的歷史核對次數仍保留。"
           )) return;
 
-          stopAudio();
-          const profile = current();
-          profile.records = profile.records.filter(
-            value => value.id !== record.id
+          stopAudio("");
+
+          const current = profile();
+          current.records = current.records.filter(
+            item => item.id !== record.id
           );
-          profile.practice = profile.practice.filter(id => id !== record.id);
+          current.practice = current.practice.filter(id => id !== record.id);
 
           const id = `review-${record.id}`;
-          delete profile.answers[id];
-          delete profile.grades[id];
-          delete profile.stats[id];
-          revealed.delete(id);
+          delete current.answers[id];
+          delete current.grades[id];
+          delete current.stats[id];
+          revealedAnswers.delete(id);
 
-          renderPart("target");
+          mountPart("target");
           renderRecords();
           touch();
         }, "danger")
       );
 
       actionCell.append(actions);
+
       row.append(
         selectCell, itemCell, sourceCell, stateCell,
-        countCell, wrongCell, noteCell, actionCell
+        wrongCell, exampleCell, noteCell, actionCell
       );
+
       body.append(row);
     });
   }
 
-  function saveDraft() {
-    current().draft = {
-      text: $("draftText").value,
-      kind: $("draftKind").value,
-      status: $("draftStatus").value,
-      source: $("draftSource").value
-    };
-    touch();
-  }
-
   function addManualRecords() {
-    saveDraft();
-    const draft = current().draft;
-    const entries = draft.text.split(/\n+/)
-      .map(text => text.trim().slice(0, 2000))
-      .filter(Boolean).slice(0, 50);
+    const entries = $("recordText").value
+      .split(/\n+/)
+      .map(text => text.trim())
+      .filter(Boolean);
 
     if (!entries.length) {
-      notify("請先輸入要記錄的字、詞或句。");
-      $("draftText").focus();
+      announce("請先輸入要記錄的字、詞或句。");
+      $("recordText").focus();
       return;
     }
 
-    const sourceIds = ITEM_MAP.has(draft.source) ? [draft.source] : [];
-    let saved = 0;
-
-    entries.forEach(text => {
-      if (upsertRecord(text, sourceIds, draft.kind, draft.status)) saved++;
-    });
-
-    if (saved === entries.length) {
-      current().draft.text = "";
-      $("draftText").value = "";
+    if (entries.length > 50) {
+      announce("一次最多加入50項，請分批加入。");
+      return;
     }
 
+    if (entries.some(text => text.length > 3000)) {
+      announce("每項最多3000字，請先縮短文字。");
+      return;
+    }
+
+    const source = $("recordSource").value;
+    const sourceIds = ITEM_MAP.has(source) ? [source] : [];
+
+    entries.forEach(text => {
+      upsertRecord(
+        text,
+        sourceIds,
+        $("recordKind").value,
+        $("recordStatus").value
+      );
+    });
+
+    $("recordText").value = "";
     renderRecords();
     touch();
-    notify(
-      `已加入或更新${saved}項難點。` +
-      (saved < entries.length
-        ? "紀錄已達上限，請先匯出整理；原草稿保留。"
-        : "")
-    );
+    announce(`已加入或更新${entries.length}項老師難點紀錄。`);
   }
 
-  function buildPractice() {
-    const profile = current();
+  function buildTargetPractice() {
     const selected = selectedRecords();
 
     if (!selected.length) {
-      notify("請先在紀錄表勾選要練習的項目。");
+      announce("請先在紀錄表勾選要練習的項目。");
       return;
     }
 
-    const hasWork = selected.some(record => {
+    const current = profile();
+
+    const hasPreviousWork = selected.some(record => {
       const id = `review-${record.id}`;
-      return (profile.answers[id] || "").trim() || profile.grades[id];
+      return (current.answers[id] || "").trim() || current.grades[id];
     });
 
     if (
-      hasWork &&
+      hasPreviousWork &&
       !window.confirm(
-        "開始新一輪練習，會清除所選難點的上輪作答及批改結果。\n" +
+        "開始新一輪會清除所選難點的上輪作答及批改結果。\n" +
         "難點、老師備註及歷史錯誤次數會保留。"
       )
     ) return;
 
-    stopAudio();
-    profile.practice = shuffle(selected.map(record => record.id));
+    stopAudio("");
+    current.practice = shuffled(selected.map(record => record.id));
 
     selected.forEach(record => {
       const id = `review-${record.id}`;
-      delete profile.answers[id];
-      delete profile.grades[id];
-      revealed.delete(id);
+      delete current.answers[id];
+      delete current.grades[id];
+      revealedAnswers.delete(id);
     });
 
-    renderPart("target");
+    mountPart("target");
     touch();
-    goTo("practicePanel");
-    notify(`已建立${selected.length}題針對性練習。`);
+    goTo("targetPanel");
+    announce(`已建立${selected.length}題針對性練習。`);
   }
 
-  /*
-   * ==========================================================
-   * 學生切換
-   * ==========================================================
-   */
+  /* ========================================================
+     九、切換學生
+     ======================================================== */
 
-  function renderStudentSelect() {
-    $("studentSelect").replaceChildren();
+  function renderProfileSelect() {
+    const select = $("profileSelect");
+    select.replaceChildren();
 
-    model.profiles.forEach(profile => {
-      const option = el("option", "", profile.name);
-      option.value = profile.id;
-      $("studentSelect").append(option);
+    model.profiles.forEach(item => {
+      const option = el("option", "", item.name);
+      option.value = item.id;
+      select.append(option);
     });
 
-    $("studentSelect").value = model.current;
+    select.value = model.currentId;
+  }
+
+  function allowProfileChange() {
+    return !$("recordText").value.trim() ||
+      window.confirm(
+        "仍有未按「加入難點紀錄」的文字。\n" +
+        "切換學生會清除這份未提交草稿，是否繼續？"
+      );
   }
 
   function renderAll() {
-    renderStudentSelect();
-    $("mode").value = current().mode;
-    $("scope").value = current().scope;
-    $("teacherNote").value = current().notes;
-    fillDraft();
-    Object.keys(parts).forEach(renderPart);
+    renderProfileSelect();
+    $("p3Mode").value = profile().mode;
+    $("paragraphSelect").value = profile().paragraph;
+    $("teacherNote").value = profile().notes;
+
+    Object.keys(parts).forEach(mountPart);
     renderRecords();
   }
 
-  function activateStudent(id) {
-    if (!model.profiles.some(profile => profile.id === id)) return;
+  function switchProfile(id, confirmed = false) {
+    if (id === model.currentId) return;
+    if (!model.profiles.some(item => item.id === id)) return;
 
-    stopAudio();
-    saveNow();
-    model.current = id;
-    revealed.clear();
-
-    document.querySelectorAll(".bank").forEach(bank => {
-      bank.open = false;
-    });
-
-    $("newStudent").value = "";
-    renderAll();
-    saveNow();
-    notify(`目前學生：${current().name}。各學生的草稿及作答分開保留。`);
-  }
-
-  /*
-   * ==========================================================
-   * 備份、CSV及列印
-   * ==========================================================
-   */
-
-  function dateStamp() {
-    const date = new Date();
-    return String(date.getFullYear()) +
-      String(date.getMonth() + 1).padStart(2, "0") +
-      String(date.getDate()).padStart(2, "0");
-  }
-
-  function fileName(text) {
-    return text.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_") || "學生";
-  }
-
-  function download(text, name, type) {
-    const blob = new Blob([text], {type});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = name;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-  }
-
-  function exportJSON() {
-    saveNow();
-
-    const payload = {
-      format: "chinese-dictation-profile-v1",
-      lesson: LESSON,
-      content: CONTENT_ID,
-      exportedAt: now(),
-      grading: {
-        checkMarks: cfg.checkMarks,
-        variants: cfg.variants
-      },
-      profile: current()
-    };
-
-    download(
-      JSON.stringify(payload, null, 2),
-      `${fileName(current().name)}-故宮默寫備份-${dateStamp()}.json`,
-      "application/json;charset=utf-8"
-    );
-    notify("已要求下載JSON備份，請確認檔案已儲存。");
-  }
-
-  async function importJSON(file) {
-    if (!file) return;
-
-    if (model.profiles.length >= PROFILE_LIMIT) {
-      window.alert("學生紀錄已達上限，請先匯出並整理不用的紀錄。");
+    if (!confirmed && !allowProfileChange()) {
+      $("profileSelect").value = model.currentId;
       return;
     }
 
-    if (file.size > 20 * 1024 * 1024) {
+    stopAudio("");
+    saveNow();
+
+    model.currentId = id;
+    revealedAnswers.clear();
+    $("recordText").value = "";
+    $("newProfile").value = "";
+
+    renderAll();
+    saveNow();
+    announce(`已切換至學生：${profile().name}。`);
+  }
+
+  /* ========================================================
+     十、JSON、CSV及列印
+     ======================================================== */
+
+  function fileStamp() {
+    const date = new Date();
+
+    return [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0")
+    ].join("");
+  }
+
+  function safeFileName(name) {
+    return name.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_") || "學生";
+  }
+
+  function downloadText(text, filename, type) {
+    const blob = new Blob([text], {type});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function exportJson() {
+    saveNow();
+
+    const payload = {
+      format: FORMAT,
+      version: 1,
+      lessonId: LESSON_ID,
+      title: TITLE,
+      exportedAt: now(),
+      gradingRules: {
+        checkPunctuation: settings.checkPunctuation,
+        acceptVariants: settings.acceptVariants
+      },
+      profile: profile()
+    };
+
+    downloadText(
+      JSON.stringify(payload, null, 2),
+      `${safeFileName(profile().name)}-第十三課紀錄-${fileStamp()}.json`,
+      "application/json;charset=utf-8"
+    );
+
+    announce("已要求下載JSON備份，請確認檔案已儲存。");
+  }
+
+  function csvCell(value) {
+    let text = String(value ?? "");
+
+    // 避免把自訂文字當成試算表公式。
+    if (/^[\t\r\n]|^\s*[=+\-@]/.test(text)) text = "'" + text;
+
+    return `"${text.replace(/"/g, '""')}"`;
+  }
+
+  function exportCsv() {
+    const current = profile();
+
+    const rows = [[
+      "學生代號", "種類", "字詞字句", "來源", "掌握情況",
+      "錯誤核對次數", "最近錯答", "老師備註", "最後更新"
+    ]];
+
+    current.records.forEach(record => {
+      rows.push([
+        current.name,
+        record.kind,
+        record.text,
+        sourceDescription(record),
+        STATUS_LABELS[record.status],
+        record.wrongCount,
+        record.lastWrong,
+        record.note,
+        record.updatedAt
+      ]);
+    });
+
+    downloadText(
+      "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n"),
+      `${safeFileName(current.name)}-第十三課難點-${fileStamp()}.csv`,
+      "text/csv;charset=utf-8"
+    );
+
+    announce("已要求下載難點CSV，請確認檔案已儲存。");
+  }
+
+  async function importJsonFile(file) {
+    if (!file) return;
+
+    if (file.size > 3000000) {
       window.alert("檔案過大，請選擇本教材匯出的學生JSON備份。");
+      return;
+    }
+
+    if (model.profiles.length >= 50) {
+      window.alert("本頁最多保存50份學生紀錄，請先備份並刪除不再使用的紀錄。");
       return;
     }
 
@@ -2857,29 +3086,27 @@ ${REVIEW_LINE}
       const raw = JSON.parse(await file.text());
 
       if (
-        raw.format !== "chinese-dictation-profile-v1" ||
-        raw.lesson !== LESSON ||
+        raw.format !== FORMAT ||
+        raw.version !== 1 ||
+        raw.lessonId !== LESSON_ID ||
         !raw.profile ||
-        typeof raw.profile !== "object"
+        typeof raw.profile !== "object" ||
+        Array.isArray(raw.profile)
       ) {
-        throw new Error("不是這份教材的學生JSON備份。");
+        throw new Error("不是本份第十三課教材的學生JSON備份。");
       }
 
-      if (raw.content !== CONTENT_ID) {
-        throw new Error(
-          "備份的教材文字版本與本檔不同。" +
-          "請使用相同文字版本的教材還原，避免混淆答案。"
-        );
-      }
+      if (!allowProfileChange()) return;
 
-      const profile = cleanProfile(raw.profile);
-      profile.id = uid();
-      profile.name = (profile.name + "（匯入）").slice(0, 50);
-      model.profiles.push(profile);
-      activateStudent(profile.id);
+      const imported = cleanProfile(raw.profile);
+      imported.id = uid();
+      imported.name = `${imported.name}（匯入）`.slice(0, 50);
 
-      notify(
-        "已匯入為另一份學生紀錄，未覆蓋原有資料。" +
+      model.profiles.push(imported);
+      switchProfile(imported.id, true);
+
+      announce(
+        "已匯入為另一份學生紀錄，沒有覆蓋原有資料。" +
         "如目前批改規則不同，請重新批改。"
       );
     } catch (error) {
@@ -2890,126 +3117,77 @@ ${REVIEW_LINE}
     }
   }
 
-  function csvCell(value) {
-    let text = String(value ?? "");
-    // 避免老師輸入或匯入的文字被試算表當作公式執行。
-    if (/^[\t\r\n]|^\s*[=+\-@]/.test(text)) text = "'" + text;
-    return `"${text.replace(/"/g, '""')}"`;
-  }
-
-  function exportCSV() {
-    const profile = current();
-    const rows = [[
-      "學生代號", "種類", "字詞字句", "來源", "掌握情況",
-      "錯誤核對次數", "最近錯答", "老師備註", "最後更新"
-    ]];
-
-    profile.records.forEach(record => {
-      rows.push([
-        profile.name,
-        record.kind,
-        record.text,
-        sourceText(record),
-        STATUS[record.status],
-        record.errors,
-        record.lastWrong,
-        record.note,
-        record.updatedAt
-      ]);
-    });
-
-    download(
-      "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n"),
-      `${fileName(profile.name)}-故宮難點紀錄-${dateStamp()}.csv`,
-      "text/csv;charset=utf-8"
-    );
-    notify("已要求下載難點CSV，請確認檔案已儲存。");
-  }
-
   function printRecords() {
-    stopAudio();
-    const profile = current();
+    const current = profile();
     const report = $("printReport");
     report.replaceChildren();
 
     report.append(
       el("h1", "", "中文默寫：老師難點紀錄"),
-      el("p", "", "第十三課《輝煌的皇宮——北京故宮》"),
-      el("p", "", `學生代號：${profile.name}`),
-      el("p", "", `列印時間：${new Date().toLocaleString("zh-HK")}`),
-      el(
-        "p", "",
-        `「立於園中央。」文字核對：${cfg.confirmed ? "老師已確認" : "尚待確認"}`
-      )
+      el("p", "", TITLE),
+      el("p", "", `學生代號：${current.name}`),
+      el("p", "", `列印時間：${new Date().toLocaleString("zh-HK")}`)
     );
 
     const table = document.createElement("table");
-    const thead = document.createElement("thead");
+    const head = document.createElement("thead");
     const headRow = document.createElement("tr");
 
     ["項目", "種類", "來源", "掌握情況", "錯誤核對", "最近錯答", "老師備註"]
       .forEach(text => headRow.append(el("th", "", text)));
 
-    thead.append(headRow);
-    table.append(thead);
+    head.append(headRow);
+    table.append(head);
 
-    const tbody = document.createElement("tbody");
-    profile.records.forEach(record => {
+    const body = document.createElement("tbody");
+
+    current.records.forEach(record => {
       const row = document.createElement("tr");
+
       [
         record.text,
         record.kind,
-        sourceText(record),
-        STATUS[record.status],
-        String(record.errors),
+        sourceDescription(record),
+        STATUS_LABELS[record.status],
+        String(record.wrongCount),
         record.lastWrong || "—",
         record.note
       ].forEach(text => row.append(el("td", "", text)));
-      tbody.append(row);
-    });
-    table.append(tbody);
 
+      body.append(row);
+    });
+
+    table.append(body);
     report.append(
       table,
-      el("h2", "", "整體觀察／下次安排"),
-      el("p", "", profile.notes || "尚未填寫。"),
+      el("h2", "", "整體觀察／下次教學安排"),
+      el("p", "", current.notes || "尚未填寫。"),
       el(
         "p", "",
-        "自動記錄的錯答只屬待確認證據，不等同學生不認識該字詞。"
+        "提示：自動記錄的錯答只屬待確認證據，不等同學生不認識該項目。"
       )
     );
 
     window.print();
   }
 
-  /*
-   * ==========================================================
-   * 建立固定介面
-   * ==========================================================
-   */
+  /* ========================================================
+     十一、建立固定介面
+     ======================================================== */
 
-  createTools("p1", "tools1", WORDS, 7);
-  createTools("p2", "tools2", IDIOMS, 3);
-  createTools("p3", "tools3");
-  createTools("target", "toolsTarget");
+  createToolbar("p1", "tools1", WORDS, 7);
+  createToolbar("p2", "tools2", IDIOMS, 3);
+  createToolbar("p3", "tools3");
+  createToolbar("target", "targetTools");
 
-  $("tools3").prepend(
-    btn(
-      "▶ 目前段落逐小段全播",
-      event => play(
-        visibleChunks(), event.currentTarget, "目前段落逐小段播放"
-      ),
-      "speak", true
-    )
-  );
-
-  function fillBank(id, items, label) {
-    items.forEach((item, index) => {
-      $(id).append(
-        btn(
-          `${index + 1}. ${item.text}`,
-          event => play([item], event.currentTarget, label),
-          "speak", true
+  function fillBank(containerId, items, label) {
+    items.forEach(item => {
+      $(containerId).append(
+        makeButton(
+          item.text,
+          event => playEntries([item], event.currentTarget, label),
+          "speak",
+          true
         )
       );
     });
@@ -3019,49 +3197,42 @@ ${REVIEW_LINE}
   fillBank("bank2", IDIOMS, "成語聽讀");
 
   PARAGRAPHS.forEach(paragraph => {
-    const box = el("div", "paragraph-box");
+    const group = el("div", "paragraph-tool");
     const row = el("div", "row");
-    box.append(el("strong", "", paragraph.label));
+
+    group.append(el("strong", "", paragraph.label));
 
     row.append(
-      btn(
+      makeButton(
         "▶ 拆段播放",
-        event => play(
+        event => playEntries(
           paragraph.chunks,
           event.currentTarget,
-          `${paragraph.label}拆段播放`
+          `${paragraph.label}短段`
         ),
-        "speak", true
+        "speak",
+        true
       ),
-      btn(
-        "📖 整段朗讀",
-        event => {
-          if (
-            !cfg.confirmed &&
-            paragraph.chunks.some(item => item.needsReview)
-          ) {
-            $("textReview").open = true;
-            goTo("settings");
-            notify("此段含待核對文字；為免整段漏讀，請老師先確認後再播放。");
-            return;
-          }
 
-          play(
-            [{
-              text: paragraph.chunks.map(item => item.text).join(""),
-              section: "p3",
-              kind: "句子"
-            }],
-            event.currentTarget,
-            `${paragraph.label}整段朗讀`
-          );
-        },
-        "speak", true
+      makeButton(
+        "📖 整段朗讀",
+        event => playEntries(
+          [{
+            text: paragraph.chunks.map(item => item.text).join(""),
+            kind: "句子",
+            part: "p3",
+            source: paragraph.label
+          }],
+          event.currentTarget,
+          `${paragraph.label}整段朗讀`
+        ),
+        "speak",
+        true
       )
     );
 
-    box.append(row);
-    $("paraControls").append(box);
+    group.append(row);
+    $("paragraphTools").append(group);
   });
 
   [
@@ -3083,250 +3254,257 @@ ${REVIEW_LINE}
       group.append(option);
     });
 
-    $("draftSource").append(group);
+    $("recordSource").append(group);
   });
 
-  /*
-   * ==========================================================
-   * 操作事件
-   * ==========================================================
-   */
+  /* ========================================================
+     十二、綁定操作
+     ======================================================== */
 
-  $("language").value = cfg.language;
-  $("rate").value = cfg.rate;
-  $("readMarks").checked = cfg.readMarks;
-  $("checkMarks").checked = cfg.checkMarks;
-  $("variants").checked = cfg.variants;
-  $("confirmText").checked = cfg.confirmed;
+  $("languageSelect").value = settings.language;
+  $("speedSelect").value = settings.rate;
+  $("readPunctuation").checked = settings.readPunctuation;
+  $("checkPunctuation").checked = settings.checkPunctuation;
+  $("acceptVariants").checked = settings.acceptVariants;
 
-  $("language").addEventListener("change", () => {
-    stopAudio();
-    cfg.language = $("language").value;
-    cfg.voice = "";
-    loadVoices();
+  $("languageSelect").addEventListener("change", () => {
+    stopAudio("");
+    settings.language = $("languageSelect").value;
+    settings.voiceKey = "";
+    populateVoices();
     touch();
-    notify("已更改朗讀語言，請先測試聲音。");
+    announce("已更改朗讀語言，請先測試聲音。");
   });
 
-  $("voice").addEventListener("change", () => {
-    stopAudio();
-    cfg.voice = $("voice").value;
-    updateVoiceNote();
+  $("voiceSelect").addEventListener("change", () => {
+    stopAudio("");
+    settings.voiceKey = $("voiceSelect").value;
+    updateVoiceHint();
     touch();
-    notify("已更改聲音，請先試聽。");
+    announce("已更改聲音，請先試聽。");
   });
 
-  $("rate").addEventListener("change", () => {
-    stopAudio();
-    cfg.rate = $("rate").value;
+  $("speedSelect").addEventListener("change", () => {
+    stopAudio("");
+    settings.rate = $("speedSelect").value;
     touch();
-    notify(`語速已改為${cfg.rate}倍。`);
+    announce(`語速已改為${settings.rate}倍。`);
   });
 
-  $("readMarks").addEventListener("change", () => {
-    stopAudio();
-    cfg.readMarks = $("readMarks").checked;
-    touch();
-    notify(cfg.readMarks ? "已開啟標點名稱朗讀。" : "已改為自然朗讀。");
-  });
-
-  function changeGradingRules() {
-    cfg.checkMarks = $("checkMarks").checked;
-    cfg.variants = $("variants").checked;
-    views.forEach((view, id) => paintCard(id));
-    updateScores();
-    touch();
-    notify("批改規則已更改；相關題目請重新批改，歷史紀錄保留。");
-  }
-
-  $("checkMarks").addEventListener("change", changeGradingRules);
-  $("variants").addEventListener("change", changeGradingRules);
-
-  $("confirmText").addEventListener("change", () => {
-    stopAudio();
-    cfg.confirmed = $("confirmText").checked;
-    renderPart("p3");
-    renderPart("target");
+  $("readPunctuation").addEventListener("change", () => {
+    stopAudio("");
+    settings.readPunctuation = $("readPunctuation").checked;
     touch();
 
-    notify(
-      cfg.confirmed
-        ? "老師已確認修訂文字，相關題目已啟用。"
-        : "已取消文字確認，相關題目不播放、不計分。"
+    announce(
+      settings.readPunctuation
+        ? "已開啟標點名稱朗讀。"
+        : "已關閉標點名稱朗讀，改為自然朗讀。"
     );
   });
 
-  $("testSound").addEventListener("click", event => {
-    play(
+  function refreshGradingRules() {
+    settings.checkPunctuation = $("checkPunctuation").checked;
+    settings.acceptVariants = $("acceptVariants").checked;
+
+    views.forEach((view, id) => paintCard(id));
+    updateAllScores();
+    touch();
+
+    announce("批改規則已更改；相關題目請重新批改，歷史紀錄保留。");
+  }
+
+  $("checkPunctuation").addEventListener("change", refreshGradingRules);
+  $("acceptVariants").addEventListener("change", refreshGradingRules);
+
+  $("testVoice").addEventListener("click", event => {
+    playEntries(
       [{
-        text: "太和殿富麗堂皇。御花園的建築別具匠心。",
-        section: "p3",
-        kind: "句子"
+        text: "太和殿富麗堂皇。",
+        kind: "句子",
+        part: "p3"
       }],
       event.currentTarget,
       "聲音測試"
     );
   });
 
-  $("refreshVoices").addEventListener("click", () => {
-    stopAudio();
-    loadVoices();
-    window.setTimeout(loadVoices, 400);
-    window.setTimeout(loadVoices, 1200);
-    notify("已重新查詢聲音，請稍候再試聽。");
+  $("reloadVoices").addEventListener("click", () => {
+    stopAudio("");
+    populateVoices();
+    window.setTimeout(populateVoices, 400);
+    window.setTimeout(populateVoices, 1200);
+    announce("已重新查詢聲音，請稍候再試聽。");
   });
 
-  $("playAll").addEventListener("click", event => {
-    play(
+  $("playEverything").addEventListener("click", event => {
+    playEntries(
       [...parts.p1.items, ...parts.p2.items, ...parts.p3.items],
       event.currentTarget,
-      "各部分目前題目"
+      "一至三部分目前全部題目"
     );
   });
 
   $("stopAudio").addEventListener("click", () => stopAudio());
 
-  $("mode").addEventListener("change", () => {
-    stopAudio();
-    current().mode = $("mode").value;
-    renderPart("p3");
+  $("p3Mode").addEventListener("change", () => {
+    stopAudio("");
+    profile().mode = $("p3Mode").value;
+    mountPart("p3");
     touch();
-    notify("已切換默寫模式，原有作答保留。");
+    announce("已切換默寫模式，原有作答保留。");
   });
 
-  $("scope").addEventListener("change", () => {
-    stopAudio();
-    current().scope = $("scope").value;
-    renderPart("p3");
+  $("paragraphSelect").addEventListener("change", () => {
+    stopAudio("");
+    profile().paragraph = $("paragraphSelect").value;
+    mountPart("p3");
     touch();
-    notify("已切換顯示段落，原有作答保留。");
+    announce("已切換顯示段落，原有作答保留。");
   });
 
-  $("studentSelect").addEventListener("change", () => {
-    activateStudent($("studentSelect").value);
+  $("profileSelect").addEventListener("change", () => {
+    switchProfile($("profileSelect").value);
   });
 
-  $("addStudent").addEventListener("click", () => {
-    const name = $("newStudent").value.trim();
+  $("addProfile").addEventListener("click", () => {
+    const name = $("newProfile").value.trim();
+
     if (!name) {
-      notify("請先輸入學生代號。");
-      $("newStudent").focus();
+      announce("請先輸入學生代號。");
+      $("newProfile").focus();
       return;
     }
 
-    let profile = model.profiles.find(value => value.name === name);
+    const existing = model.profiles.find(item => item.name === name);
 
-    if (!profile) {
-      if (model.profiles.length >= PROFILE_LIMIT) {
-        window.alert("學生紀錄已達上限，請先匯出並整理不用的紀錄。");
-        return;
-      }
-      profile = newProfile(name);
-      model.profiles.push(profile);
+    if (existing && existing.id === model.currentId) {
+      $("newProfile").value = "";
+      announce("目前已是這位學生。");
+      return;
     }
 
-    activateStudent(profile.id);
+    if (!allowProfileChange()) return;
+
+    if (existing) {
+      switchProfile(existing.id, true);
+      return;
+    }
+
+    if (model.profiles.length >= 50) {
+      window.alert("本頁最多保存50份學生紀錄，請先備份並整理舊紀錄。");
+      return;
+    }
+
+    const created = freshProfile(name);
+    model.profiles.push(created);
+    switchProfile(created.id, true);
   });
 
-  $("newStudent").addEventListener("keydown", event => {
+  $("newProfile").addEventListener("keydown", event => {
     if (event.key === "Enter" && !event.isComposing) {
       event.preventDefault();
-      $("addStudent").click();
+      $("addProfile").click();
     }
   });
 
-  $("deleteStudent").addEventListener("click", () => {
-    const profile = current();
+  $("deleteProfile").addEventListener("click", () => {
+    const current = profile();
+
     if (!window.confirm(
-      `永久刪除此瀏覽器內「${profile.name}」的作答、難點、草稿及備註？\n` +
+      `永久刪除此瀏覽器內「${current.name}」的作答、難點及備註？\n` +
       "建議先匯出JSON備份。"
     )) return;
 
-    stopAudio();
-    model.profiles = model.profiles.filter(value => value.id !== profile.id);
-    if (!model.profiles.length) model.profiles.push(newProfile());
+    stopAudio("");
 
-    model.current = model.profiles[0].id;
-    revealed.clear();
+    model.profiles = model.profiles.filter(item => item.id !== current.id);
+
+    if (!model.profiles.length) {
+      model.profiles.push(freshProfile());
+    }
+
+    model.currentId = model.profiles[0].id;
+    revealedAnswers.clear();
+    $("recordText").value = "";
+    $("newProfile").value = "";
+
     renderAll();
     saveNow();
-    notify("已刪除該學生的本機紀錄。");
+    announce("已刪除該學生的本機紀錄。");
   });
 
-  $("draftText").addEventListener("input", saveDraft);
-  ["draftKind", "draftStatus", "draftSource"].forEach(id => {
-    $(id).addEventListener("change", saveDraft);
-  });
-  $("saveRecord").addEventListener("click", addManualRecords);
+  $("addRecord").addEventListener("click", addManualRecords);
 
   $("teacherNote").addEventListener("input", () => {
-    current().notes = $("teacherNote").value;
+    profile().notes = $("teacherNote").value;
     touch();
   });
 
-  $("filter").addEventListener("change", renderRecords);
+  $("recordFilter").addEventListener("change", renderRecords);
 
   $("selectTodo").addEventListener("click", () => {
-    current().records.forEach(record => {
+    profile().records.forEach(record => {
       record.selected = record.status !== "mastered";
     });
+
     renderRecords();
     touch();
-    notify("已選取全部未標為已掌握的項目。");
+    announce("已選取全部未標為已掌握的項目。");
   });
 
-  $("selectNone").addEventListener("click", () => {
-    current().records.forEach(record => { record.selected = false; });
+  $("clearSelection").addEventListener("click", () => {
+    profile().records.forEach(record => {
+      record.selected = false;
+    });
+
     renderRecords();
     touch();
-    notify("已取消全部難點選取。");
+    announce("已取消全部難點選取。");
   });
 
   $("playSelected").addEventListener("click", event => {
-    play(
+    playEntries(
       selectedRecords().map(reviewItem),
       event.currentTarget,
       "已選難點"
     );
   });
 
-  $("build").addEventListener("click", buildPractice);
-  $("exportJSON").addEventListener("click", exportJSON);
-  $("exportCSV").addEventListener("click", exportCSV);
-  $("print").addEventListener("click", printRecords);
+  $("buildPractice").addEventListener("click", buildTargetPractice);
+  $("exportJson").addEventListener("click", exportJson);
+  $("exportCsv").addEventListener("click", exportCsv);
+  $("printRecords").addEventListener("click", printRecords);
 
-  $("importJSON").addEventListener("click", () => $("fileInput").click());
-  $("fileInput").addEventListener("change", async () => {
-    await importJSON($("fileInput").files[0]);
-    $("fileInput").value = "";
+  $("importJson").addEventListener("click", () => $("importFile").click());
+
+  $("importFile").addEventListener("change", async () => {
+    await importJsonFile($("importFile").files[0]);
+    $("importFile").value = "";
   });
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && audioRunning) stopAudio();
-  });
-
-  /*
-   * ==========================================================
-   * 啟動及離開頁面
-   * ==========================================================
-   */
+  /* ========================================================
+     十三、啟動及離開頁面
+     ======================================================== */
 
   renderAll();
 
-  $("storageNote").textContent =
+  $("storageHint").textContent =
     initialStorageWarning ||
     "本頁會嘗試自動儲存至此瀏覽器；請另行匯出JSON作正式備份。";
 
-  loadVoices();
+  populateVoices();
 
   if (speechSupported) {
-    window.setTimeout(loadVoices, 300);
-    window.setTimeout(loadVoices, 1200);
+    window.setTimeout(populateVoices, 300);
+    window.setTimeout(populateVoices, 1200);
 
     if (typeof window.speechSynthesis.addEventListener === "function") {
-      window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+      window.speechSynthesis.addEventListener(
+        "voiceschanged", populateVoices
+      );
     } else {
-      window.speechSynthesis.onvoiceschanged = loadVoices;
+      window.speechSynthesis.onvoiceschanged = populateVoices;
     }
   } else {
     document.querySelectorAll(".speak").forEach(button => {
@@ -3335,9 +3513,12 @@ ${REVIEW_LINE}
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      saveNow();
-      if (audioRunning) stopAudio("頁面已切至背景，播放已停止。");
+    if (!document.hidden) return;
+
+    saveNow();
+
+    if (audioRunning) {
+      stopAudio("頁面已切至背景，播放已停止。");
     }
   });
 
