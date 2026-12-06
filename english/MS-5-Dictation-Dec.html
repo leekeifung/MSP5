@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026/27 J.5 英文默寫練習 (Verb Table 4 & Passage & WBank)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .badge {
+      background: rgba(15, 23, 42, 0.12);
+      color: inherit;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .badge-alert {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    /* Audio Control Bar */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speed-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .voice-select {
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.84rem;
+      max-width: 220px;
+      background: #fff;
+    }
+
+    .status-pill {
+      margin-left: auto;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-pill.show { display: inline-block; }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-success { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btn-success:hover { background: #15803d; }
+    .btn-sm { padding: 5px 10px; font-size: 0.83rem; border-radius: 7px; }
+    .btn-flag.flagged {
+      background: var(--warn-bg);
+      border-color: #f59e0b;
+      color: var(--warn);
+    }
+
+    .score-banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: #1e3a8a;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .score-banner.show { display: block; }
+
+    /* Part 1 Verb Cards */
+    .verb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .item-card.playing {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+      background: #f8fbff;
+    }
+
+    .verb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .verb-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .verb-icon {
+      font-size: 2rem;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #f1f5f9;
+      border-radius: 12px;
+    }
+
+    .verb-num {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .verb-hint-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .field input:focus { border-color: var(--primary); }
+    .field input:disabled {
+      background: #f1f5f9;
+      color: #64748b;
+      cursor: not-allowed;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .field input.is-ok { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+    .field input.is-err { border-color: var(--err); background: var(--err-bg); color: #7f1d1d; }
+
+    .ans-reveal {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .ans-reveal.show { display: block; }
+
+    /* Part 2 Passage */
+    .passage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .passage-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .passage-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .passage-input:focus { border-color: var(--primary); }
+    .passage-input.is-ok { border-color: var(--ok); background: var(--ok-bg); }
+    .passage-input.is-err { border-color: var(--err); background: var(--err-bg); }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    /* Part 3 Word Bank */
+    .wordbank-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .wordbank-title {
+      font-weight: 800;
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+
+    .wb-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .wb-chip {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .wb-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .wb-chip strong { color: #0f172a; }
+    .wb-chip span { color: var(--muted); font-size: 0.8rem; }
+
+    .p3-sentence {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin: 8px 0 10px;
+      color: #0f172a;
+    }
+
+    .p3-select {
+      padding: 7px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: #fff;
+      min-width: 240px;
+      max-width: 100%;
+    }
+
+    .p3-select.is-ok { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+    .p3-select.is-err { border-color: var(--err); background: var(--err-bg); color: #7f1d1d; }
+
+    /* Teacher Log */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .log-table-wrap { overflow-x: auto; }
+
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.log-table th, table.log-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.log-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tag-p1 { background: #dbeafe; color: #1d4ed8; }
+    .tag-p2 { background: #f3e8ff; color: #7e22ce; }
+    .tag-p3 { background: #dcfce7; color: #15803d; }
+    .tag-err { background: var(--err-bg); color: var(--err); }
+    .tag-flag { background: var(--warn-bg); color: var(--warn); }
+
+    .teacher-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .teacher-meta input {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .note-input {
+      width: 100%;
+      min-width: 140px;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .brand-title { font-size: 1.02rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">2026/27 J.5 英文默寫練習 (Dictation)</h1>
+          <div class="brand-sub">Verb Table 4 ・ 文章默書 (含標點讀音) ・ WBank P.11–13 (When we are Sad)</div>
+        </div>
+        <button id="stopAudioBtn" class="btn btn-danger btn-sm" type="button">⏹ 停止播放</button>
+      </div>
+
+      <!-- Top Navigation -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="part1" type="button">
+          第一部份：Verb Table 4 <span class="badge">8</span>
+        </button>
+        <button class="tab-btn" data-tab="part2" type="button">
+          第二部份：文章默書 <span class="badge">41句</span>
+        </button>
+        <button class="tab-btn" data-tab="part3" type="button">
+          第三部份：WBank 選詞 <span class="badge">12詞</span>
+        </button>
+        <button class="tab-btn" data-tab="teacher" type="button">
+          📋 老師記錄 (錯題／不認識) <span id="logCountBadge" class="badge badge-alert">0</span>
+        </button>
+      </nav>
+
+      <!-- Speed & Voice Controls -->
+      <div class="audio-bar">
+        <span><strong>語速：</strong></span>
+        <div class="speed-group" id="speedGroup">
+          <button class="speed-btn" data-rate="0.2" type="button">0.2×</button>
+          <button class="speed-btn" data-rate="0.3" type="button">0.3×</button>
+          <button class="speed-btn" data-rate="0.5" type="button">0.5×</button>
+          <button class="speed-btn" data-rate="0.6" type="button">0.6×</button>
+          <button class="speed-btn active" data-rate="0.8" type="button">0.8×</button>
+          <button class="speed-btn" data-rate="1" type="button">1×</button>
+        </div>
+        <span><strong>英語發音：</strong></span>
+        <select id="voiceSelect" class="voice-select" aria-label="選擇英語發音"></select>
+        <span id="playStatus" class="status-pill">播放中…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== PART 1: VERB TABLE 4 ==================== -->
+    <section id="part1" class="section active">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>第一部份：Verb Table 4 — 聽音默寫 (Hidden Base Form・隨機排序)</h2>
+            <p>請先按 🔊 聆聽動詞原形 (Simple present)，再輸入原形、Present continuous、Simple past 及 Present perfect。（註：<strong>know</strong> 的 Present continuous 不考，已自動標示為 —）</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button id="p1PlayAll" class="btn btn-primary" type="button">▶ 全部播放 (每題停頓 3 秒)</button>
+          <button id="p1Shuffle" class="btn" type="button">🔀 重新隨機排序</button>
+          <button id="p1Check" class="btn btn-success" type="button">✔ 核對全部答案</button>
+          <button id="p1ToggleAns" class="btn" type="button">👁 顯示／隱藏答案</button>
+          <button id="p1Reset" class="btn" type="button">↺ 清空重做</button>
+        </div>
+
+        <div id="p1Score" class="score-banner"></div>
+        <div id="p1Grid" class="verb-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2: PASSAGE DICTATION ==================== -->
+    <section id="part2" class="section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>第二部份：文章默書 (Passage Dictation・共 41 句)</h2>
+            <p>每句已按語意分段（約 2–9 字），播放時會讀出標點符號（如引號、逗號、句號、問號、感嘆號、刪節號）。</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button id="p2PlayAll" class="btn btn-primary" type="button">▶ 全部播放 (每句停頓 3 秒)</button>
+          <label class="toggle-label">
+            <input id="p2ReadPunc" type="checkbox" checked />
+            朗讀標點符號 (Punctuation)
+          </label>
+          <button id="p2Check" class="btn btn-success" type="button">✔ 核對全部句子</button>
+          <button id="p2ToggleAns" class="btn" type="button">👁 顯示／隱藏原文</button>
+          <button id="p2Reset" class="btn" type="button">↺ 清空重做</button>
+        </div>
+
+        <div id="p2Score" class="score-banner"></div>
+        <div id="p2List" class="passage-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: WBANK P.11-13 ==================== -->
+    <section id="part3" class="section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>第三部份：WBank P.11–13 — When we are Sad (選詞填充)</h2>
+            <p>先點擊詞彙表熟悉發音，再聆聽每條英文句子，從 1–12 個動詞／片語中選出正確答案並核對。</p>
+          </div>
+        </div>
+
+        <!-- Word Bank 1-12 -->
+        <div class="wordbank-box">
+          <p class="wordbank-title">📚 Word Bank (1–12) — 點擊任何詞彙可聽讀音：</p>
+          <div id="wbChips" class="wb-chips"></div>
+        </div>
+
+        <div class="toolbar">
+          <button id="p3PlayAll" class="btn btn-primary" type="button">▶ 全部播放 (每題停頓 3 秒)</button>
+          <button id="p3NewSet12" class="btn" type="button">🔀 隨機 12 題 (涵蓋全部12詞)</button>
+          <button id="p3NewSet24" class="btn" type="button">🔀 全部 24 題隨機練習</button>
+          <button id="p3Check" class="btn btn-success" type="button">✔ 核對全部答案</button>
+          <button id="p3ToggleAns" class="btn" type="button">👁 顯示／隱藏答案</button>
+        </div>
+
+        <div id="p3Score" class="score-banner"></div>
+        <div id="p3List" class="passage-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TEACHER TRACKER ==================== -->
+    <section id="teacher" class="section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>📋 老師記錄：學生錯題與「不認識」字詞清單</h2>
+            <p>系統會自動記錄學生在三個部份答錯的項目，以及手動標記「📌 不認識」的字詞／句子，方便下一次課堂針對性練習。</p>
+          </div>
+        </div>
+
+        <div class="teacher-meta">
+          <input id="studentName" type="text" placeholder="學生姓名 / 學號 (例：J.5A 陳小明)" />
+          <select id="logFilter" class="voice-select">
+            <option value="all">顯示全部記錄</option>
+            <option value="Part 1">只看 Part 1 (動詞表)</option>
+            <option value="Part 2">只看 Part 2 (文章默書)</option>
+            <option value="Part 3">只看 Part 3 (WBank 詞彙)</option>
+          </select>
+          <button id="copyReportBtn" class="btn btn-primary" type="button">📄 複製老師報告</button>
+          <button id="downloadReportBtn" class="btn" type="button">⬇ 下載 .txt 記錄</button>
+          <button id="clearLogBtn" class="btn btn-danger" type="button">🗑 清除全部記錄</button>
+        </div>
+
+        <div id="teacherStats" class="stats-grid"></div>
+
+        <div class="log-table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th style="width:95px;">部份</th>
+                <th>目標字詞 / 句子</th>
+                <th style="width:110px;">狀態</th>
+                <th>學生最近輸入</th>
+                <th style="width:180px;">老師備註</th>
+                <th style="width:70px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /*************************************************************************
+     * 1. DATA DEFINITIONS
+     *************************************************************************/
+    const STORAGE_KEY = "j5_dictation_table4_sad_v1";
+
+    // Part 1: 2026/27 Second Term J.5 Dictation - Verb Table 4
+    const VERB_TABLE_4 = [
+      { id: "v1", base: "hide",  ing: "hiding",   past: "hid",     pp: "hidden",  icon: "🙈", zh: "躲藏 / 隱藏" },
+      { id: "v2", base: "hit",   ing: "hitting",  past: "hit",     pp: "hit",     icon: "⚾", zh: "擊打 / 撞擊" },
+      { id: "v3", base: "hold",  ing: "holding",  past: "held",    pp: "held",    icon: "🤝", zh: "握住 / 舉行" },
+      { id: "v4", base: "hope",  ing: "hoping",   past: "hoped",   pp: "hoped",   icon: "🌟", zh: "希望" },
+      { id: "v5", base: "hurry", ing: "hurrying", past: "hurried", pp: "hurried", icon: "🏃", zh: "趕快 / 匆忙" },
+      { id: "v6", base: "know",  ing: "-",        past: "knew",    pp: "known",   icon: "💡", zh: "知道 / 認識" },
+      { id: "v7", base: "keep",  ing: "keeping",  past: "kept",    pp: "kept",    icon: "📦", zh: "保持 / 保存" },
+      { id: "v8", base: "join",  ing: "joining",  past: "joined",  pp: "joined",  icon: "🧩", zh: "參加 / 加入" }
+    ];
+
+    // Part 2: Passage Dictation (Exact 41 chunks)
+    const PASSAGE_CHUNKS = [
+      "'How far is it",
+      "from here to the taxi rank?'",
+      "asked Allie.",
+      "'It's about 300 metres,'",
+      "replied Megan.",
+      "'How long does it take to walk there?'",
+      "'It takes about five minutes,'",
+      "said Megan when she started crossing the road.",
+      "'Watch out! A car is coming!'",
+      "Allie stopped her just in time.",
+      "'You should stay on the pavement",
+      "and wait for the green light.'",
+      "They walked from street to street",
+      "and arrived at the taxi rank,",
+      "but they could not find",
+      "any street food shops.",
+      "All they saw were phone shops",
+      "and sports shops.",
+      "At that moment,",
+      "they saw two girls",
+      "eating fish balls and stinky tofu.",
+      "'Excuse me,' Fred stopped them.",
+      "'Can you tell us where you got those?",
+      "Is it far away?'",
+      "'Just around the corner,'",
+      "replied the girls.",
+      "'Great! Thanks!' said Fred.",
+      "The children ran quickly around the corner.",
+      "They were amazed",
+      "when they saw the whole street selling street food.",
+      "'We're going to win,'",
+      "thought the children.",
+      "Soon they finished all their tasks",
+      "and took the bus back to school.",
+      "Then came the announcement of the winner.",
+      "'Today's winner is ... Team 3!'",
+      "'What? But we were the first team",
+      "to finish all the tasks,' said Ryan.",
+      "'Yes, you were,' said the judge,",
+      "'But unfortunately you broke a rule.'",
+      "'Did we?' The children looked at one another."
+    ];
+
+    // Part 3: WBank P. 11-13 (When we are Sad - Part 1: Verbs and verb phrases)
+    const WBANK_ITEMS = [
+      { id: 1,  text: "frown", speak: "frown", zh: "皺眉" },
+      { id: 2,  text: "pout", speak: "pout", zh: "嘟嘴" },
+      { id: 3,  text: "sit in a corner", speak: "sit in a corner", zh: "坐在角落" },
+      { id: 4,  text: "hide / bury our face in our hands (or cover our face with our hands)", speak: "hide our face in our hands", zh: "雙手掩面" },
+      { id: 5,  text: "whine", speak: "whine", zh: "哭哭啼啼地抱怨 / 發牢騷" },
+      { id: 6,  text: "cry", speak: "cry", zh: "哭泣" },
+      { id: 7,  text: "wipe our tears", speak: "wipe our tears", zh: "擦乾眼淚" },
+      { id: 8,  text: "choke up", speak: "choke up", zh: "哽咽 (因想哭而說不出話)" },
+      { id: 9,  text: "sigh", speak: "sigh", zh: "嘆氣" },
+      { id: 10, text: "moan", speak: "moan", zh: "呻吟 / 悲嘆" },
+      { id: 11, text: "mourn", speak: "mourn", zh: "哀悼 / 悼念" },
+      { id: 12, text: "grieve", speak: "grieve", zh: "悲痛 / 哀傷" }
+    ];
+
+    // 24 Randomized Question Pool (2 distinct sentences for each of the 12 items)
+    const WBANK_QUESTIONS = [
+      { qid: "w1a", answerId: 1,  before: "When we are sad or upset, we often ", after: " and pull our eyebrows together." },
+      { qid: "w1b", answerId: 1,  before: "If bad news makes us unhappy, we may ", after: " instead of smiling." },
+
+      { qid: "w2a", answerId: 2,  before: "Young children sometimes ", after: " and push out their lips when they feel sulky." },
+      { qid: "w2b", answerId: 2,  before: "When we do not get what we want, we might ", after: " silently." },
+
+      { qid: "w3a", answerId: 3,  before: "When we feel lonely at school, we sometimes ", after: " all by ourselves." },
+      { qid: "w3b", answerId: 3,  before: "After losing the match, we may want to ", after: " quietly away from others." },
+
+      { qid: "w4a", answerId: 4,  before: "When we feel heartbroken or ashamed, we often ", after: " so nobody can see us." },
+      { qid: "w4b", answerId: 4,  before: "If we hear terrible news, we may ", after: " and stay silent for a while." },
+
+      { qid: "w5a", answerId: 5,  before: "When we feel tired and unhappy, we should not ", after: " in a high, complaining voice." },
+      { qid: "w5b", answerId: 5,  before: "Little children often ", after: " when they cannot go to the playground." },
+
+      { qid: "w6a", answerId: 6,  before: "It is completely okay to ", after: " when we feel deeply hurt or sad." },
+      { qid: "w6b", answerId: 6,  before: "When we watch a very touching and sad film, we sometimes start to ", after: "." },
+
+      { qid: "w7a", answerId: 7,  before: "After crying for a few minutes, we take a tissue to ", after: "." },
+      { qid: "w7b", answerId: 7,  before: "Our friends kindly pass us a handkerchief so we can ", after: "." },
+
+      { qid: "w8a", answerId: 8,  before: "When we talk about a sad memory, we may ", after: " and have trouble speaking." },
+      { qid: "w8b", answerId: 8,  before: "During a farewell speech, we often ", after: " because we are about to cry." },
+
+      { qid: "w9a", answerId: 9,  before: "When we feel disappointed about our test results, we let out a long breath and ", after: "." },
+      { qid: "w9b", answerId: 9,  before: "Sometimes we look out of the window and ", after: " softly when we miss someone." },
+
+      { qid: "w10a", answerId: 10, before: "When we feel miserable or in pain, we might ", after: " in a low, sad sound." },
+      { qid: "w10b", answerId: 10, before: "People sometimes ", after: " softly when everything seems to go wrong." },
+
+      { qid: "w11a", answerId: 11, before: "When a beloved pet passes away, our family will ", after: " its loss together." },
+      { qid: "w11b", answerId: 11, before: "People wear dark clothes and hold a ceremony to ", after: " someone who has died." },
+
+      { qid: "w12a", answerId: 12, before: "After a great loss, we need time and support from our family to ", after: "." },
+      { qid: "w12b", answerId: 12, before: "Everyone has their own way to ", after: " when something heartbreaking happens." }
+    ];
+
+    /*************************************************************************
+     * 2. STATE & PERSISTENCE
+     *************************************************************************/
+    let speechRate = 0.8;
+    let selectedVoiceURI = "";
+    let playSessionId = 0; // Used to cleanly cancel Play All loops
+
+    let p1Order = [];
+    let p1ShowAnswers = false;
+    let p2ShowAnswers = false;
+    let p3CurrentQuestions = [];
+    let p3ShowAnswers = false;
+
+    // Teacher log structure:
+    // { studentName: "", items: { [key]: { key, part, target, wrongCount, flagged, lastInput, note, updatedAt } } }
+    let teacherData = loadTeacherData();
+
+    function loadTeacherData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && parsed.items) return parsed;
+        }
+      } catch (e) {}
+      return { studentName: "", items: {} };
+    }
+
+    function saveTeacherData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(teacherData));
+      } catch (e) {}
+      updateLogBadge();
+    }
+
+    function recordTeacherItem({ key, part, target, isWrong = false, toggleFlag = false, lastInput = "" }) {
+      const existing = teacherData.items[key] || {
+        key,
+        part,
+        target,
+        wrongCount: 0,
+        flagged: false,
+        lastInput: "",
+        note: "",
+        updatedAt: Date.now()
+      };
+
+      if (isWrong) {
+        existing.wrongCount += 1;
+        existing.lastInput = lastInput;
+      }
+      if (toggleFlag) {
+        existing.flagged = !existing.flagged;
+      }
+      existing.updatedAt = Date.now();
+
+      // Remove if neither wrong nor flagged and no note
+      if (!existing.flagged && existing.wrongCount === 0 && !existing.note.trim()) {
+        delete teacherData.items[key];
+      } else {
+        teacherData.items[key] = existing;
+      }
+      saveTeacherData();
+      renderTeacherLog();
+    }
+
+    function isFlagged(key) {
+      return !!(teacherData.items[key] && teacherData.items[key].flagged);
+    }
+
+    function updateLogBadge() {
+      const count = Object.keys(teacherData.items).length;
+      document.getElementById("logCountBadge").textContent = count;
+    }
+
+    /*************************************************************************
+     * 3. SPEECH SYNTHESIS ENGINE (0.2x - 1x, 3s pause on Play All)
+     *************************************************************************/
+    const voiceSelect = document.getElementById("voiceSelect");
+    const playStatus = document.getElementById("playStatus");
+
+    function populateVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      const enVoices = voices.filter(v => /^en/i.test(v.lang));
+      const list = enVoices.length ? enVoices : voices;
+
+      voiceSelect.innerHTML = "";
+      list.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      if (!selectedVoiceURI && list.length) {
+        // Prefer en-GB or en-US
+        const preferred = list.find(v => /en-GB/i.test(v.lang)) || list.find(v => /en-US/i.test(v.lang)) || list[0];
+        selectedVoiceURI = preferred.voiceURI;
+      }
+      voiceSelect.value = selectedVoiceURI;
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    voiceSelect.addEventListener("change", () => {
+      selectedVoiceURI = voiceSelect.value;
+    });
+
+    function getSelectedVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      return voices.find(v => v.voiceURI === selectedVoiceURI) || voices.find(v => /^en/i.test(v.lang)) || null;
+    }
+
+    function setPlayingStatus(text) {
+      if (text) {
+        playStatus.textContent = text;
+        playStatus.classList.add("show");
+      } else {
+        playStatus.classList.remove("show");
+      }
+    }
+
+    function clearPlayingHighlights() {
+      document.querySelectorAll(".item-card.playing").forEach(el => el.classList.remove("playing"));
+    }
+
+    function stopAudio() {
+      playSessionId++;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearPlayingHighlights();
+      setPlayingStatus("");
+    }
+
+    function speakText(text, sessionId = null) {
+      return new Promise(resolve => {
+        if (!("speechSynthesis" in window)) {
+          alert("此瀏覽器不支援語音朗讀功能，建議使用 Chrome、Edge 或 Safari。");
+          resolve();
+          return;
+        }
+        window.speechSynthesis.cancel();
+
+        const utter = new SpeechSynthesisUtterance(text);
+        const voice = getSelectedVoice();
+        if (voice) utter.voice = voice;
+        utter.lang = voice ? voice.lang : "en-GB";
+        utter.rate = speechRate;
+
+        utter.onend = () => resolve();
+        utter.onerror = () => resolve();
+
+        // Slight delay after cancel() avoids Chrome cutting off speech
+        setTimeout(() => {
+          if (sessionId !== null && sessionId !== playSessionId) {
+            resolve();
+            return;
+          }
+          window.speechSynthesis.speak(utter);
+        }, 40);
+      });
+    }
+
+    function waitMs(ms, sessionId) {
+      return new Promise(resolve => {
+        const timer = setTimeout(() => resolve(), ms);
+        const checker = setInterval(() => {
+          if (sessionId !== playSessionId) {
+            clearTimeout(timer);
+            clearInterval(checker);
+            resolve();
+          }
+        }, 100);
+      });
+    }
+
+    async function playSequence(items, getTextFn, getCardIdFn, labelPrefix) {
+      stopAudio();
+      const mySession = ++playSessionId;
+
+      for (let i = 0; i < items.length; i++) {
+        if (mySession !== playSessionId) return;
+
+        clearPlayingHighlights();
+        const card = document.getElementById(getCardIdFn(items[i], i));
+        if (card) {
+          card.classList.add("playing");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        setPlayingStatus(`${labelPrefix}：第 ${i + 1} / ${items.length} 項`);
+        await speakText(getTextFn(items[i], i), mySession);
+
+        if (mySession !== playSessionId) return;
+
+        // 3-second pause between items
+        if (i < items.length - 1) {
+          setPlayingStatus(`停頓 3 秒… (下一項：${i + 2}/${items.length})`);
+          await waitMs(3000, mySession);
+        }
+      }
+
+      if (mySession === playSessionId) {
+        clearPlayingHighlights();
+        setPlayingStatus("播放完畢");
+        setTimeout(() => {
+          if (mySession === playSessionId) setPlayingStatus("");
+        }, 1800);
+      }
+    }
+
+    /*************************************************************************
+     * 4. PUNCTUATION-TO-SPEECH CONVERTER (PART 2)
+     *************************************************************************/
+    function passageToSpeechText(raw, includePunctuation) {
+      if (!includePunctuation) return raw;
+
+      let s = raw.trim();
+      // Protect apostrophes inside words (e.g., It's, We're, Today's)
+      s = s.replace(/([A-Za-z])'([A-Za-z])/g, "$1__APOS__$2");
+
+      // Opening single quote at start or after space
+      s = s.replace(/(^|\s)'/g, "$1 open quotation mark, ");
+
+      // Ellipsis (...)
+      s = s.replace(/\.\.\./g, " , dot dot dot , ");
+
+      // Punctuation followed by closing quote (e.g., ?' ,' .' !')
+      s = s.replace(/\?'/g, " , question mark, close quotation mark ");
+      s = s.replace(/,'/g, " , comma, close quotation mark ");
+      s = s.replace(/\.'/g, " , full stop, close quotation mark ");
+      s = s.replace(/!'/g, " , exclamation mark, close quotation mark ");
+
+      // Remaining closing quote
+      s = s.replace(/'/g, " , close quotation mark ");
+
+      // Standalone punctuation
+      s = s.replace(/\?/g, " , question mark ");
+      s = s.replace(/!/g, " , exclamation mark ");
+      s = s.replace(/\./g, " , full stop ");
+      s = s.replace(/,/g, " , comma ");
+
+      // Restore apostrophes
+      s = s.replace(/__APOS__/g, "'");
+      // Clean extra spaces/commas
+      s = s.replace(/\s+/g, " ").trim();
+      return s;
+    }
+
+    /*************************************************************************
+     * 5. PART 1: VERB TABLE 4 RENDER & LOGIC
+     *************************************************************************/
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initPart1() {
+      p1Order = shuffleArray(VERB_TABLE_4);
+      renderPart1();
+    }
+
+    function renderPart1() {
+      const grid = document.getElementById("p1Grid");
+      grid.innerHTML = "";
+      document.getElementById("p1Score").classList.remove("show");
+
+      p1Order.forEach((v, idx) => {
+        const key = `p1_${v.id}`;
+        const flagged = isFlagged(key);
+        const noIng = v.ing === "-";
+
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.id = `p1-card-${v.id}`;
+
+        card.innerHTML = `
+          <div class="verb-top">
+            <div class="verb-badge-wrap">
+              <div class="verb-icon" title="${v.zh}">${v.icon}</div>
+              <div>
+                <div class="verb-num">第 ${idx + 1} 題</div>
+                <div class="verb-hint-text">提示：${v.zh}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-primary btn-sm" type="button" data-play-verb="${v.id}">🔊 聽原形</button>
+              <button class="btn btn-sm btn-flag ${flagged ? "flagged" : ""}" type="button" data-flag-p1="${v.id}">
+                ${flagged ? "📌 已標記" : "📌 不認識"}
+              </button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Simple present (原形)</label>
+              <input type="text" autocomplete="off" spellcheck="false" data-vid="${v.id}" data-col="base" placeholder="聽音輸入原形" />
+            </div>
+            <div class="field">
+              <label>Present continuous</label>
+              ${noIng
+                ? `<input type="text" value="— (不考)" disabled data-vid="${v.id}" data-col="ing" />`
+                : `<input type="text" autocomplete="off" spellcheck="false" data-vid="${v.id}" data-col="ing" placeholder="-ing" />`
+              }
+            </div>
+            <div class="field">
+              <label>Simple past</label>
+              <input type="text" autocomplete="off" spellcheck="false" data-vid="${v.id}" data-col="past" placeholder="過去式" />
+            </div>
+            <div class="field">
+              <label>Present perfect</label>
+              <input type="text" autocomplete="off" spellcheck="false" data-vid="${v.id}" data-col="pp" placeholder="過去分詞" />
+            </div>
+          </div>
+
+          <div class="ans-reveal ${p1ShowAnswers ? "show" : ""}" id="p1-ans-${v.id}">
+            <strong>正確答案：</strong> ${v.base} &nbsp;|&nbsp; ${v.ing} &nbsp;|&nbsp; ${v.past} &nbsp;|&nbsp; ${v.pp}
+            <button class="btn btn-sm" style="margin-left:8px;" type="button" data-play-allforms="${v.id}">🔊 讀全部形式</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Attach listeners
+      grid.querySelectorAll("[data-play-verb]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = VERB_TABLE_4.find(x => x.id === btn.dataset.playVerb);
+          if (v) {
+            stopAudio();
+            speakText(v.base);
+          }
+        });
+      });
+
+      grid.querySelectorAll("[data-play-allforms]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = VERB_TABLE_4.find(x => x.id === btn.dataset.playAllforms);
+          if (v) {
+            stopAudio();
+            const spoken = v.ing === "-"
+              ? `${v.base}, ${v.past}, ${v.pp}`
+              : `${v.base}, ${v.ing}, ${v.past}, ${v.pp}`;
+            speakText(spoken);
+          }
+        });
+      });
+
+      grid.querySelectorAll("[data-flag-p1]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = VERB_TABLE_4.find(x => x.id === btn.dataset.flagP1);
+          const key = `p1_${v.id}`;
+          recordTeacherItem({
+            key,
+            part: "Part 1",
+            target: `${v.base} | ${v.ing} | ${v.past} | ${v.pp} (${v.zh})`,
+            toggleFlag: true
+          });
+          const nowFlag = isFlagged(key);
+          btn.classList.toggle("flagged", nowFlag);
+          btn.textContent = nowFlag ? "📌 已標記" : "📌 不認識";
+        });
+      });
+    }
+
+    document.getElementById("p1PlayAll").addEventListener("click", () => {
+      playSequence(
+        p1Order,
+        v => v.base,
+        v => `p1-card-${v.id}`,
+        "Part 1 動詞表"
+      );
+    });
+
+    document.getElementById("p1Shuffle").addEventListener("click", () => {
+      stopAudio();
+      initPart1();
+    });
+
+    document.getElementById("p1ToggleAns").addEventListener("click", () => {
+      p1ShowAnswers = !p1ShowAnswers;
+      document.querySelectorAll("[id^='p1-ans-']").forEach(el => el.classList.toggle("show", p1ShowAnswers));
+    });
+
+    document.getElementById("p1Reset").addEventListener("click", () => {
+      stopAudio();
+      renderPart1();
+    });
+
+    document.getElementById("p1Check").addEventListener("click", () => {
+      let totalFields = 0;
+      let correctFields = 0;
+
+      p1Order.forEach(v => {
+        const cols = v.ing === "-" ? ["base", "past", "pp"] : ["base", "ing", "past", "pp"];
+        let itemWrongParts = [];
+
+        cols.forEach(col => {
+          totalFields++;
+          const input = document.querySelector(`input[data-vid="${v.id}"][data-col="${col}"]`);
+          const userVal = input.value.trim().toLowerCase();
+          const expected = v[col].toLowerCase();
+
+          input.classList.remove("is-ok", "is-err");
+          if (userVal === expected) {
+            input.classList.add("is-ok");
+            correctFields++;
+          } else {
+            input.classList.add("is-err");
+            itemWrongParts.push(`${col}: "${input.value.trim() || "(空白)"}"`);
+          }
+        });
+
+        // Reveal answer for this verb
+        document.getElementById(`p1-ans-${v.id}`).classList.add("show");
+
+        if (itemWrongParts.length > 0) {
+          recordTeacherItem({
+            key: `p1_${v.id}`,
+            part: "Part 1",
+            target: `${v.base} | ${v.ing} | ${v.past} | ${v.pp} (${v.zh})`,
+            isWrong: true,
+            lastInput: itemWrongParts.join(", ")
+          });
+        }
+      });
+
+      const banner = document.getElementById("p1Score");
+      banner.textContent = `核對完成：答對 ${correctFields} / ${totalFields} 格（${Math.round(correctFields / totalFields * 100)}%）。答錯的動詞已自動加入「老師記錄」。`;
+      banner.classList.add("show");
+    });
+
+    /*************************************************************************
+     * 6. PART 2: PASSAGE DICTATION RENDER & LOGIC
+     *************************************************************************/
+    function normalizePassageText(str) {
+      return str
+        .replace(/[‘’`]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/…/g, "...")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderPart2() {
+      const list = document.getElementById("p2List");
+      list.innerHTML = "";
+      document.getElementById("p2Score").classList.remove("show");
+
+      PASSAGE_CHUNKS.forEach((sentence, idx) => {
+        const key = `p2_${idx + 1}`;
+        const flagged = isFlagged(key);
+
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.id = `p2-card-${idx}`;
+
+        card.innerHTML = `
+          <div class="passage-row-top">
+            <strong>第 ${idx + 1} 句 / ${PASSAGE_CHUNKS.length}</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-primary btn-sm" type="button" data-play-p2="${idx}">🔊 朗讀此句</button>
+              <button class="btn btn-sm" type="button" data-play-from="${idx}">⏩ 從此句續播</button>
+              <button class="btn btn-sm btn-flag ${flagged ? "flagged" : ""}" type="button" data-flag-p2="${idx}">
+                ${flagged ? "📌 已標記" : "📌 不認識"}
+              </button>
+            </div>
+          </div>
+
+          <input class="passage-input" type="text" autocomplete="off" spellcheck="false"
+                 data-p2-idx="${idx}" placeholder="聆聽後輸入英文句子及標點符號…" />
+
+          <div class="ans-reveal ${p2ShowAnswers ? "show" : ""}" id="p2-ans-${idx}">
+            <strong>原文：</strong> <span>${escapeHtml(sentence)}</span>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll("[data-play-p2]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.playP2);
+          const includePunc = document.getElementById("p2ReadPunc").checked;
+          stopAudio();
+          speakText(passageToSpeechText(PASSAGE_CHUNKS[idx], includePunc));
+        });
+      });
+
+      list.querySelectorAll("[data-play-from]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const startIdx = Number(btn.dataset.playFrom);
+          const includePunc = document.getElementById("p2ReadPunc").checked;
+          const subset = PASSAGE_CHUNKS.slice(startIdx).map((text, offset) => ({
+            text,
+            origIdx: startIdx + offset
+          }));
+          playSequence(
+            subset,
+            item => passageToSpeechText(item.text, includePunc),
+            item => `p2-card-${item.origIdx}`,
+            "Part 2 文章默書"
+          );
+        });
+      });
+
+      list.querySelectorAll("[data-flag-p2]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.flagP2);
+          const key = `p2_${idx + 1}`;
+          recordTeacherItem({
+            key,
+            part: "Part 2",
+            target: `第${idx + 1}句：${PASSAGE_CHUNKS[idx]}`,
+            toggleFlag: true
+          });
+          const nowFlag = isFlagged(key);
+          btn.classList.toggle("flagged", nowFlag);
+          btn.textContent = nowFlag ? "📌 已標記" : "📌 不認識";
+        });
+      });
+    }
+
+    document.getElementById("p2PlayAll").addEventListener("click", () => {
+      const includePunc = document.getElementById("p2ReadPunc").checked;
+      playSequence(
+        PASSAGE_CHUNKS,
+        s => passageToSpeechText(s, includePunc),
+        (_, i) => `p2-card-${i}`,
+        "Part 2 文章默書"
+      );
+    });
+
+    document.getElementById("p2ToggleAns").addEventListener("click", () => {
+      p2ShowAnswers = !p2ShowAnswers;
+      document.querySelectorAll("[id^='p2-ans-']").forEach(el => el.classList.toggle("show", p2ShowAnswers));
+    });
+
+    document.getElementById("p2Reset").addEventListener("click", () => {
+      stopAudio();
+      renderPart2();
+    });
+
+    document.getElementById("p2Check").addEventListener("click", () => {
+      let correctCount = 0;
+
+      PASSAGE_CHUNKS.forEach((expectedRaw, idx) => {
+        const input = document.querySelector(`input[data-p2-idx="${idx}"]`);
+        const userNorm = normalizePassageText(input.value);
+        const expNorm = normalizePassageText(expectedRaw);
+
+        input.classList.remove("is-ok", "is-err");
+        document.getElementById(`p2-ans-${idx}`).classList.add("show");
+
+        if (userNorm === expNorm) {
+          input.classList.add("is-ok");
+          correctCount++;
+        } else {
+          input.classList.add("is-err");
+          recordTeacherItem({
+            key: `p2_${idx + 1}`,
+            part: "Part 2",
+            target: `第${idx + 1}句：${expectedRaw}`,
+            isWrong: true,
+            lastInput: input.value.trim() || "(空白)"
+          });
+        }
+      });
+
+      const banner = document.getElementById("p2Score");
+      banner.textContent = `核對完成：完全正確 ${correctCount} / ${PASSAGE_CHUNKS.length} 句（${Math.round(correctCount / PASSAGE_CHUNKS.length * 100)}%）。答錯的句子已自動加入「老師記錄」。`;
+      banner.classList.add("show");
+    });
+
+    /*************************************************************************
+     * 7. PART 3: WBANK P.11-13 RENDER & LOGIC
+     *************************************************************************/
+    function renderWordBankChips() {
+      const wrap = document.getElementById("wbChips");
+      wrap.innerHTML = "";
+      WBANK_ITEMS.forEach(item => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "wb-chip";
+        chip.innerHTML = `🔊 <strong>${item.id}. ${escapeHtml(item.text)}</strong> <span>(${item.zh})</span>`;
+        chip.addEventListener("click", () => {
+          stopAudio();
+          speakText(item.speak);
+        });
+        wrap.appendChild(chip);
+      });
+    }
+
+    function buildPart3Set(mode = 12) {
+      if (mode === 12) {
+        // Pick 1 random question per word (12 total), then shuffle order
+        const picked = WBANK_ITEMS.map(item => {
+          const candidates = WBANK_QUESTIONS.filter(q => q.answerId === item.id);
+          return candidates[Math.floor(Math.random() * candidates.length)];
+        });
+        p3CurrentQuestions = shuffleArray(picked);
+      } else {
+        p3CurrentQuestions = shuffleArray(WBANK_QUESTIONS);
+      }
+      renderPart3Questions();
+    }
+
+    function getFullSentenceSpeech(q) {
+      const ans = WBANK_ITEMS.find(w => w.id === q.answerId);
+      return `${q.before}${ans.speak}${q.after}`;
+    }
+
+    function renderPart3Questions() {
+      const list = document.getElementById("p3List");
+      list.innerHTML = "";
+      document.getElementById("p3Score").classList.remove("show");
+
+      const optionsHtml = `<option value="">-- 請選擇 1–12 的動詞／片語 --</option>` +
+        WBANK_ITEMS.map(w => `<option value="${w.id}">${w.id}. ${escapeHtml(w.text)}</option>`).join("");
+
+      p3CurrentQuestions.forEach((q, idx) => {
+        const ans = WBANK_ITEMS.find(w => w.id === q.answerId);
+        const key = `p3_w${ans.id}`;
+        const flagged = isFlagged(key);
+
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.id = `p3-card-${idx}`;
+
+        card.innerHTML = `
+          <div class="passage-row-top">
+            <strong>第 ${idx + 1} 題 / ${p3CurrentQuestions.length}</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-primary btn-sm" type="button" data-play-p3="${idx}">🔊 朗讀英文句子</button>
+              <button class="btn btn-sm" type="button" data-play-p3-word="${ans.id}">🔊 單讀目標詞</button>
+              <button class="btn btn-sm btn-flag ${flagged ? "flagged" : ""}" type="button" data-flag-p3="${ans.id}">
+                ${flagged ? "📌 已標記" : "📌 不認識"}
+              </button>
+            </div>
+          </div>
+
+          <div class="p3-sentence">
+            ${escapeHtml(q.before)}
+            <select class="p3-select" data-p3-idx="${idx}" aria-label="選擇答案">
+              ${optionsHtml}
+            </select>
+            ${escapeHtml(q.after)}
+          </div>
+
+          <div class="ans-reveal ${p3ShowAnswers ? "show" : ""}" id="p3-ans-${idx}">
+            <strong>正確答案：</strong> ${ans.id}. ${escapeHtml(ans.text)}（${ans.zh}）
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll("[data-play-p3]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const q = p3CurrentQuestions[Number(btn.dataset.playP3)];
+          stopAudio();
+          speakText(getFullSentenceSpeech(q));
+        });
+      });
+
+      list.querySelectorAll("[data-play-p3-word]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = WBANK_ITEMS.find(w => w.id === Number(btn.dataset.playP3Word));
+          stopAudio();
+          speakText(item.speak);
+        });
+      });
+
+      list.querySelectorAll("[data-flag-p3]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const wid = Number(btn.dataset.flagP3);
+          const item = WBANK_ITEMS.find(w => w.id === wid);
+          const key = `p3_w${item.id}`;
+          recordTeacherItem({
+            key,
+            part: "Part 3",
+            target: `${item.id}. ${item.text} (${item.zh})`,
+            toggleFlag: true
+          });
+          // Update all buttons with same word id
+          const nowFlag = isFlagged(key);
+          document.querySelectorAll(`[data-flag-p3="${wid}"]`).forEach(b => {
+            b.classList.toggle("flagged", nowFlag);
+            b.textContent = nowFlag ? "📌 已標記" : "📌 不認識";
+          });
+        });
+      });
+    }
+
+    document.getElementById("p3PlayAll").addEventListener("click", () => {
+      playSequence(
+        p3CurrentQuestions,
+        q => getFullSentenceSpeech(q),
+        (_, i) => `p3-card-${i}`,
+        "Part 3 詞彙選填"
+      );
+    });
+
+    document.getElementById("p3NewSet12").addEventListener("click", () => {
+      stopAudio();
+      buildPart3Set(12);
+    });
+
+    document.getElementById("p3NewSet24").addEventListener("click", () => {
+      stopAudio();
+      buildPart3Set(24);
+    });
+
+    document.getElementById("p3ToggleAns").addEventListener("click", () => {
+      p3ShowAnswers = !p3ShowAnswers;
+      document.querySelectorAll("[id^='p3-ans-']").forEach(el => el.classList.toggle("show", p3ShowAnswers));
+    });
+
+    document.getElementById("p3Check").addEventListener("click", () => {
+      let correctCount = 0;
+
+      p3CurrentQuestions.forEach((q, idx) => {
+        const sel = document.querySelector(`select[data-p3-idx="${idx}"]`);
+        const chosen = Number(sel.value);
+        const ans = WBANK_ITEMS.find(w => w.id === q.answerId);
+
+        sel.classList.remove("is-ok", "is-err");
+        document.getElementById(`p3-ans-${idx}`).classList.add("show");
+
+        if (chosen === q.answerId) {
+          sel.classList.add("is-ok");
+          correctCount++;
+        } else {
+          sel.classList.add("is-err");
+          const chosenItem = WBANK_ITEMS.find(w => w.id === chosen);
+          recordTeacherItem({
+            key: `p3_w${ans.id}`,
+            part: "Part 3",
+            target: `${ans.id}. ${ans.text} (${ans.zh})`,
+            isWrong: true,
+            lastInput: chosenItem ? `${chosenItem.id}. ${chosenItem.text}` : "(未選擇)"
+          });
+        }
+      });
+
+      const banner = document.getElementById("p3Score");
+      banner.textContent = `核對完成：答對 ${correctCount} / ${p3CurrentQuestions.length} 題（${Math.round(correctCount / p3CurrentQuestions.length * 100)}%）。答錯的詞彙已自動加入「老師記錄」。`;
+      banner.classList.add("show");
+    });
+
+    /*************************************************************************
+     * 8. TEACHER LOG RENDER & EXPORT
+     *************************************************************************/
+    const studentNameInput = document.getElementById("studentName");
+    const logFilter = document.getElementById("logFilter");
+
+    studentNameInput.value = teacherData.studentName || "";
+    studentNameInput.addEventListener("input", () => {
+      teacherData.studentName = studentNameInput.value;
+      saveTeacherData();
+    });
+
+    logFilter.addEventListener("change", renderTeacherLog);
+
+    function renderTeacherLog() {
+      const allItems = Object.values(teacherData.items).sort((a, b) => b.updatedAt - a.updatedAt);
+      const filterVal = logFilter.value;
+      const filtered = filterVal === "all" ? allItems : allItems.filter(x => x.part === filterVal);
+
+      // Stats
+      const p1Count = allItems.filter(x => x.part === "Part 1").length;
+      const p2Count = allItems.filter(x => x.part === "Part 2").length;
+      const p3Count = allItems.filter(x => x.part === "Part 3").length;
+
+      document.getElementById("teacherStats").innerHTML = `
+        <div class="stat-box"><div class="stat-num">${allItems.length}</div><div class="stat-label">總需跟進項目</div></div>
+        <div class="stat-box"><div class="stat-num">${p1Count}</div><div class="stat-label">Part 1 動詞表</div></div>
+        <div class="stat-box"><div class="stat-num">${p2Count}</div><div class="stat-label">Part 2 文章句子</div></div>
+        <div class="stat-box"><div class="stat-num">${p3Count}</div><div class="stat-label">Part 3 WBank 詞彙</div></div>
+      `;
+
+      const tbody = document.getElementById("logTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">暫時未有錯題或標記不認識的記錄。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = "";
+      filtered.forEach(item => {
+        const partClass = item.part === "Part 1" ? "tag-p1" : item.part === "Part 2" ? "tag-p2" : "tag-p3";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="tag ${partClass}">${item.part}</span></td>
+          <td><strong>${escapeHtml(item.target)}</strong></td>
+          <td>
+            ${item.wrongCount > 0 ? `<span class="tag tag-err">答錯 ${item.wrongCount} 次</span><br>` : ""}
+            ${item.flagged ? `<span class="tag tag-flag">📌 不認識</span>` : ""}
+          </td>
+          <td>${escapeHtml(item.lastInput || "—")}</td>
+          <td>
+            <input class="note-input" type="text" value="${escapeHtml(item.note || "")}" placeholder="老師備註…" data-note-key="${item.key}" />
+          </td>
+          <td>
+            <button class="btn btn-sm" type="button" data-del-key="${item.key}">移除</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-note-key]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const k = inp.dataset.noteKey;
+          if (teacherData.items[k]) {
+            teacherData.items[k].note = inp.value;
+            saveTeacherData();
+          }
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-key]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          delete teacherData.items[btn.dataset.delKey];
+          saveTeacherData();
+          renderTeacherLog();
+        });
+      });
+    }
+
+    function generateTextReport() {
+      const items = Object.values(teacherData.items);
+      const name = teacherData.studentName.trim() || "(未填寫)";
+      const dateStr = new Date().toLocaleString("zh-HK");
+      let lines = [
+        "==========================================",
+        "2026/27 J.5 英文默寫 — 老師針對性溫習報告",
+        "==========================================",
+        `學生姓名 / 學號：${name}`,
+        `記錄時間：${dateStr}`,
+        `需跟進項目總數：${items.length}`,
+        ""
+      ];
+
+      ["Part 1", "Part 2", "Part 3"].forEach(part => {
+        const sub = items.filter(x => x.part === part);
+        if (sub.length) {
+          lines.push(`【${part}】(${sub.length} 項)`);
+          sub.forEach((it, i) => {
+            const status = [
+              it.wrongCount > 0 ? `答錯${it.wrongCount}次` : "",
+              it.flagged ? "標記不認識" : ""
+            ].filter(Boolean).join(" / ");
+            lines.push(`  ${i + 1}. ${it.target}`);
+            lines.push(`     狀態：${status} | 最近輸入：${it.lastInput || "—"}`);
+            if (it.note) lines.push(`     老師備註：${it.note}`);
+          });
+          lines.push("");
+        }
+      });
+
+      if (!items.length) lines.push("（目前沒有錯題或標記不認識的項目）");
+      return lines.join("\n");
+    }
+
+    document.getElementById("copyReportBtn").addEventListener("click", async () => {
+      const text = generateTextReport();
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("已複製老師報告到剪貼簿！");
+      } catch (e) {
+        prompt("請手動複製以下報告：", text);
+      }
+    });
+
+    document.getElementById("downloadReportBtn").addEventListener("click", () => {
+      const text = generateTextReport();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeName = (teacherData.studentName.trim() || "Student").replace(/[^\w\u4e00-\u9fa5-]/g, "_");
+      a.download = `J5-Dictation-Report-${safeName}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      if (confirm("確定要清除全部老師記錄及錯題清單嗎？")) {
+        teacherData.items = {};
+        saveTeacherData();
+        renderTeacherLog();
+        renderPart1();
+        renderPart2();
+        renderPart3Questions();
+      }
+    });
+
+    /*************************************************************************
+     * 9. GLOBAL NAVIGATION, SPEED & UTILS
+     *************************************************************************/
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopAudio();
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "teacher") renderTeacherLog();
+      });
+    });
+
+    document.querySelectorAll(".speed-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        speechRate = parseFloat(btn.dataset.rate);
+        document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.getElementById("stopAudioBtn").addEventListener("click", stopAudio);
+
+    // Initialize everything on load
+    initPart1();
+    renderPart2();
+    renderWordBankChips();
+    buildPart3Set(12);
+    updateLogBadge();
+    renderTeacherLog();
+  </script>
+</body>
+</html>
