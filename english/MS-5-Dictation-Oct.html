@@ -849,8 +849,8 @@
             <option value="0.2">0.2×</option>
             <option value="0.3">0.3×</option>
             <option value="0.5">0.5×</option>
-            <option value="0.7">0.7×</option>
-            <option value="0.9" selected>0.9×</option>
+            <option value="0.6">0.6×</option>
+            <option value="0.8" selected>0.8×</option>
             <option value="1">1.0×</option>
           </select>
         </label>
@@ -2139,7 +2139,7 @@
         const selectedRate =
           Number(
             $("speedSelect").value
-          ) || 0.9;
+          ) || 0.8;
 
         let currentIndex = 0;
 
@@ -2408,6 +2408,8 @@
       function markField(field) {
         field.state =
           evaluateField(field);
+      if (field.state === "wrong") window.MSP5?.wrong(field.expected, field.input.value.trim());
+      else if (field.state === "correct") window.MSP5?.correct(field.expected);
 
         field.input.classList.remove(
           "is-correct",
@@ -3802,5 +3804,6 @@
       );
     })();
   </script>
+<script type="module" src="../js/bridge.js"></script>
 </body>
 </html>

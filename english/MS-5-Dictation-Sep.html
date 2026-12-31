@@ -663,8 +663,8 @@
             <option value="0.2">0.2×</option>
             <option value="0.3">0.3×</option>
             <option value="0.5">0.5×</option>
-            <option value="0.7">0.7×</option>
-            <option value="0.9" selected>0.9×</option>
+            <option value="0.6">0.6×</option>
+            <option value="0.8" selected>0.8×</option>
             <option value="1">1.0×</option>
           </select>
         </label>
@@ -1466,7 +1466,7 @@
       announce(message);
     }
 
-    function playSequence(entries, button, label) {
+    function playSequence(entries, button, label, gapMilliseconds = 3000) {
       if (!speechSupported) {
         announce("Speech is not supported in this browser.");
         return;
@@ -1542,9 +1542,10 @@
           activeUtterance = null;
           currentIndex++;
 
+          // No pause after the last item.
           playbackTimer = window.setTimeout(
             speakNext,
-            450
+            currentIndex < entries.length ? gapMilliseconds : 0
           );
         };
 
@@ -1640,6 +1641,8 @@
 
     function markField(field) {
       field.state = evaluateField(field);
+      if (field.state === "wrong") window.MSP5?.wrong(field.expected, field.input.value.trim());
+      else if (field.state === "correct") window.MSP5?.correct(field.expected);
 
       field.input.classList.remove(
         "is-correct",
@@ -2472,7 +2475,8 @@
             card: null
           })),
           event.currentTarget,
-          "Whole passage"
+          "Whole passage",
+          450
         );
       }
     );
@@ -2606,5 +2610,6 @@
       () => stopAudio("")
     );
   </script>
+<script type="module" src="../js/bridge.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Replace with the UID of the family account (Firebase Console > Authentication > Users).
+    match /students/carl_p5/items/{item} {
+      allow read, create, update: if request.auth != null
+        && request.auth.uid == 'REPLACE_WITH_FAMILY_ACCOUNT_UID';
+    }
+    match /students/carl_p5/profile/main {
+      allow read, create, update: if request.auth != null
+        && request.auth.uid == 'REPLACE_WITH_FAMILY_ACCOUNT_UID';
+    }
+  }
+}

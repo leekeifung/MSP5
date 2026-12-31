@@ -83,6 +83,33 @@
       u.lang = v ? v.lang : "zh-HK";
       u.rate = getRate();
       speechSynthesis.speak(u);
+      return u;
+    };
+
+    // Play All: 3-second pause between items; any stop or new playback cancels the queue.
+    let playToken = 0;
+    let pauseTimer = null;
+    let currentUtterance = null; // keeps a reference so onend is not lost
+
+    const stopSpeech = () => {
+      playToken++;
+      clearTimeout(pauseTimer);
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    };
+
+    const playAll = (texts) => {
+      stopSpeech();
+      if (!("speechSynthesis" in window)) return;
+      const token = playToken;
+      const playAt = (i) => {
+        if (token !== playToken || i >= texts.length) return;
+        currentUtterance = speak(texts[i]);
+        currentUtterance.onend = () => {
+          if (token !== playToken || i + 1 >= texts.length) return;
+          pauseTimer = setTimeout(() => playAt(i + 1), 3000);
+        };
+      };
+      playAt(0);
     };
 
     const shuffle = (arr) => {
@@ -95,7 +122,7 @@
     };
 
     // Rate selectors
-    const rateOptions = [0.2, 0.3, 0.5, 0.7, 0.9, 1];
+    const rateOptions = [0.2, 0.3, 0.5, 0.6, 0.8, 1];
     function renderRate() {
       const wrap = document.getElementById("rate-group");
       wrap.innerHTML = "";
@@ -145,7 +172,7 @@
       if (playVerse) {
         const idx = Number(playVerse.getAttribute("data-play-verse"));
         const text = currentOrder[idx]?.text || "";
-        speechSynthesis.cancel();
+        stopSpeech();
         speak(text);
         return;
       }
@@ -154,7 +181,7 @@
       if (playRef) {
         const idx = Number(playRef.getAttribute("data-play-ref"));
         const ref = currentOrder[idx]?.ref || "";
-        speechSynthesis.cancel();
+        stopSpeech();
         speak(ref);
         return;
       }
@@ -184,16 +211,14 @@
     };
 
     document.getElementById("btnPlayAllVerses").onclick = () => {
-      speechSynthesis.cancel();
-      currentOrder.forEach(v => speak(v.text));
+      playAll(currentOrder.map(v => v.text));
     };
 
     document.getElementById("btnPlayAllRefs").onclick = () => {
-      speechSynthesis.cancel();
-      currentOrder.forEach(v => speak(v.ref));
+      playAll(currentOrder.map(v => v.ref));
     };
 
-    document.getElementById("btnStop").onclick = () => speechSynthesis.cancel();
+    document.getElementById("btnStop").onclick = stopSpeech;
 
     document.getElementById("btnShowAll").onclick = () => {
       container.querySelectorAll(".ans-line").forEach(el => el.classList.toggle("hidden"));
@@ -216,6 +241,7 @@
       currentOrder.forEach((v, idx) => {
         const field = container.querySelector(`textarea[data-input="${idx}"]`);
         total++;
+        if (normalize(field.value) !== normalize(v.text)) window.MSP5?.wrong(v.text, field.value.trim(), { hint: v.ref });
         if (normalize(field.value) === normalize(v.text)) {
           correct++; field.classList.add("correct"); field.classList.remove("wrong");
         } else {
@@ -233,5 +259,6 @@
       }
     }
   </script>
+<script type="module" src="../js/bridge.js"></script>
 </body>
 </html>

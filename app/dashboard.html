@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>MSP5 ｜ 老師及溫習總覽 Dashboard</title>
+<link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html">← 學習平台</a>
+  <h1>📊 老師及溫習總覽</h1>
+  <span id="sync" role="status"></span>
+</header>
+<main class="main">
+  <div class="panel row">
+    <strong id="student"></strong>
+    <button id="rename" class="btn" type="button">✏️ 學生姓名</button>
+  </div>
+  <form id="login" class="panel row" hidden>
+    <input id="email" type="email" placeholder="家庭帳戶電郵" autocomplete="username" required>
+    <input id="password" type="password" placeholder="密碼" autocomplete="current-password" required>
+    <button class="btn primary">登入同步</button>
+    <span id="loginError" role="alert"></span>
+  </form>
+  <button id="logout" class="btn" type="button" hidden>登出此裝置</button>
+
+  <section class="panel row">
+    <label>科目 <select id="subject"><option value="">全部</option></select></label>
+    <label>課題 <select id="lesson"><option value="">全部</option></select></label>
+    <label>分類 <select id="category"><option value="">全部</option></select></label>
+    <label>狀態 <select id="state">
+      <option value="open">待溫習</option>
+      <option value="flagged">不認識 / 不明白</option>
+      <option value="mastered">已掌握</option>
+      <option value="">全部</option>
+    </select></label>
+    <label>日期 <select id="days">
+      <option value="">全部</option>
+      <option value="1">今天</option>
+      <option value="7">最近7天</option>
+      <option value="30">最近30天</option>
+    </select></label>
+    <input id="q" type="search" placeholder="🔍 搜尋字詞、備註" aria-label="搜尋">
+    <a id="practise" class="btn primary" href="practice.html">🎯 錯題重練 Practice My Mistakes Only</a>
+  </section>
+
+  <p id="summary"></p>
+  <ul id="list" class="records"></ul>
+
+  <details class="panel">
+    <summary>➕ 手動加入不認識的字詞或概念</summary>
+    <form id="add" class="row">
+      <select id="addSubject" aria-label="科目"></select>
+      <select id="addCategory" aria-label="分類"></select>
+      <input id="addText" placeholder="字詞、句子或概念" maxlength="1000" required>
+      <button class="btn">加入</button>
+    </form>
+  </details>
+
+  <div class="row">
+    <button id="exportCsv" class="btn" type="button">📄 匯出目前清單 (CSV)</button>
+    <button id="export" class="btn" type="button">⬇️ 備份 (JSON)</button>
+    <label class="btn">⬆️ 匯入備份 <input id="import" type="file" accept=".json,application/json" hidden></label>
+  </div>
+</main>
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

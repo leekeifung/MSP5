@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSP5 ｜ 中文默書</title>
+  <link rel="stylesheet" href="../css/dictation.css">
+</head>
+<body class="chi" data-mode="show">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <a href="../index.html">← 學習平台</a>
+          <h1 class="brand-title" id="heading">載入中…</h1>
+          <div class="brand-sub" id="subheading"></div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="默書部分">
+        <button class="tab-btn" data-tab="words" type="button">詞語 <span class="badge" id="wordsCount"></span></button>
+        <button class="tab-btn" data-tab="idioms" type="button">成語 <span class="badge" id="idiomsCount"></span></button>
+        <button class="tab-btn" data-tab="passage" type="button">課文跟讀 <span class="badge" id="passageCount"></span></button>
+        <a class="tab-btn" href="dashboard.html">📊 紀錄總覽</a>
+        <a class="tab-btn" id="practise" href="practice.html">🎯 重溫本課錯題</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-label="聲音及顯示設定">
+      <div class="setting-row">
+        <strong>語速：</strong>
+        <div class="speed-group" id="speedGroup"></div>
+      </div>
+      <div class="setting-row">
+        <label>朗讀語言 <select id="langSelect" class="voice-select">
+          <option value="zh-HK">粵語</option>
+          <option value="zh-CN">普通話</option>
+        </select></label>
+        <label>停頓 <select id="pauseSelect" class="voice-select"></select></label>
+        <label>每句 <select id="repeatSelect" class="voice-select">
+          <option value="1">讀 1 次</option>
+          <option value="2">讀 2 次</option>
+        </select></label>
+        <label class="toggle-label"><input id="readPunctuation" type="checkbox" checked> 課文讀出標點</label>
+      </div>
+      <div class="setting-row" role="group" aria-label="顯示模式">
+        <button class="btn mode-btn" type="button" data-mode="show">👀 看字跟讀</button>
+        <button class="btn mode-btn" type="button" data-mode="hint">💡 難字提示</button>
+        <button class="btn mode-btn" type="button" data-mode="cover">🙈 遮字默寫</button>
+      </div>
+      <p id="voiceWarning" role="alert"></p>
+      <div class="progress-row">
+        <progress id="progressBar" value="0" max="1" aria-label="溫習進度"></progress>
+        <span id="progressText"></span>
+        <button id="progressReset" class="btn btn-sm" type="button">↺ 重設進度</button>
+      </div>
+      <details id="notes" hidden>
+        <summary>📌 給家長：請對照課本</summary>
+        <ul id="notesList"></ul>
+      </details>
+    </section>
+
+    <section id="words" class="section"></section>
+    <section id="idioms" class="section"></section>
+    <section id="passage" class="section"></section>
+  </main>
+
+  <div class="player-bar">
+    <span id="playStatus" role="status">按任何 🔊 或小句開始</span>
+    <button id="stopAudioBtn" class="btn btn-danger" type="button">⏹ 停止播放</button>
+  </div>
+  <script type="module" src="chinese-dictation.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSP5 ｜ 默寫練習</title>
+  <link rel="stylesheet" href="../css/dictation.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <a href="../index.html">← 學習平台</a>
+          <h1 class="brand-title" id="heading">載入中…</h1>
+          <div class="brand-sub" id="subheading"></div>
+        </div>
+        <button id="stopAudioBtn" class="btn btn-danger btn-sm" type="button">⏹ 停止播放</button>
+      </div>
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="part1" type="button">第一部份：<span id="verbTitle"></span> <span class="badge" id="p1Count"></span></button>
+        <button class="tab-btn" data-tab="part2" type="button">第二部份：文章默書 <span class="badge" id="p2Count"></span></button>
+        <button class="tab-btn" data-tab="part3" type="button">第三部份：WBank 選詞 <span class="badge" id="p3Count"></span></button>
+        <button class="tab-btn" data-tab="teacher" type="button">📋 老師記錄 (錯題／不認識) <span id="logCountBadge" class="badge badge-alert">0</span></button>
+      </nav>
+      <div class="audio-bar">
+        <span><strong>語速：</strong></span>
+        <div class="speed-group" id="speedGroup"></div>
+        <span><strong>英語發音：</strong></span>
+        <select id="voiceSelect" class="voice-select" aria-label="選擇英語發音"></select>
+        <span id="playStatus" class="status-pill" role="status">播放中…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="part1" class="section active">
+      <div class="card">
+        <div class="section-header"><div>
+          <h2>第一部份：聽音默寫動詞 (原形隱藏・隨機排序)</h2>
+          <p>請先按 🔊 聆聽動詞原形 (Simple present)，再輸入原形、Present continuous、Simple past 及 Present perfect。不考的項目顯示為 —。</p>
+        </div></div>
+        <div class="toolbar">
+          <button id="p1PlayAll" class="btn btn-primary" type="button">▶ 全部播放 (每題停頓 3 秒)</button>
+          <button id="p1Shuffle" class="btn" type="button">🔀 重新隨機排序</button>
+          <button id="p1Check" class="btn btn-success" type="button">✔ 核對全部答案</button>
+          <button id="p1ToggleAns" class="btn" type="button">👁 顯示／隱藏答案</button>
+          <button id="p1Reset" class="btn" type="button">↺ 清空重做</button>
+        </div>
+        <div id="p1Score" class="score-banner"></div>
+        <div id="p1Grid" class="verb-grid"></div>
+      </div>
+    </section>
+
+    <section id="part2" class="section">
+      <div class="card">
+        <div class="section-header"><div>
+          <h2>第二部份：文章默書 (Passage Dictation)</h2>
+          <p>每句已按語意分段，播放時可讀出標點符號。</p>
+        </div></div>
+        <div class="toolbar">
+          <button id="p2PlayAll" class="btn btn-primary" type="button">▶ 全部播放 (每句停頓 3 秒)</button>
+          <label class="toggle-label"><input id="p2ReadPunc" type="checkbox" checked> 朗讀標點符號 (Punctuation)</label>
+          <button id="p2Check" class="btn btn-success" type="button">✔ 核對全部句子</button>
+          <button id="p2ToggleAns" class="btn" type="button">👁 顯示／隱藏原文</button>
+          <button id="p2Reset" class="btn" type="button">↺ 清空重做</button>
+        </div>
+        <div id="p2Score" class="score-banner"></div>
+        <div id="p2List" class="passage-list"></div>
+      </div>
+    </section>
+
+    <section id="part3" class="section">
+      <div class="card">
+        <div class="section-header"><div>
+          <h2>第三部份：<span id="wordbankTitle"></span> (選詞填充)</h2>
+          <p>先點擊詞彙表熟悉發音，再聆聽每條英文句子，選出正確答案並核對。</p>
+        </div></div>
+        <div class="wordbank-box">
+          <p class="wordbank-title">📚 Word Bank — 點擊任何詞彙可聽讀音：</p>
+          <div id="wbChips" class="wb-chips"></div>
+        </div>
+        <div class="toolbar">
+          <button id="p3PlayAll" class="btn btn-primary" type="button">▶ 全部播放 (每題停頓 3 秒)</button>
+          <button id="p3Some" class="btn" type="button">🔀 每詞一題隨機練習</button>
+          <button id="p3All" class="btn" type="button">🔀 全部題目隨機練習</button>
+          <button id="p3Check" class="btn btn-success" type="button">✔ 核對全部答案</button>
+          <button id="p3ToggleAns" class="btn" type="button">👁 顯示／隱藏答案</button>
+        </div>
+        <div id="p3Score" class="score-banner"></div>
+        <div id="p3List" class="passage-list"></div>
+      </div>
+    </section>
+
+    <section id="teacher" class="section">
+      <div class="card">
+        <div class="section-header"><div>
+          <h2>📋 老師記錄：學生錯題與「不認識」字詞清單</h2>
+          <p>系統會自動記錄三個部份答錯的項目，以及標記「📌 不認識」的字詞／句子。</p>
+        </div></div>
+        <div class="teacher-meta">
+          <input id="studentName" type="text" placeholder="學生姓名 / 學號">
+          <select id="logFilter" class="voice-select" aria-label="篩選記錄">
+            <option value="all">顯示全部記錄</option>
+            <option value="Part 1">只看 Part 1 (動詞表)</option>
+            <option value="Part 2">只看 Part 2 (文章默書)</option>
+            <option value="Part 3">只看 Part 3 (WBank 詞彙)</option>
+          </select>
+          <button id="copyReportBtn" class="btn btn-primary" type="button">📄 複製老師報告</button>
+          <button id="downloadReportBtn" class="btn" type="button">⬇ 下載 .txt 記錄</button>
+          <button id="clearLogBtn" class="btn btn-danger" type="button">🗑 清除全部記錄</button>
+        </div>
+        <div id="teacherStats" class="stats-grid"></div>
+        <div class="log-table-wrap">
+          <table class="log-table">
+            <thead><tr>
+              <th>部份</th><th>目標字詞 / 句子</th><th>狀態</th><th>學生最近輸入</th><th>老師備註</th><th>操作</th>
+            </tr></thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="dictation.js"></script>
+</body>
+</html>

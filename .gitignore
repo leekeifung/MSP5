@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Temporary test files
+tmp/
+msp5check.*

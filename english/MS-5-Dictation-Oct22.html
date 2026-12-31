@@ -2047,6 +2047,8 @@
       const record = recordFor(item);
       const saved = fieldState(item, definition);
       const result = evaluate(definition, saved.value);
+      if (result === "correct") window.MSP5?.correct(definition.answer);
+      else if (result !== "empty") window.MSP5?.wrong(definition.answer, saved.value.trim(), { kind: definition.label });
 
       saved.result = result;
 
@@ -2407,6 +2409,9 @@
 
       view.review.addEventListener("change", () => {
         recordFor(item).review = view.review.checked;
+        item.fields.forEach(field => {
+          if (field.answer !== null && !field.optional) window.MSP5?.flag(field.answer, view.review.checked);
+        });
 
         applyFilter(item.part);
 
@@ -2442,6 +2447,7 @@
           if (key === "difficult" && input.value.trim()) {
             current.review = true;
             view.review.checked = true;
+            item.fields.forEach(field => { if (field.answer !== null && !field.optional) window.MSP5?.flag(field.answer, true); });
           }
 
           updateScore(item.part);
@@ -2980,6 +2986,7 @@
           record.review ? "標記已掌握" : "加入待練",
           () => {
             record.review = !record.review;
+            item.fields.forEach(field => { if (field.answer !== null && !field.optional) window.MSP5?.flag(field.answer, record.review); });
             paintView(views.get(item.id));
             applyFilter(item.part);
             renderReport();
@@ -3480,5 +3487,6 @@
     saveNow();
   });
   </script>
+<script type="module" src="../js/bridge.js"></script>
 </body>
 </html>

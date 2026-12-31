@@ -1,0 +1,22 @@
+# MSP5 project rules
+
+Read `memory-bank/` before starting work, and update it after a change.
+
+## Stack
+- Static GitHub Pages site: vanilla HTML, CSS, ES Modules, JSON in `data/`, templates in `app/`.
+- No build step and no package manager.
+- Test with `node --test tests/*.test.mjs`.
+
+## Rules
+- Never delete a standalone HTML file without a `legacy/` backup or a working old link.
+- UI labels in Traditional Chinese (Hong Kong style), with English headers where useful.
+- Every learning app integrates `js/tracker.js` and `js/cloud-sync.js`, with `localStorage` fallback.
+- Keep existing `localStorage` keys, or migrate them.
+- Audio rates 0.2x, 0.3x, 0.5x, 0.6x, 0.8x, 1x; 3-second pause between items in Play All.
+- Link with relative, lowercase folder paths.
+
+## Git
+- Do not commit or push; the parent reviews first.
+- Add explicit paths only. `Chinese/` and `chinese/` collide on macOS
+  (see `memory-bank/techContext.md`); never add `Chinese/MS-P5-Dictation4.html`.
+- Never put passwords in the repository.

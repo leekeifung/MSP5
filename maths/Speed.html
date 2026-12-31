@@ -616,6 +616,12 @@
         }
 
         // STAGE 2 Verification: Check if bracket fields match the solution
+        function reportMistake(answer) {
+            const levelData = activeProblems[currentLevelIndex];
+            const question = levelData.displayExpression.map(part => part.text).join(" ");
+            window.MSP5?.wrong(`${question} = ?`, answer, { answer: String(levelData.correctAnswer) });
+        }
+
         function verifyBracketAnswers() {
             if (gameState !== "bracket_filling") return;
 
@@ -636,6 +642,7 @@
                 } else {
                     // Verify numeric input
                     const input = document.getElementById(`bracket-num-${idx}`);
+                    if (input.value.trim() && input.value.trim() !== expectedVal) reportMistake(input.value.trim());
                     if (input.value.trim() !== expectedVal) {
                         allCorrect = false;
                         input.className = "w-16 h-12 md:w-20 md:h-14 bg-red-50 border-2 border-red-400 text-red-500 font-extrabold rounded-xl text-center animate-shake focus:outline-none";
@@ -709,6 +716,7 @@
 
             } else {
                 // WRONG ANSWER
+                reportMistake(finalAnswerInput.value.trim());
                 playSound('wrong');
                 finalAnswerInput.className = "w-full sm:w-36 text-center text-xl font-bold py-2 px-4 rounded-xl border-2 border-red-500 bg-red-50 text-red-500 transition shadow-sm animate-shake";
                 setTimeout(() => {
@@ -876,5 +884,6 @@
             }
         }
     </script>
+<script type="module" src="../js/bridge.js"></script>
 </body>
 </html>

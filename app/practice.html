@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>MSP5 ｜ 錯題重練</title>
+<link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+<header class="bar">
+  <a href="dashboard.html">← 總覽</a>
+  <h1>🎯 錯題重練</h1>
+  <span id="progress" role="status"></span>
+</header>
+<main class="main">
+  <div class="panel row">
+    <label>速度 <select id="rate">
+      <option value="0.2">0.2x</option>
+      <option value="0.3">0.3x</option>
+      <option value="0.5">0.5x</option>
+      <option value="0.6">0.6x</option>
+      <option value="0.8" selected>0.8x</option>
+      <option value="1">1x</option>
+    </select></label>
+    <label>中文讀音 <select id="zhLang">
+      <option value="zh-HK">粵語</option>
+      <option value="zh-CN">普通話</option>
+    </select></label>
+    <button id="playAll" class="btn" type="button">▶️ 全部播放</button>
+    <button id="stop" class="btn" type="button">⏹ 停止</button>
+  </div>
+
+  <section id="card" class="panel" hidden>
+    <p id="meta" class="muted"></p>
+    <p id="question" class="big-text"></p>
+    <button id="listen" class="btn" type="button">🔊 聽一聽</button>
+    <form id="form">
+      <textarea id="input" rows="3" aria-label="你的答案" placeholder="在這裏輸入答案"
+        autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="check" class="btn primary">批改</button>
+        <button id="reveal" class="btn" type="button">👁 看答案（不懂）</button>
+        <button id="next" class="btn" type="button">下一題 →</button>
+      </div>
+    </form>
+    <p id="result" role="alert"></p>
+  </section>
+  <p id="done"></p>
+</main>
+<script type="module" src="practice.js"></script>
+</body>
+</html>

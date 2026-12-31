@@ -1,0 +1,349 @@
+{
+  "subject": "english",
+  "lesson": "J.5 Dictation: Verb Table 4",
+  "storageKey": "j5_dictation_table4_sad_v1",
+  "pageTitle": "2026/27 J.5 英文默寫練習 (Verb Table 4 & Passage & WBank)",
+  "heading": "2026/27 J.5 英文默寫練習 (Dictation)",
+  "subheading": "Verb Table 4 ・ 文章默書 (含標點讀音) ・ WBank P.11–13 (When we are Sad)",
+  "reportTitle": "2026/27 J.5 英文默寫 — 老師針對性溫習報告",
+  "reportFile": "J5-Dictation-Report",
+  "verbTitle": "Verb Table 4",
+  "wordbankTitle": "WBank P.11–13 — When we are Sad",
+  "verbs": [
+    {
+      "id": "v1",
+      "base": "hide",
+      "ing": "hiding",
+      "past": "hid",
+      "pp": "hidden",
+      "icon": "🙈",
+      "zh": "躲藏 / 隱藏"
+    },
+    {
+      "id": "v2",
+      "base": "hit",
+      "ing": "hitting",
+      "past": "hit",
+      "pp": "hit",
+      "icon": "⚾",
+      "zh": "擊打 / 撞擊"
+    },
+    {
+      "id": "v3",
+      "base": "hold",
+      "ing": "holding",
+      "past": "held",
+      "pp": "held",
+      "icon": "🤝",
+      "zh": "握住 / 舉行"
+    },
+    {
+      "id": "v4",
+      "base": "hope",
+      "ing": "hoping",
+      "past": "hoped",
+      "pp": "hoped",
+      "icon": "🌟",
+      "zh": "希望"
+    },
+    {
+      "id": "v5",
+      "base": "hurry",
+      "ing": "hurrying",
+      "past": "hurried",
+      "pp": "hurried",
+      "icon": "🏃",
+      "zh": "趕快 / 匆忙"
+    },
+    {
+      "id": "v6",
+      "base": "know",
+      "ing": "-",
+      "past": "knew",
+      "pp": "known",
+      "icon": "💡",
+      "zh": "知道 / 認識"
+    },
+    {
+      "id": "v7",
+      "base": "keep",
+      "ing": "keeping",
+      "past": "kept",
+      "pp": "kept",
+      "icon": "📦",
+      "zh": "保持 / 保存"
+    },
+    {
+      "id": "v8",
+      "base": "join",
+      "ing": "joining",
+      "past": "joined",
+      "pp": "joined",
+      "icon": "🧩",
+      "zh": "參加 / 加入"
+    }
+  ],
+  "passage": [
+    "'How far is it",
+    "from here to the taxi rank?'",
+    "asked Allie.",
+    "'It's about 300 metres,'",
+    "replied Megan.",
+    "'How long does it take to walk there?'",
+    "'It takes about five minutes,'",
+    "said Megan when she started crossing the road.",
+    "'Watch out! A car is coming!'",
+    "Allie stopped her just in time.",
+    "'You should stay on the pavement",
+    "and wait for the green light.'",
+    "They walked from street to street",
+    "and arrived at the taxi rank,",
+    "but they could not find",
+    "any street food shops.",
+    "All they saw were phone shops",
+    "and sports shops.",
+    "At that moment,",
+    "they saw two girls",
+    "eating fish balls and stinky tofu.",
+    "'Excuse me,' Fred stopped them.",
+    "'Can you tell us where you got those?",
+    "Is it far away?'",
+    "'Just around the corner,'",
+    "replied the girls.",
+    "'Great! Thanks!' said Fred.",
+    "The children ran quickly around the corner.",
+    "They were amazed",
+    "when they saw the whole street selling street food.",
+    "'We're going to win,'",
+    "thought the children.",
+    "Soon they finished all their tasks",
+    "and took the bus back to school.",
+    "Then came the announcement of the winner.",
+    "'Today's winner is ... Team 3!'",
+    "'What? But we were the first team",
+    "to finish all the tasks,' said Ryan.",
+    "'Yes, you were,' said the judge,",
+    "'But unfortunately you broke a rule.'",
+    "'Did we?' The children looked at one another."
+  ],
+  "wordbank": [
+    {
+      "id": 1,
+      "text": "frown",
+      "speak": "frown",
+      "zh": "皺眉"
+    },
+    {
+      "id": 2,
+      "text": "pout",
+      "speak": "pout",
+      "zh": "嘟嘴"
+    },
+    {
+      "id": 3,
+      "text": "sit in a corner",
+      "speak": "sit in a corner",
+      "zh": "坐在角落"
+    },
+    {
+      "id": 4,
+      "text": "hide / bury our face in our hands (or cover our face with our hands)",
+      "speak": "hide our face in our hands",
+      "zh": "雙手掩面"
+    },
+    {
+      "id": 5,
+      "text": "whine",
+      "speak": "whine",
+      "zh": "哭哭啼啼地抱怨 / 發牢騷"
+    },
+    {
+      "id": 6,
+      "text": "cry",
+      "speak": "cry",
+      "zh": "哭泣"
+    },
+    {
+      "id": 7,
+      "text": "wipe our tears",
+      "speak": "wipe our tears",
+      "zh": "擦乾眼淚"
+    },
+    {
+      "id": 8,
+      "text": "choke up",
+      "speak": "choke up",
+      "zh": "哽咽 (因想哭而說不出話)"
+    },
+    {
+      "id": 9,
+      "text": "sigh",
+      "speak": "sigh",
+      "zh": "嘆氣"
+    },
+    {
+      "id": 10,
+      "text": "moan",
+      "speak": "moan",
+      "zh": "呻吟 / 悲嘆"
+    },
+    {
+      "id": 11,
+      "text": "mourn",
+      "speak": "mourn",
+      "zh": "哀悼 / 悼念"
+    },
+    {
+      "id": 12,
+      "text": "grieve",
+      "speak": "grieve",
+      "zh": "悲痛 / 哀傷"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "w1a",
+      "answerId": 1,
+      "before": "When we are sad or upset, we often ",
+      "after": " and pull our eyebrows together."
+    },
+    {
+      "qid": "w1b",
+      "answerId": 1,
+      "before": "If bad news makes us unhappy, we may ",
+      "after": " instead of smiling."
+    },
+    {
+      "qid": "w2a",
+      "answerId": 2,
+      "before": "Young children sometimes ",
+      "after": " and push out their lips when they feel sulky."
+    },
+    {
+      "qid": "w2b",
+      "answerId": 2,
+      "before": "When we do not get what we want, we might ",
+      "after": " silently."
+    },
+    {
+      "qid": "w3a",
+      "answerId": 3,
+      "before": "When we feel lonely at school, we sometimes ",
+      "after": " all by ourselves."
+    },
+    {
+      "qid": "w3b",
+      "answerId": 3,
+      "before": "After losing the match, we may want to ",
+      "after": " quietly away from others."
+    },
+    {
+      "qid": "w4a",
+      "answerId": 4,
+      "before": "When we feel heartbroken or ashamed, we often ",
+      "after": " so nobody can see us."
+    },
+    {
+      "qid": "w4b",
+      "answerId": 4,
+      "before": "If we hear terrible news, we may ",
+      "after": " and stay silent for a while."
+    },
+    {
+      "qid": "w5a",
+      "answerId": 5,
+      "before": "When we feel tired and unhappy, we should not ",
+      "after": " in a high, complaining voice."
+    },
+    {
+      "qid": "w5b",
+      "answerId": 5,
+      "before": "Little children often ",
+      "after": " when they cannot go to the playground."
+    },
+    {
+      "qid": "w6a",
+      "answerId": 6,
+      "before": "It is completely okay to ",
+      "after": " when we feel deeply hurt or sad."
+    },
+    {
+      "qid": "w6b",
+      "answerId": 6,
+      "before": "When we watch a very touching and sad film, we sometimes start to ",
+      "after": "."
+    },
+    {
+      "qid": "w7a",
+      "answerId": 7,
+      "before": "After crying for a few minutes, we take a tissue to ",
+      "after": "."
+    },
+    {
+      "qid": "w7b",
+      "answerId": 7,
+      "before": "Our friends kindly pass us a handkerchief so we can ",
+      "after": "."
+    },
+    {
+      "qid": "w8a",
+      "answerId": 8,
+      "before": "When we talk about a sad memory, we may ",
+      "after": " and have trouble speaking."
+    },
+    {
+      "qid": "w8b",
+      "answerId": 8,
+      "before": "During a farewell speech, we often ",
+      "after": " because we are about to cry."
+    },
+    {
+      "qid": "w9a",
+      "answerId": 9,
+      "before": "When we feel disappointed about our test results, we let out a long breath and ",
+      "after": "."
+    },
+    {
+      "qid": "w9b",
+      "answerId": 9,
+      "before": "Sometimes we look out of the window and ",
+      "after": " softly when we miss someone."
+    },
+    {
+      "qid": "w10a",
+      "answerId": 10,
+      "before": "When we feel miserable or in pain, we might ",
+      "after": " in a low, sad sound."
+    },
+    {
+      "qid": "w10b",
+      "answerId": 10,
+      "before": "People sometimes ",
+      "after": " softly when everything seems to go wrong."
+    },
+    {
+      "qid": "w11a",
+      "answerId": 11,
+      "before": "When a beloved pet passes away, our family will ",
+      "after": " its loss together."
+    },
+    {
+      "qid": "w11b",
+      "answerId": 11,
+      "before": "People wear dark clothes and hold a ceremony to ",
+      "after": " someone who has died."
+    },
+    {
+      "qid": "w12a",
+      "answerId": 12,
+      "before": "After a great loss, we need time and support from our family to ",
+      "after": "."
+    },
+    {
+      "qid": "w12b",
+      "answerId": 12,
+      "before": "Everyone has their own way to ",
+      "after": " when something heartbreaking happens."
+    }
+  ]
+}

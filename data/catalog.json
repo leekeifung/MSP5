@@ -1,0 +1,295 @@
+{
+  "subjects": [
+    {
+      "id": "t-chi",
+      "groups": [
+        {
+          "title": "🆕 最新中文默書",
+          "links": [
+            {
+              "title": "5 Jan 2027 — 《十四、秦兵馬俑》＋成語單元五",
+              "href": "app/chinese-dictation.html?unit=chi-2027-01-05-terracotta",
+              "icon": "✍️",
+              "tag": "NEW",
+              "tagStyle": "new"
+            }
+          ]
+        },
+        {
+          "title": "📖 《智慧型機器人》",
+          "links": [
+            {
+              "title": "第四次 中文默書 課文 十三、輝煌的皇宮一北京故宮",
+              "href": "chinese/MS-P5-Dictation4.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 考試努力💪"
+            },
+            {
+              "title": "第三課 中文默書 課文 參觀白金漢宮",
+              "href": "chinese/MSP5-Dictation3.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 考試努力💪"
+            },
+            {
+              "title": "第二課 課文 文房四寶",
+              "href": "chinese/MSP5-Dictation2.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 考試努力💪"
+            },
+            {
+              "title": "第一課 課文 紫煙斗",
+              "href": "chinese/MS-P5-Chinese-29Sept26-Dictation.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 考試努力💪"
+            },
+            {
+              "title": "中文詞義理解特訓1-NonRandom",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MSP4-Chinese-VocabMean-Exam-NoRandom.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 考試努力💪"
+            },
+            {
+              "title": "中文詞義理解特訓1",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-VocabMean-Exam.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 考試努力💪"
+            },
+            {
+              "title": "中文四字成語",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-chinese-idioms-Exam.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 考試努力💪"
+            },
+            {
+              "title": "形容景色很美",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-5May26-Recite-part2.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 推薦"
+            },
+            {
+              "title": "第五課 課文《沒有牙齒的大老虎》：聽詞填寫",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-5May26-Recite.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 推薦"
+            },
+            {
+              "title": "第四課 課文 虛擬實境的應用：聽詞填寫",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-14April26-Recite.html",
+              "icon": "🔊",
+              "tagStyle": "rec",
+              "tag": "✦ 推薦"
+            },
+            {
+              "title": "聽詞填寫＋筆順動畫",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-V4.html",
+              "icon": "🔊",
+              "tagStyle": "rec",
+              "tag": "✦ 推薦"
+            },
+            {
+              "title": "默寫：整句與分句播放",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-Paragraph-V2.html",
+              "icon": "✍️",
+              "tagStyle": "rec",
+              "tag": "✦ 推薦"
+            },
+            {
+              "title": "默寫：逐段（每5字）播放",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-Paragraph.html",
+              "icon": "📝"
+            }
+          ]
+        },
+        {
+          "title": "🏔️ 古詩默寫",
+          "links": [
+            {
+              "title": "早發白帝城 — 半句朗讀停頓",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-Recite.html",
+              "icon": "🎙️",
+              "tagStyle": "new",
+              "tag": "NEW"
+            }
+          ]
+        },
+        {
+          "title": "📁 舊版 / 備用",
+          "links": [
+            {
+              "title": "聽詞填寫（基本版）",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26.html",
+              "icon": "📄"
+            },
+            {
+              "title": "聽詞填寫＋筆順 V2",
+              "href": null,
+              "icon": "📄"
+            },
+            {
+              "title": "聽詞填寫＋筆順（早期版）",
+              "href": "https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-V-.html",
+              "icon": "📄"
+            }
+          ],
+          "archived": true
+        }
+      ],
+      "icon": "中",
+      "zh": "中文",
+      "en": "Chinese Language"
+    },
+    {
+      "id": "t-eng",
+      "groups": [
+        {
+          "title": "🍽️ Vocabulary & Spelling",
+          "links": [
+            {
+              "title": "J.5 Dictation: Verb Table 4 · Passage · WBank P.11-13 'When we are Sad'",
+              "href": "app/dictation.html?unit=j5-dec",
+              "icon": "📝",
+              "tag": "NEW",
+              "tagStyle": "new"
+            },
+            {
+              "title": "View of Hong Kong & Spell",
+              "href": "english/MS-5-Dictation-Oct22.html",
+              "icon": "🗑️"
+            },
+            {
+              "title": "5 Housework Heroes become a hit & Spell",
+              "href": "english/MS-5-Dictation-Oct.html",
+              "icon": "🗑️"
+            },
+            {
+              "title": "5 An interview with Farmer Lam Listen & Spell",
+              "href": "english/MS-5-Dictation-Sep.html",
+              "icon": "🗑️"
+            },
+            {
+              "title": "4C Treasure from rubbish — Listen & Spell",
+              "href": "https://leekeifung.github.io/MSP4/english/MS-4-Dictation-May.html",
+              "icon": "🗑️"
+            },
+            {
+              "title": "4C Stay Fit — Listen & Spell",
+              "href": "https://leekeifung.github.io/MSP4/english/MS-4-Dictation-April.html",
+              "icon": "🍕"
+            },
+            {
+              "title": "4C Restaurant — Listen & Spell",
+              "href": null,
+              "icon": "🍕"
+            },
+            {
+              "title": "Verb Forms — Study Mode",
+              "href": "https://leekeifung.github.io/MSP4/english/MS-4-VerbForm-study.html",
+              "icon": "📖"
+            },
+            {
+              "title": "Verb Forms — Listen & Type Quiz",
+              "href": "https://leekeifung.github.io/MSP4/english/MS-4-VerbForm2.html",
+              "icon": "🎧"
+            }
+          ]
+        },
+        {
+          "title": "✉️ Dictation",
+          "links": [
+            {
+              "title": "Birthday Party Letter",
+              "href": "https://leekeifung.github.io/MSP4/english/MS-4-Dictation-March.html",
+              "icon": "🎂",
+              "tagStyle": "new",
+              "tag": "NEW"
+            }
+          ]
+        }
+      ],
+      "icon": "En",
+      "zh": "English",
+      "en": "英文"
+    },
+    {
+      "id": "t-mat",
+      "groups": [
+        {
+          "title": "Speed Calculation",
+          "links": [
+            {
+              "title": "Speed Calculation",
+              "href": "maths/Speed.html",
+              "icon": "📖"
+            }
+          ]
+        }
+      ],
+      "icon": "數",
+      "zh": "數學",
+      "en": "Mathematics",
+      "comingSoon": "🔢"
+    },
+    {
+      "id": "t-hum",
+      "groups": [
+        {
+          "title": "評估溫習",
+          "links": [
+            {
+              "title": "第一次評估 人文科",
+              "href": "humanities/ExamTerm1.html",
+              "icon": "📖"
+            }
+          ]
+        }
+      ],
+      "icon": "人",
+      "zh": "人文",
+      "en": "Humanities",
+      "comingSoon": "🔢"
+    },
+    {
+      "id": "t-sci",
+      "groups": [],
+      "icon": "科",
+      "zh": "科學",
+      "en": "Science",
+      "comingSoon": "🧪"
+    },
+    {
+      "id": "t-pth",
+      "groups": [],
+      "icon": "普",
+      "zh": "普通話",
+      "en": "Putonghua",
+      "comingSoon": "🎤"
+    },
+    {
+      "id": "t-chr",
+      "groups": [
+        {
+          "title": "金句默寫",
+          "links": [
+            {
+              "title": "金句默書練習",
+              "href": "christian/Recite.html",
+              "icon": "✍️"
+            }
+          ]
+        }
+      ],
+      "icon": "經",
+      "zh": "聖經金句",
+      "en": "Bible Verses"
+    }
+  ]
+}
