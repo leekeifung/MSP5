@@ -584,8 +584,33 @@ table.log-table th {
   justify-content: space-between; gap: 10px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
   background: #fff; border-top: 1px solid var(--border); font-weight: 700; }
 @media (max-width: 600px) {
-  .chi .topbar { position: static; }
   .chi-grid { grid-template-columns: 1fr; }
+}
+
+/* Touch targets (44px) and no zoom-on-focus on iPhone and iPad. */
+.btn, .tab-btn, .speed-btn, select, input:not([type="checkbox"]), summary, .wb-chip { min-height: 44px; touch-action: manipulation; }
+.speed-btn { min-width: 44px; }
+summary { padding: 9px 0; }
+input:not([type="checkbox"]), select, textarea, .voice-select { font-size: 16px; max-width: 100%; }
+.brand-row a { display: inline-flex; align-items: center; min-height: 44px; }
+.toggle-label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+body { overflow-wrap: anywhere; }
+
+/* bridge.js puts its "不認識" button in the bottom bar on phones and tablets. */
+@media (max-width: 1024px) {
+  .chi { --msp5-tab-bottom: 8px; --msp5-tab-right: 132px; }
+  .chi .player-bar #playStatus { margin-right: 120px; min-width: 0; }
+  .chi .player-bar .btn { flex-shrink: 0; white-space: nowrap; }
+  body:not(.chi) { --msp5-tab-bottom: 8px; --msp5-tab-right: 16px; }
+  body:not(.chi)::after { content: ""; position: fixed; z-index: 110; left: 0; right: 0; bottom: 0;
+    height: calc(60px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--border); }
+}
+
+/* A tall sticky header would cover the lesson on a phone, so it scrolls away
+   and only the stop button stays, in the bottom bar. */
+@media (max-width: 600px), (max-height: 500px) {
+  .topbar { position: static; backdrop-filter: none; }
+  body:not(.chi) #stopAudioBtn { position: fixed; z-index: 120; left: 16px; bottom: calc(8px + env(safe-area-inset-bottom)); }
 }
 
 /* Tabs that are links, and tabs for sections a unit does not have. */
@@ -595,4 +620,19 @@ a.tab-btn { text-decoration: none; }
 @media (max-width: 600px) {
   .form-grid { grid-template-columns: 1fr; }
   .brand-title { font-size: 1.02rem; }
+}
+
+/* Installed web app: keep clear of the notch, Dynamic Island and home indicator. */
+body { -webkit-tap-highlight-color: transparent; padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+body.chi { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+button, a, summary, label { touch-action: manipulation; }
+/* Controls only: lesson text stays selectable for the 不認識 button. */
+.btn, .tab-btn, .speed-btn, summary, .toggle-label { -webkit-user-select: none; user-select: none; }
+.topbar { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.container { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.player-bar { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+.brand-row a.home-link { padding: 0 14px; border: 1.5px solid var(--primary); border-radius: 999px;
+  color: var(--primary); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px), (max-height: 500px) {
+  body:not(.chi) #stopAudioBtn { left: max(16px, env(safe-area-inset-left)); }
 }

@@ -9,8 +9,8 @@
 
 | Field | Format | Effect |
 | --- | --- | --- |
-| `idioms` | same as `words` | 成語 tab; recorded under the 成語 category |
-| `paragraphs` | `[{ "label": "第 2 段", "chunks": [{ "text": "小句，", "focus": ["難詞"] }] }]` | chunk read-along with per-paragraph playback; used instead of `sentences` |
+| `idioms` | same as `words` | 成語 scope; recorded under the 成語 category |
+| `paragraphs` | `[{ "label": "第 2 段", "chunks": [{ "text": "小句，", "focus": ["難詞"] }] }]` | one scope per paragraph; used instead of `sentences` |
 | `glossary` | same as `words` | meanings of `focus` words that are not in `words` or `idioms` |
 | `testCount` | `{ "words": 7, "idioms": 3 }` | 模擬默書 button that draws that many items |
 | `notes` | `["..."]` | items for the parent to check, shown in a folded panel |
@@ -36,5 +36,5 @@ Format (placeholder content):
       "sentences": ["課文第一句。", "課文第二句。"]
     }
 
-`words` or `sentences` may be left out; its tab is then hidden. `lang` is `zh-HK` (default)
+`words` or `sentences` may be left out; its scope button is then hidden. `lang` is `zh-HK` (default)
 or `zh-CN`. A record is identified by its text, so editing a word starts a new record.

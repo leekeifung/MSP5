@@ -2,28 +2,48 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MSP5">
+<meta name="theme-color" content="#3554d1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
 <title>MSP5 ｜ Method School P.5 學習平台</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
 <header class="hero">
   <div class="hero-in">
-    <h1>📚 MSP5 學習平台</h1>
-    <p class="sub">Method School — Primary 5 Interactive Learning Hub</p>
-    <div class="badge">🎓 小五互動學習資源中心</div>
+    <div>
+      <h1>📚 MSP5 學習平台</h1>
+      <p class="greet" id="greet">Method School · Primary 5</p>
+    </div>
+    <nav class="quick" aria-label="錯題功能">
+      <a class="quick-link" href="app/dashboard.html">📊 錯題儀表板<small>Dashboard</small></a>
+      <a class="quick-link" href="app/practice.html">🎯 錯題重溫<small>Practice</small></a>
+    </nav>
   </div>
 </header>
-<p class="greet" id="greet"></p>
-<p class="greet">
-  <a class="dash-link" href="app/dashboard.html">📊 老師及溫習總覽</a>
-  <a class="dash-link" href="app/practice.html">🎯 錯題重練</a>
-</p>
-<main class="main"><div class="grid" id="grid"></div></main>
-<footer class="ft"><p>© 2025–2026 Method School · Primary 5 Learning Platform</p></footer>
+<main class="main">
+  <input id="search" class="search" type="search" placeholder="🔍 搜尋單元 Search lessons" aria-label="搜尋單元" autocomplete="off" disabled>
+  <p id="noResult" class="muted" role="status" hidden>找不到相關單元。</p>
+  <div class="grid" id="grid"></div>
+</main>
+<footer class="ft">
+  <details id="installGuide" class="install" hidden>
+    <summary>📲 安裝成 App（iPhone / iPad / Mac）</summary>
+    <ul>
+      <li><strong>iPhone / iPad（Safari）：</strong>點按「分享」→「加入主畫面」。</li>
+      <li><strong>Mac（Safari）：</strong>點按「檔案」→「加入 Dock」（或「分享」按鈕 →「加入 Dock」）。</li>
+      <li><strong>Mac（Chrome）：</strong>點按網址列右邊的安裝圖示。</li>
+      <li>App 與瀏覽器可能分開儲存紀錄。如已有紀錄，請先在「錯題儀表板」備份 (JSON)，再到 App 內匯入。</li>
+    </ul>
+  </details>
+  <p>© 2025–2026 Method School · Primary 5 Learning Platform</p></footer>
 <script type="module" src="js/catalog.js"></script>
+<script type="module" src="js/pwa.js"></script>
 </body>
 </html>

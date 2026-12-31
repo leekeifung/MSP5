@@ -2,14 +2,23 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MSP5">
+<meta name="theme-color" content="#3554d1">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/icon.svg">
 <meta name="robots" content="noindex">
 <title>MSP5 ｜ 錯題重練</title>
 <link rel="stylesheet" href="../css/theme.css">
 </head>
 <body>
 <header class="bar">
-  <a href="dashboard.html">← 總覽</a>
+  <a class="home-link" href="../index.html">← 返回首頁</a>
+  <a href="dashboard.html">📊 總覽</a>
   <h1>🎯 錯題重練</h1>
   <span id="progress" role="status"></span>
 </header>
@@ -49,5 +58,6 @@
   <p id="done"></p>
 </main>
 <script type="module" src="practice.js"></script>
+<script type="module" src="../js/pwa.js"></script>
 </body>
 </html>

@@ -26,9 +26,42 @@ replaces the "waiting for content" note above). Checked in headless Chrome with 
 engine; not yet heard on a real device. The parent still has to check the textbook queries in
 the unit's `notes`.
 
+## Latest: responsive hub (local commit, not pushed)
+Hub is now a collapsed accordion with search (`js/catalog.js`, pure logic in
+`js/catalog-logic.js`, tests in `tests/catalog.test.mjs`; 34 tests pass). Optional per-subject
+`initialVisible` in `data/catalog.json`. `css/theme.css` rewritten (also styles dashboard and
+practice). `js/bridge.js`: side tab becomes a bottom-corner button at 1024px and below, and sits
+above the player bar on older lesson pages. Checked in headless Chrome at 390x844, 820x1180 and
+1280x800; not on real devices.
+
+## Latest: installable web app (local commit, not pushed)
+`manifest.webmanifest`, `assets/icons/`, `sw.js` (network first, same-origin GET only, deletes only
+`msp5-` caches because MSP2/MSP4 share the origin), `js/pwa.js` (registration and install guide).
+Home buttons: `.home-link` in `app/` headers; `js/bridge.js` adds one on older lesson pages.
+Checked in headless Chrome only (served under `/MSP5/`, offline, simulated safe areas). Not yet
+installed on a real iPhone, iPad or Mac. An installed app may not share `localStorage` with Safari,
+and cloud sync is not set up, so back up (JSON) before installing and import inside the app.
+Icons are screenshots of `assets/icons/icon.svg` without the rounded corners; regenerate all three
+PNGs if the SVG changes. MSP2's `sw.js` deletes every cache on the origin except its own, which
+would remove MSP5's offline copy; fix that in the MSP2 repo. The hub UI above is in the same local commit.
+
+## Latest: child-friendly Chinese dictation page (local commit, not pushed)
+`app/chinese-dictation.html` redesigned: modes 溫習 / 默書專注 / 對卷標錯, voice settings in a sheet,
+fixed player dock, own stylesheet `css/chinese.css`. The typed self-check on that page was removed
+(paper dictation then 對卷; typing remains in the mistake drill). 寫錯 is saved on mode or scope
+change or on leaving or hiding the page, and can be undone before that. `js/bridge.js` puts the 🤔
+button inline where a page has `[data-msp5-slot]`. 49 tests pass; checked in headless Chrome with a
+fake speech engine, not on real devices. The `.chi` rules in `css/dictation.css` may now be unused.
+
+## Latest: compact Chinese dictation layout (local commit, not pushed)
+Replaces the player dock, countdown and `[data-msp5-slot]` button described above. One card per
+group with side-by-side chunk chips, card controls, 重點難字 pills and keyboard shortcuts
+(Space, R, ←/→, H). Masked chips: tapping the current one peeks, as does a 350ms hold; 重聽 or R
+replays. 52 tests pass; checked in headless Chrome (1280x800, 1024x768, 390x844) with a fake
+speech engine, not on real devices. On phones the card controls are not sticky.
+
 ## Open decisions / next steps
-1. Refactor the hub UI and web app settings, then the parent reviews and pushes. Add explicit
-   paths only. Never add `Chinese/MS-P5-Dictation4.html` (case collision).
+1. Hub UI, web app and compact Chinese dictation are committed locally; the parent decides when to push. Add explicit paths only. Never add `Chinese/MS-P5-Dictation4.html` (case collision).
    `Chinese/MS-P5-Dictation2.html` and `3` have an uncommitted one-line `bridge.js` change;
    the hub does not link to them (it uses `chinese/MSP5-Dictation2.html` and `3`).
 2. Listen on the student's device: new dictation page, drill, Sep, Oct and Recite.

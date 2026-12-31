@@ -51,6 +51,32 @@ export function maskSegments(text, focus = [], mode = "show") {
   return segments;
 }
 
+// What the 默書 card shows. mask "show" | "hint" | "cover"; peek reveals everything for a moment.
+export function focusParts(item, mask, peek = false) {
+  if (mask === "show" || peek) return maskSegments(item.text, item.focus || [], "show");
+  if (mask === "cover") return [];
+  // Words and idioms hint with their first character; chunks with their difficult words.
+  return maskSegments(item.text, item.focus || [item.text[0]], "hint");
+}
+
+// 1 -> "①" ... 50 -> "㊿"
+export function circled(n) {
+  const [first, base] = n <= 20 ? [1, 0x2460] : n <= 35 ? [21, 0x3251] : [36, 0x32b1];
+  return n >= 1 && n <= 50 ? String.fromCodePoint(base + n - first) : `(${n})`;
+}
+
+export const hanCount = text => (String(text).match(/\p{Script=Han}/gu) || []).length;
+
+// Tapping a chunk reads it. While the text is masked, tapping the chunk just read again peeks
+// instead, so jumping around during a dictation never gives an answer away.
+export const tapAction = ({ view, heard }) => (view !== "show" && heard ? "peek" : "read");
+
+// "《十四、秦兵馬俑》＋成語單元五" -> "《秦兵馬俑》"
+export function shortTitle(heading) {
+  const name = heading.match(/《([^》]+)》/)?.[1];
+  return name ? `《${name.replace(/^.*?、/, "")}》` : heading;
+}
+
 // Some Android voices label Cantonese "yue-HK" instead of "zh-HK".
 export const chineseVoice = (voices, lang) =>
   findVoice(voices, lang) || (lang === "zh-HK" ? voices.find(voice => /^yue/i.test(voice.lang)) : undefined);

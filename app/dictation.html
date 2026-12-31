@@ -2,7 +2,15 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MSP5">
+  <meta name="theme-color" content="#3554d1">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/icon.svg">
   <title>MSP5 ｜ 默寫練習</title>
   <link rel="stylesheet" href="../css/dictation.css">
 </head>
@@ -11,7 +19,7 @@
     <div class="topbar-inner">
       <div class="brand-row">
         <div>
-          <a href="../index.html">← 學習平台</a>
+          <a class="home-link" href="../index.html">← 返回首頁</a>
           <h1 class="brand-title" id="heading">載入中…</h1>
           <div class="brand-sub" id="subheading"></div>
         </div>
@@ -123,5 +131,6 @@
     </section>
   </main>
   <script type="module" src="dictation.js"></script>
+  <script type="module" src="../js/pwa.js"></script>
 </body>
 </html>

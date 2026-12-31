@@ -2,74 +2,57 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MSP5">
+  <meta name="theme-color" content="#3554d1">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/icon.svg">
   <title>MSP5 ｜ 中文默書</title>
-  <link rel="stylesheet" href="../css/dictation.css">
+  <link rel="stylesheet" href="../css/chinese.css">
 </head>
-<body class="chi" data-mode="show">
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <div>
-          <a href="../index.html">← 學習平台</a>
-          <h1 class="brand-title" id="heading">載入中…</h1>
-          <div class="brand-sub" id="subheading"></div>
-        </div>
+<body data-mode="review" data-msp5-no-button>
+  <header class="top">
+    <div class="top-in">
+      <a class="home-link" href="../index.html">← 返回</a>
+      <div class="title">
+        <h1 id="heading">載入中…</h1>
+        <span id="progressText"></span>
       </div>
-      <nav class="nav-tabs" aria-label="默書部分">
-        <button class="tab-btn" data-tab="words" type="button">詞語 <span class="badge" id="wordsCount"></span></button>
-        <button class="tab-btn" data-tab="idioms" type="button">成語 <span class="badge" id="idiomsCount"></span></button>
-        <button class="tab-btn" data-tab="passage" type="button">課文跟讀 <span class="badge" id="passageCount"></span></button>
-        <a class="tab-btn" href="dashboard.html">📊 紀錄總覽</a>
-        <a class="tab-btn" id="practise" href="practice.html">🎯 重溫本課錯題</a>
-      </nav>
+      <button id="voiceBtn" class="btn" type="button" aria-haspopup="dialog" aria-label="語音設定">⚙️</button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card" aria-label="聲音及顯示設定">
-      <div class="setting-row">
-        <strong>語速：</strong>
-        <div class="speed-group" id="speedGroup"></div>
+  <main>
+    <div class="controls">
+      <div class="segmented modes" role="group" aria-label="模式">
+        <button type="button" data-mode="review">📖 溫習</button>
+        <button type="button" data-mode="focus">🎧 默書專注</button>
+        <button type="button" data-mode="check">✅ 對卷標錯</button>
       </div>
-      <div class="setting-row">
-        <label>朗讀語言 <select id="langSelect" class="voice-select">
-          <option value="zh-HK">粵語</option>
-          <option value="zh-CN">普通話</option>
-        </select></label>
-        <label>停頓 <select id="pauseSelect" class="voice-select"></select></label>
-        <label>每句 <select id="repeatSelect" class="voice-select">
-          <option value="1">讀 1 次</option>
-          <option value="2">讀 2 次</option>
-        </select></label>
-        <label class="toggle-label"><input id="readPunctuation" type="checkbox" checked> 課文讀出標點</label>
-      </div>
-      <div class="setting-row" role="group" aria-label="顯示模式">
-        <button class="btn mode-btn" type="button" data-mode="show">👀 看字跟讀</button>
-        <button class="btn mode-btn" type="button" data-mode="hint">💡 難字提示</button>
-        <button class="btn mode-btn" type="button" data-mode="cover">🙈 遮字默寫</button>
-      </div>
-      <p id="voiceWarning" role="alert"></p>
-      <div class="progress-row">
-        <progress id="progressBar" value="0" max="1" aria-label="溫習進度"></progress>
-        <span id="progressText"></span>
-        <button id="progressReset" class="btn btn-sm" type="button">↺ 重設進度</button>
-      </div>
-      <details id="notes" hidden>
-        <summary>📌 給家長：請對照課本</summary>
-        <ul id="notesList"></ul>
-      </details>
-    </section>
+      <div id="scopes" class="scopes" role="group" aria-label="範圍"></div>
+    </div>
+    <p id="voiceWarning" role="alert"></p>
 
-    <section id="words" class="section"></section>
-    <section id="idioms" class="section"></section>
-    <section id="passage" class="section"></section>
+    <button id="mock" class="btn" type="button" hidden></button>
+    <section id="learn" aria-label="溫習及默書"></section>
+    <section id="check" aria-label="對卷標錯模式" hidden></section>
+
+    <p id="keys" class="keys"><kbd>Space</kbd> 播放／暫停　<kbd>R</kbd> 重讀本小節　<kbd>←</kbd><kbd>→</kbd> 上／下一小節　<kbd>H</kbd> 顯示／隱藏課文</p>
   </main>
 
-  <div class="player-bar">
-    <span id="playStatus" role="status">按任何 🔊 或小句開始</span>
-    <button id="stopAudioBtn" class="btn btn-danger" type="button">⏹ 停止播放</button>
-  </div>
+  <dialog id="voiceSheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">語音設定</h2>
+      <button id="sheetClose" class="btn" type="button">完成</button>
+    </div>
+    <div id="settings"></div>
+    <button id="progressReset" class="btn wide" type="button">↺ 重設溫習進度</button>
+  </dialog>
   <script type="module" src="chinese-dictation.js"></script>
+  <script type="module" src="../js/pwa.js"></script>
 </body>
 </html>

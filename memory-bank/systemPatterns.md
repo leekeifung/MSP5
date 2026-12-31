@@ -14,9 +14,14 @@
 
 - `app/chinese-dictation.html?unit=<unit>` (units with `type: chinese-dictation`) reports through
   `window.MSP5.wrong/flag`; records live only in the tracker (no per-page storage key).
-  Pure helpers: `js/chinese-logic.js`.
+  Pure helpers: `js/chinese-logic.js`; playback state, pause timing and marking sheet (no DOM):
+  `js/chinese-player.js`; styles: `css/chinese.css`. The pause starts from `onend`; there is no
+  visual countdown.
+- A page with `data-msp5-no-button` opts out of the floating 🤔 button from `js/bridge.js`.
 
 ## Conventions
+- A new file in `app/`, `js/`, `css/` or `data/units/` must be added to `SHELL` in `sw.js`, and a new
+  `app/*.html` needs the same head tags, `.home-link` and `js/pwa.js` (tests check both).
 - Play All: start the 3 s timer from the utterance's `onend`; stopping or replaying must cancel
   both the timer and speech (a playback token guards stale callbacks).
 - Link from `index.html` with relative, lowercase folder paths (`chinese/...`).

@@ -62,17 +62,31 @@ function addButton() {
   const root = host.attachShadow({ mode: "open" });
   root.innerHTML = `
     <style>
-      :host { all: initial; font-family: system-ui, "PingFang HK", sans-serif; }
-      .tab { position: fixed; right: 0; top: 45%; z-index: 2147483000; writing-mode: vertical-rl;
-        padding: 12px 8px; border: 0; border-radius: 12px 0 0 12px; background: #4f46e5; color: #fff;
+      :host { all: initial; display: block; font-family: system-ui, "PingFang HK", sans-serif; }
+      .dock { position: fixed; right: 0; top: 45%; z-index: 2147483000; display: flex; flex-direction: column;
+        align-items: flex-end; gap: 8px; }
+      .tab { writing-mode: vertical-rl; padding: 12px 8px; border: 0; border-radius: 12px 0 0 12px; background: #4f46e5; color: #fff;
         font: 700 14px system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px #0004; }
       dialog { width: min(420px, 90vw); border: 0; border-radius: 14px; padding: 18px; box-shadow: 0 10px 40px #0005; }
       textarea { box-sizing: border-box; width: 100%; font: 18px system-ui, sans-serif; padding: 8px; }
       menu { display: flex; gap: 8px; justify-content: flex-end; padding: 0; flex-wrap: wrap; }
-      button, a { min-height: 40px; padding: 8px 14px; font: 15px system-ui, sans-serif; }
-      @media print { .tab { display: none; } }
+      button, a { box-sizing: border-box; min-height: 44px; padding: 8px 14px; font: 15px system-ui, sans-serif; }
+      a.tab { min-height: 0; background: #0f172a; text-decoration: none; }
+      .space { display: none; }
+      /* Phones and tablets: a side tab covers the text, so sit in the bottom corner instead.
+         A page with its own bottom bar moves it with the two --msp5-tab-* properties. */
+      @media (max-width: 1024px) {
+        .dock { flex-direction: row; top: auto; right: var(--msp5-tab-right, max(10px, env(safe-area-inset-right)));
+          bottom: calc(var(--msp5-tab-bottom, 12px) + env(safe-area-inset-bottom)); }
+        .tab, a.tab { writing-mode: horizontal-tb; display: inline-flex; align-items: center; min-height: 44px;
+          padding: 8px 14px; border-radius: 999px; }
+        /* Room to scroll the last line of the page clear of the button. */
+        .space { display: block; height: calc(68px + env(safe-area-inset-bottom)); }
+      }
+      @media print { .dock, .space { display: none; } }
     </style>
-    <button type="button" class="tab">🤔 不認識</button>
+    <div class="space"></div>
+    <div class="dock"><button type="button" class="tab">🤔 不認識</button></div>
     <dialog>
       <form method="dialog">
         <p>不認識 / 不明白的字詞或問題：</p>
@@ -84,7 +98,16 @@ function addButton() {
         </menu>
       </form>
     </dialog>`;
-  const tab = root.querySelector(".tab");
+  // Older standalone lessons have no header link, and an installed app has no Back button.
+  // The app/ pages (window.MSP5_PAGE) have their own link in the header.
+  if (!window.MSP5_PAGE) {
+    const home = document.createElement("a");
+    home.className = "tab";
+    home.href = new URL("../index.html", import.meta.url).href;
+    home.textContent = "🏠 返回首頁";
+    root.querySelector(".dock").prepend(home);
+  }
+  const tab = root.querySelector("button.tab");
   const dialog = root.querySelector("dialog");
   const input = root.querySelector("textarea");
   let selected = "";
@@ -101,9 +124,27 @@ function addButton() {
     if (dialog.returnValue === "save" && text) window.MSP5.flag(text, true, { kind: "不認識" });
   });
   document.body.append(host);
+  clearBottomBar(host);
 }
 
-addButton();
+// Older lesson pages have their own player bar fixed to the bottom; keep the button above it.
+function clearBottomBar(host) {
+  const bar = document.querySelector(".audio-bar, .audio-status-bar");
+  if (!bar) return;
+  const place = () => {
+    const box = bar.getBoundingClientRect();
+    if (getComputedStyle(bar).position === "fixed" && box.height && box.bottom > innerHeight / 2) {
+      host.style.setProperty("--msp5-tab-bottom", `${Math.ceil(innerHeight - box.top) + 8}px`);
+    } else {
+      host.style.removeProperty("--msp5-tab-bottom");
+    }
+  };
+  new ResizeObserver(place).observe(bar);
+  addEventListener("resize", place);
+}
+
+// A page with its own 不認識 controls opts out of the floating button.
+if (!document.body.hasAttribute("data-msp5-no-button")) addButton();
 collect();
 setInterval(collect, 2000);
 addEventListener("pagehide", collect);
