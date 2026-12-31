@@ -63,3 +63,8 @@
 - "Play whole passage" (Sep, Oct) keeps its short pause for natural reading, by design.
 - `english/MS-5-Dictation-Oct.html` has a pause selector (1/2/3/5 s, default 3 s).
 - `Chinese/` and `chinese/` case collision (see techContext.md).
+
+## App icon redesign (31 Dec 2026)
+- [x] Crest-style SVG and three PNGs, `sw.js` cache v2
+- [ ] Check on real devices (an installed app may need to be removed and added again)
+

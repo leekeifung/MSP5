@@ -1,5 +1,13 @@
 # Active Context (2026-12-31)
 
+## Latest: school-crest app icon (31 Dec 2026)
+`assets/icons/icon.svg` is now an original shield (道 / 循, books and oil lamp, CARL · P5 badge) on a
+full-bleed square; `sw.js` cache is `msp5-pwa-v2`. All artwork is paths, so no font is needed to
+show it; 道 and 循 are outlines from Free HK Kai (CC BY 4.0, credited in the SVG). Keep the artwork
+inside the maskable safe circle (radius 205 of 512). Regenerate all three PNGs after any SVG change,
+at their exact sizes, opaque RGB, and bump `CACHE`. Checked in headless Chrome only.
+
+
 ## Current state
 Hub renders from `data/catalog.json`; tracker, Firestore sync, dashboard and mistake drill
 are built. Latest change: J.5 Dec dictation moved to `app/dictation.html?unit=j5-dec` with shared
@@ -42,8 +50,8 @@ Home buttons: `.home-link` in `app/` headers; `js/bridge.js` adds one on older l
 Checked in headless Chrome only (served under `/MSP5/`, offline, simulated safe areas). Not yet
 installed on a real iPhone, iPad or Mac. An installed app may not share `localStorage` with Safari,
 and cloud sync is not set up, so back up (JSON) before installing and import inside the app.
-Icons are screenshots of `assets/icons/icon.svg` without the rounded corners; regenerate all three
-PNGs if the SVG changes. MSP2's `sw.js` deletes every cache on the origin except its own, which
+PNGs are headless Chrome screenshots of `assets/icons/icon.svg` (see the app icon section).
+MSP2's `sw.js` deletes every cache on the origin except its own, which
 would remove MSP5's offline copy; fix that in the MSP2 repo. The hub UI above is in the same local commit.
 
 ## Latest: child-friendly Chinese dictation page (live 2026-12-31)

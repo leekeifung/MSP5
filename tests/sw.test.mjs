@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const source = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 const hub = "https://example.test/MSP5/index.html";
+const current = source.match(/const CACHE = "([^"]+)";/)[1];
 
 // Runs sw.js with a fake worker scope.
 function worker(fetch) {
@@ -23,7 +24,7 @@ function worker(fetch) {
   };
   const caches = {
     open: async () => cache,
-    keys: async () => ["msp2-pwa-v2", "msp5-old", "msp5-pwa-v1"],
+    keys: async () => ["msp2-pwa-v2", "msp5-old", current],
     delete: async key => deleted.push(key)
   };
   new Function("self", "caches", "fetch", source)(self, caches, fetch);
