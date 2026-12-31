@@ -1,6 +1,6 @@
 // MSP5 service worker: network first, so new units appear at once; the cache is only for offline.
 // Other sites on this origin (MSP2, MSP4) share the cache storage: only touch "msp5-" caches.
-const CACHE = "msp5-pwa-v2";
+const CACHE = "msp5-pwa-v3";
 const SCOPE = new URL("./", self.location.href);
 
 // Enough to open the hub and the app pages offline. Lesson pages are cached when visited.

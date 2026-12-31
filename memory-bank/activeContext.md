@@ -1,5 +1,11 @@
 # Active Context (2026-12-31)
 
+## Latest: Firebase config filled (31 Dec 2026)
+`js/config.js` now holds the `msp5-study` web config; `sw.js` cache is `msp5-pwa-v3`. Still for the
+parent: enable Email/Password, add the family account, put its UID in the Firestore rules in the
+console (both places) and Publish, then sign in on `app/dashboard.html`. Sync is not yet tested
+against the real project. This replaces next step 3 below.
+
 ## Latest: school-crest app icon (31 Dec 2026)
 `assets/icons/icon.svg` is now an original shield (道 / 循, books and oil lamp, CARL · P5 badge) on a
 full-bleed square; `sw.js` cache is `msp5-pwa-v2`. All artwork is paths, so no font is needed to

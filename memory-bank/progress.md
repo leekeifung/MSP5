@@ -4,7 +4,8 @@
 - [x] Audit live site; modular `html + js + data + app` design; sync data schema
 - [x] `.clinerules` and `memory-bank/`
 - [x] Clone repository and audit the HTML files
-- [ ] Create Firebase project, fill `js/config.js`, set the UID in `firestore.rules` (parent)
+- [x] Create Firebase project and Firestore database, fill `js/config.js` (31 Dec 2026)
+- [ ] Enable Email/Password, add the family account, publish rules with its UID (parent)
 - [x] Core JS: `cloud-sync.js`, `tracker.js`, `tts-engine.js`
       (`ui-shell.js` was not built; `bridge.js` adds the shared side tab)
 - [x] `index.html` rendered from `data/catalog.json`
