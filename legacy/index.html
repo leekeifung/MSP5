@@ -3,6 +3,7 @@
 <head>
 <base href="../">
 <meta charset="UTF-8">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MSP5 ｜ Method School P.5 學習平台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +58,8 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
 .ll{list-style:none}.ll li+li{margin-top:.4rem}
 .ll a{display:flex;align-items:center;gap:.6rem;padding:.55rem .85rem;border-radius:var(--rs);text-decoration:none;color:var(--txt);background:#f8fafc;border:1px solid var(--bdr);font-size:.9rem;font-weight:500;transition:all .15s}
 .ll a:hover{background:#eef2ff;border-color:#c7d2fe;color:#4338ca}
+.ll a.off,.ll a.off:hover{background:#f1f5f9;border-color:var(--bdr);color:var(--txt2);cursor:not-allowed}
+.tg-off{background:#e2e8f0;color:#475569}
 .le{font-size:1.1rem;flex-shrink:0}
 .tg{margin-left:auto;font-size:.68rem;font-weight:600;padding:.15rem .55rem;border-radius:9999px;flex-shrink:0;white-space:nowrap}
 .tg-r{background:#dbeafe;color:#1e40af}
@@ -141,31 +144,31 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
            <li><a href="chinese/MS-P5-Chinese-29Sept26-Dictation.html">
             <span class="le">✍️</span> 第一課 課文 紫煙斗
             <span class="tg tg-r">✦ 考試努力💪</span></a></li>
-          <li><a href="chinese/MSP4-Chinese-VocabMean-Exam-NoRandom.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MSP4-Chinese-VocabMean-Exam-NoRandom.html">
             <span class="le">✍️</span> 中文詞義理解特訓1-NonRandom
             <span class="tg tg-r">✦ 考試努力💪</span></a></li>
-          <li><a href="chinese/MS-P4-Chinese-VocabMean-Exam.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-VocabMean-Exam.html">
             <span class="le">✍️</span> 中文詞義理解特訓1
             <span class="tg tg-r">✦ 考試努力💪</span></a></li>
-          <li><a href="chinese/MS-P4-chinese-idioms-Exam.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-chinese-idioms-Exam.html">
             <span class="le">✍️</span> 中文四字成語
             <span class="tg tg-r">✦ 考試努力💪</span></a></li>
-          <li><a href="chinese/MS-P4-Chinese-5May26-Recite-part2.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-5May26-Recite-part2.html">
             <span class="le">✍️</span> 形容景色很美
             <span class="tg tg-r">✦ 推薦</span></a></li>
-          <li><a href="chinese/MS-P4-Chinese-5May26-Recite.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-5May26-Recite.html">
             <span class="le">✍️</span> 第五課 課文《沒有牙齒的大老虎》：聽詞填寫
             <span class="tg tg-r">✦ 推薦</span></a></li>
-           <li><a href="chinese/MS-P4-Chinese-14April26-Recite.html">
+           <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-14April26-Recite.html">
             <span class="le">🔊</span> 第四課 課文 虛擬實境的應用：聽詞填寫
             <span class="tg tg-r">✦ 推薦</span></a></li>
-          <li><a href="chinese/MS-P4-Chinese-23March26-V4.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-V4.html">
             <span class="le">🔊</span> 聽詞填寫＋筆順動畫
             <span class="tg tg-r">✦ 推薦</span></a></li>
-          <li><a href="chinese/MS-P4-Chinese-23March26-Paragraph-V2.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-Paragraph-V2.html">
             <span class="le">✍️</span> 默寫：整句與分句播放
             <span class="tg tg-r">✦ 推薦</span></a></li>
-          <li><a href="chinese/MS-P4-Chinese-23March26-Paragraph.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-Paragraph.html">
             <span class="le">📝</span> 默寫：逐段（每5字）播放</a></li>
         </ul>
       </div>
@@ -173,7 +176,7 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
       <div class="tp">
         <div class="tp-t">🏔️ 古詩默寫</div>
         <ul class="ll">
-          <li><a href="chinese/MS-P4-Chinese-23March26-Recite.html">
+          <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-Recite.html">
             <span class="le">🎙️</span> 早發白帝城 — 半句朗讀停頓
             <span class="tg tg-n">NEW</span></a></li>
         </ul>
@@ -183,11 +186,12 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
         <button class="abtn" onclick="tog(this)">📁 舊版 / 備用 <span class="arr">▸</span></button>
         <div class="abox">
           <ul class="ll" style="margin-top:.4rem">
-            <li><a href="chinese/MS-P4-Chinese-23March26.html">
+            <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26.html">
               <span class="le">📄</span> 聽詞填寫（基本版）</a></li>
-            <li><a href="chinese/MS-P4-Chinese-23March26-V2.html">
-              <span class="le">📄</span> 聽詞填寫＋筆順 V2</a></li>
-            <li><a href="chinese/MS-P4-Chinese-23March26-V-.html">
+            <li><a class="off" aria-disabled="true">
+              <span class="le">📄</span> 聽詞填寫＋筆順 V2
+            <span class="tg tg-off">暫時失效</span></a></li>
+            <li><a href="https://leekeifung.github.io/MSP4/chinese/MS-P4-Chinese-23March26-V-.html">
               <span class="le">📄</span> 聽詞填寫＋筆順（早期版）</a></li>
           </ul>
         </div>
@@ -215,15 +219,16 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
             <span class="le">🗑️</span> 5 Housework Heroes become a hit &amp; Spell</a></li>
           <li><a href="english/MS-5-Dictation-Sep.html">
             <span class="le">🗑️</span> 5 An interview with Farmer Lam Listen &amp; Spell</a></li>
-          <li><a href="english/MS-4-Dictation-May.html">
+          <li><a href="https://leekeifung.github.io/MSP4/english/MS-4-Dictation-May.html">
             <span class="le">🗑️</span> 4C Treasure from rubbish — Listen &amp; Spell</a></li>
-          <li><a href="english/MS-4-Dictation-April.html">
+          <li><a href="https://leekeifung.github.io/MSP4/english/MS-4-Dictation-April.html">
             <span class="le">🍕</span> 4C Stay Fit — Listen &amp; Spell</a></li>
-          <li><a href="english/MS-4-4C-Restaurant.html">
-            <span class="le">🍕</span> 4C Restaurant — Listen &amp; Spell</a></li>
-          <li><a href="english/MS-4-VerbForm-study.html">
+          <li><a class="off" aria-disabled="true">
+            <span class="le">🍕</span> 4C Restaurant — Listen &amp; Spell
+            <span class="tg tg-off">暫時失效</span></a></li>
+          <li><a href="https://leekeifung.github.io/MSP4/english/MS-4-VerbForm-study.html">
             <span class="le">📖</span> Verb Forms — Study Mode</a></li>
-          <li><a href="english/MS-4-VerbForm2.html">
+          <li><a href="https://leekeifung.github.io/MSP4/english/MS-4-VerbForm2.html">
             <span class="le">🎧</span> Verb Forms — Listen &amp; Type Quiz</a></li>
         </ul>
       </div>
@@ -231,7 +236,7 @@ body{font-family:'Inter','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-se
       <div class="tp">
         <div class="tp-t">✉️ Dictation</div>
         <ul class="ll">
-          <li><a href="english/MS-4-Dictation-March.html">
+          <li><a href="https://leekeifung.github.io/MSP4/english/MS-4-Dictation-March.html">
             <span class="le">🎂</span> Birthday Party Letter
             <span class="tg tg-n">NEW</span></a></li>
         </ul>

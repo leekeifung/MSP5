@@ -14,12 +14,15 @@
       placeholder unit in headless Chrome; first real unit waits for content; old pages not moved
 - [x] Sync acceptance checklist (`docs/sync-checklist.md`); not yet run
 - [ ] Maths and Humanities into `app/` + data: not started (Humanities label typo is fixed locally)
-- [x] Local checkpoint commit: Phase 1, Phase 2, 5 Jan 2027 dictation (not pushed)
+- [x] Local checkpoint commit: Phase 1, Phase 2, 5 Jan 2027 dictation (`186b45f`, pushed)
 - [x] Hub UI refactor: collapsed subject accordion, search, responsive Mac/iPad/iPhone layout
-      (local commit, not pushed; checked in headless Chrome only, not on real Apple devices)
+      (`bd5deb9`, pushed; checked in headless Chrome only, not on real Apple devices)
 - [ ] Old `chinese/MSP5-Dictation3.html`: some links (37–39px) and summaries (28px) are under 44px
 - [ ] Give older units a `date` in `data/catalog.json` (only the 5 Jan 2027 unit has one)
-- [ ] Test PC ↔ iPad sync (needs Firebase) and deploy (not pushed yet)
+- [x] Deploy: `186b45f` and `bd5deb9` pushed, live on 2026-12-31; live pages checked
+- [x] Older pages: fixed the MSP4 links in `legacy/index.html` and added the favicon (2026-12-31)
+- [ ] Restore or drop the 2 暫時失效 lessons (`MS-P4-Chinese-23March26-V2`, `MS-4-4C-Restaurant`)
+- [ ] Test PC ↔ iPad sync (needs Firebase)
 
 ## Working
 - Chinese dictation 5 Jan 2027 (`app/chinese-dictation.html?unit=chi-2027-01-05-terracotta`):
@@ -40,22 +43,21 @@
 - Dashboard exports the filtered list as CSV (`js/export-csv.js`), plus the full JSON backup.
 - Fully blank verb answers are no longer counted as mistakes, matching sentences.
 
-## Web app (31 Dec 2026, local commit, not pushed)
+## Web app (31 Dec 2026, live)
 - [x] Manifest, icons, Apple meta tags on the hub and `app/` pages, safe areas, home buttons
 - [x] Network-first service worker, install guide, `tests/webapp.test.mjs`, `tests/sw.test.mjs` (41 tests pass)
 - [ ] Install and test on the student's iPhone / iPad / Mac
 
-## Chinese dictation redesign (31 Dec 2026, local commit, not pushed)
+## Chinese dictation redesign (31 Dec 2026, live)
 - [x] Three modes, settings sheet, player dock, countdown, paper-marking sheet (49 tests pass)
 - [ ] Try on the student's iPhone / iPad / Mac: Cantonese voice, auto-advance on iOS, safe areas
 
-## Chinese dictation compact layout (31 Dec 2026, local commit, not pushed)
+## Chinese dictation compact layout (31 Dec 2026, live)
 - [x] Chunk chips, card controls, difficult-word pills, shortcuts; dock and countdown removed
       (52 tests pass, headless Chrome at three sizes)
 - [ ] Try on real devices: voice, auto-advance on iOS, long-press peek, control position on iPhone
 
 ## Known gaps
-- The live site is still the old version (Humanities subheading bug, no dashboard) until pushed.
 - Lesson content is still embedded in each HTML page, except J.5 Dec.
 - `christian/Recite.html` still starts at 1x (other pages start at 0.8x).
 - "Play whole passage" (Sep, Oct) keeps its short pause for natural reading, by design.
